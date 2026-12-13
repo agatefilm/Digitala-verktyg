@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modul 2 · Filer, format och metadata · Vad är en fil egentligen? | A323TG Digitala verktyg</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Hoppa till innehållet</a>
+<header class="site-top"><div class="wrap"><a class="brand" href="../../index.html">A323TG · Digitala verktyg</a><nav class="pagenav" aria-label="Sidor i modulen"><a href="01_modulstart.html">1</a><a class="cur" href="02_vad_ar_en_fil.html">2</a><a href="03_metadata.html">3</a><a href="04_valj_format.html">4</a><a href="05_bild_och_komprimering.html">5</a><a href="06_formatlabbet.html">6</a><a href="07_forelasning.html">7</a><a href="08_aktivitet_formatcase.html">8</a><a href="09_sammanfattning.html">9</a></nav></div></header>
+<main id="main">
+<div class="hero"><div class="wrap"><div class="eyebrow">MODUL 2 · SIDA 2 AV 9</div><h1>Vad är en fil egentligen?</h1><p class="lead">En fil ser ut som ett dokument eller en bild, men för datorn är den en lång följd av byte. Det är formatet som avgör hur följden ska tolkas.</p></div></div>
+
+<div class="pagewrap bare">
+<div class="panel">
+
+<h2>Fyra begrepp som ofta blandas ihop</h2>
+<div class="grid"><div class="card c-mint"><strong class="titel">Fil</strong><p>En namngiven samling data som lagras som en följd av byte på en disk, ett USB-minne eller i en molntjänst.</p></div><div class="card"><strong class="titel">Filformat</strong><p>Reglerna för hur data är organiserade i filen. Formatet avgör vilka program som kan läsa och ändra innehållet.</p></div><div class="card c-brons"><strong class="titel">Filändelse</strong><p>Bokstäverna efter sista punkten, till exempel .docx eller .csv. Ändelsen är en etikett som talar om vilket format filen påstår sig ha.</p></div><div class="card c-rosig"><strong class="titel">Metadata</strong><p>Uppgifter om filen, till exempel storlek, datum, författare eller kamera. Metadata behandlas på nästa sida.</p></div></div>
+<p>När du dubbelklickar på en fil läser operativsystemet ändelsen och öppnar det program som är kopplat till den. Programmet läser sedan innehållet enligt formatets regler. Därför fungerar det inte att byta namn på <span>rapport.docx</span> till <span>rapport.pdf</span>. Etiketten ändras, men innehållet är fortfarande ett Word-dokument och PDF-läsaren kommer att visa ett felmeddelande. För att byta format behöver du <strong>exportera</strong> eller <strong>spara som</strong> i ett program som kan skriva det nya formatet.</p>
+<p>Vissa format är vanlig text som går att läsa i vilken textredigerare som helst, till exempel TXT och CSV. Andra är binära eller paketerade. Ett DOCX- eller XLSX-dokument är i själva verket ett ZIP-paket med XML-filer, bilder och inställningar enligt standarden Office Open XML. Det förklarar varför ett Word-dokument med många foton kan bli stort: bilderna ligger inuti paketet.</p>
+<figure aria-labelledby="m2-fil-caption"><div role="img" aria-label="Tre lager: filnamnet rapport.docx ger etiketten, formatet Office Open XML beskriver strukturen och innehållet består av XML-filer och bilder i ett ZIP-paket."><div class="grid"><div class="card c-knoppa"><strong class="titel">1. Filnamn</strong><p><span>rapport.docx</span> berättar vilket program som ska öppna filen.</div><div class="card c-honung"><strong class="titel">2. Format</strong><p>Office Open XML: regler för text, stilar, tabeller och bilder.</p></div><div class="card c-mint"><strong class="titel">3. Innehåll</strong><p>Ett ZIP-paket med XML-filer, bilder och dokumentegenskaper.</p></div></div></div><figcaption id="m2-fil-caption"><strong>Filnamnet är bara det yttersta lagret av en fil.</strong> Illustration framtagen för A323TG.</figcaption></figure>
+</div>
+<div class="panel">
+<h2>Prova själv: öppna ett Word-dokument som paket</h2>
+<ol><li>Gör en <strong>kopia</strong> av ett eget ofarligt Word-dokument. Arbeta aldrig i originalet.</li><li>Byt ändelse på kopian från .docx till .zip och öppna den. Du ser mappar som <span>word</span> och <span>docProps</span>.</li><li>Leta upp eventuella bilder i <span>word/media</span>. Radera kopian när du är klar.</li></ol>
+<div><h3>Tumregel</h3><div>Gör filändelser synliga på din dator. I Windows Utforskaren väljer du <em>Visa</em> och slår på <em>Filnamnstillägg</em>. På Mac väljer du Finder, <em>Inställningar</em>, <em>Avancerat</em> och <em>Visa alla filnamnstillägg</em>. Då ser du alltid vilket format du arbetar med.</div></div>
+<div><h3>Risk: dubbla ändelser</h3><div>En bilaga som heter <span>faktura.pdf.exe</span> ser ut som <span>faktura.pdf</span> om ändelser är dolda. I själva verket är det ett program som körs när du öppnar det. Synliga ändelser är därför också ett säkerhetsskydd.</div></div>
+</div>
+<div class="panel">
+<div><h2>Snabb kontroll</h2><p>Slå på synliga filändelser. Hitta tre filer i din dator eller OneDrive och skriv ner deras ändelser. Vilket av formaten känner du minst till, och vilket program öppnar det?</p></div>
+</div>
+
+</div>
+</main>
+<div class="pager"><a class="secondary" href="01_modulstart.html">Föregående sida</a><a href="03_metadata.html">Nästa sida</a></div>
+<footer class="site-foot"><a href="../../index.html">A323TG Digitala verktyg</a> · <a href="#" data-canvas="start">kurswebbsida</a> · uppdaterad 13 december 2026</footer>
+<script src="../../js/main.js" defer></script></body>
+</html>
+
+

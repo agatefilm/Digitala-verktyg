@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kursens karta · A323TG Digitala verktyg</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.pagewrap > h1:first-child{margin-top:26px}
+.kflow{position:relative;padding-left:30px;margin:26px 0}
+.kflow:before{content:"";position:absolute;left:9px;top:10px;bottom:10px;width:3px;background:#D7DDE1;border-radius:2px}
+.kblock{position:relative;background:#fff;border:1px solid #D7DDE1;border-top:7px solid #476D88;border-radius:12px;padding:18px 20px;margin:0 0 18px}
+.kblock:before{content:"";position:absolute;left:-26px;top:28px;width:13px;height:13px;border-radius:50%;background:#fff;border:4px solid #836344}
+.kblock.doneall:before{background:#9FB07C;border-color:#9FB07C}
+.kblock.nextblock:before{border-color:#152938;background:#152938}
+.kblock-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline}
+.kblock-label{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#476D88;font-weight:bold}
+.kblock h2{font-size:21px;margin:2px 0 0;color:#152938}
+.kmods{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.kmod{display:inline-block;padding:8px 14px;border-radius:999px;border:1px solid #D7DDE1;background:#F6F3EF;color:#152938;text-decoration:none;font-size:14px}
+.kmod:hover{border-color:#476D88}
+.kmod.done{background:#EAF3E4;border-color:#9FB07C}
+.kmod.next{border:2px solid #152938;background:#fff;font-weight:bold}
+.kmod-check{color:#4C7A2E;font-weight:bold}
+.kmod-badge{font-size:11px;background:#152938;color:#fff;border-radius:999px;padding:2px 8px;margin-left:6px}
+</style>
+</head>
+<body>
+<header class="site-top"><div class="wrap"><nav><a href="index.html">Startsida</a><a href="kurskarta.html">Kurskarta</a><a href="block-a/index.html">Block A</a><a href="block-b/index.html">Block B</a><a href="block-c/index.html">Block C</a><a href="block-d/index.html">Block D</a><a href="repetition/index.html">Repetition</a></nav></div></header>
+<main><div class="pagewrap">
+
+  <h1>Kursens karta</h1>
+  <p class="lead">Kursen går från grundläggande orientering till självständig tillämpning, motivering och kontroll. Kartan nedan visar hela vägen genom kursens fyra block och repetition, och din progression här sparas lokalt i webbläsaren när du klarar ett modulquiz (✓).</p>
+
+  <div class="notebox" id="karta-status"><strong>Laddar progression…</strong></div>
+
+  <div class="kflow" id="karta-flow"></div>
+
+  <h2 style="font-size:25px;border-bottom:3px solid #836344;padding-bottom:7px;margin:30px 0 14px;">Vad du kommer att arbeta med</h2>
+  <div style="display:flex;flex-wrap:wrap;gap:12px;margin:18px 0;">
+    <div style="flex:1 1 260px;background:#fff;border:1px solid #D7DDE1;border-top:7px solid #476D88;border-radius:12px;padding:16px;"><strong style="font-size:18px;">Information och filer</strong><p style="margin:6px 0 0;">Filformat, metadata, projektstruktur, sökning, källkritik och referenser.</p></div>
+    <div style="flex:1 1 260px;background:#fff;border:1px solid #D7DDE1;border-top:7px solid #6EAEB9;border-radius:12px;padding:16px;"><strong style="font-size:18px;">Samarbete och molntjänster</strong><p style="margin:6px 0 0;">Delning, behörigheter, samredigering, versioner och överlämning.</p></div>
+    <div style="flex:1 1 260px;background:#fff;border:1px solid #D7DDE1;border-top:7px solid #836344;border-radius:12px;padding:16px;"><strong style="font-size:18px;">Dokument och innehåll</strong><p style="margin:6px 0 0;">Strukturerade och tillgängliga tekniska dokument, figurer och upphovsrätt.</p></div>
+    <div style="flex:1 1 260px;background:#fff;border:1px solid #D7DDE1;border-top:7px solid #DFBB62;border-radius:12px;padding:16px;"><strong style="font-size:18px;">Data och kalkylark</strong><p style="margin:6px 0 0;">Datakvalitet, formler, analys, diagram och tolkning.</p></div>
+    <div style="flex:1 1 260px;background:#fff;border:1px solid #D7DDE1;border-top:7px solid #A86465;border-radius:12px;padding:16px;"><strong style="font-size:18px;">AI, säkerhet och ansvar</strong><p style="margin:6px 0 0;">AI-principer, verifiering, informationssäkerhet, integritet, etik och hållbarhet.</p></div>
+  </div>
+
+  <h2 style="font-size:25px;border-bottom:3px solid #836344;padding-bottom:7px;margin:30px 0 14px;">Träning och examination har olika funktion</h2>
+  <p>Föreläsningar, lässidor, korta aktiviteter, AI-dialoger och självrättande quiz hjälper dig att träna och upptäcka vad som behöver repeteras. Kursen har exakt tre individuella inlämningar och en skriftlig tentamen (alla i Canvas):</p>
+  <ol>
+    <li><strong>Digital projekt- och filstruktur</strong> (efter Block A): skapa ett användbart och säkert upplägg för filer, behörigheter och överlämning.</li>
+    <li><strong>Strukturerat tekniskt dokument</strong> (efter Block B): skapa ett tillgängligt dokument med formatmallar, automatisk innehållsförteckning, figurer, tabeller och referenser.</li>
+    <li><strong>Dataanalys och visualisering</strong> (efter Block C): strukturera data, genomföra beräkningar, visualisera och tolka resultat.</li>
+    <li><strong>Skriftlig tentamen</strong>: förklara begrepp, välja och motivera arbetssätt samt värdera risker och konsekvenser.</li>
+  </ol>
+
+  <div style="background:#EAF3F7;border-left:6px solid #476D88;border-radius:0 12px 12px 0;padding:17px 20px;margin:24px 0;">
+    <h3 style="font-size:19px;margin:0 0 7px;">Quiz är återkoppling</h3>
+    <div style="margin:0;">Ett självrättande quiz visar inte allt du kan. Använd återkopplingen för att hitta det resonemang eller den kontroll som saknas, och öppna quizen igen från valfri modul här på kartan.</div>
+  </div>
+
+</div></main>
+<footer class="site-foot"><a href="index.html">A323TG Digitala verktyg</a> · <a href="#" data-canvas="start">kurswebbsida</a> · uppdaterad 13 december 2026</footer>
+<script src="js/main.js" defer></script>
+<script src="js/kurskarta.js" defer></script>
+</body>
+</html>
