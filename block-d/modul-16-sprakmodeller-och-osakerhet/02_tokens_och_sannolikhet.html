@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modul 16 · Språkmodeller och osäkerhet · Tokens och sannolikhet | A323TG Digitala verktyg</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Hoppa till innehållet</a>
+<header class="site-top"><div class="wrap"><a class="brand" href="../../index.html">A323TG · Digitala verktyg</a><nav class="pagenav" aria-label="Sidor i modulen"><a href="01_modulstart.html">1</a><a class="cur" href="02_tokens_och_sannolikhet.html">2</a><a href="03_kontext.html">3</a><a href="04_hallucination_och_verifiering.html">4</a><a href="05_tokenlabbet.html">5</a><a href="06_ai_intervju_llm_inifran.html">6</a><a href="07_forelasning.html">7</a><a href="08_efteranalys.html">8</a><a href="09_sammanfattning.html">9</a></nav></div></header>
+<main id="main">
+<div class="hero"><div class="wrap"><div class="eyebrow">MODUL 16 · SIDA 2 AV 9</div><h1>Tokens och sannolikhet</h1><p class="lead">En stor språkmodell (LLM, large language model) gör i grunden en sak om och om igen: den förutsäger vad som bör komma härnäst i en text. Allt annat bygger på det.</p></div></div>
+
+<div class="pagewrap bare">
+<div class="panel">
+
+<h2>Från text till tokens</h2>
+<p>Modellen läser inte bokstäver eller hela ord. Texten delas först upp i <strong>tokens</strong>: vanliga ord, delar av ord, skiljetecken. ”Ventilationen” kan bli två eller tre tokens. Svenska ord delas ofta upp i fler tokens än engelska, eftersom modellerna har tränats på mer engelsk text. Varje token blir en talvektor som modellen kan räkna med.</p>
+</div>
+<div class="panel">
+<h2>Nästa token, igen och igen</h2>
+<figure><svg viewBox="0 0 600 250" width="100%" role="img" aria-label="Stapeldiagram med påhittade sannolikheter för nästa ord efter meningen Rum 214 var kallt eftersom. Värmen 38 procent, termostaten 21 procent, ventilationen 17 procent, fönstret 12 procent, det 8 procent, övriga 4 procent.">
+<text x="10" y="22" font-size="15" font-weight="bold" fill="#152938">”Rum 214 var kallt eftersom …”</text>
+<text x="10" y="42" font-size="12" fill="#5b6973">Påhittade sannolikheter för nästa ord, för att visa principen</text>
+<g font-size="13" fill="#152938">
+<text x="150" y="74" text-anchor="end">värmen</text><rect x="158" y="62" width="304" height="18" rx="3" fill="#476D88"/><text x="468" y="76">38 %</text>
+<text x="150" y="102" text-anchor="end">termostaten</text><rect x="158" y="90" width="168" height="18" rx="3" fill="#6EAEB9"/><text x="332" y="104">21 %</text>
+<text x="150" y="130" text-anchor="end">ventilationen</text><rect x="158" y="118" width="136" height="18" rx="3" fill="#6EAEB9"/><text x="300" y="132">17 %</text>
+<text x="150" y="158" text-anchor="end">fönstret</text><rect x="158" y="146" width="96" height="18" rx="3" fill="#6EAEB9"/><text x="260" y="160">12 %</text>
+<text x="150" y="186" text-anchor="end">det</text><rect x="158" y="174" width="64" height="18" rx="3" fill="#6EAEB9"/><text x="228" y="188">8 %</text>
+<text x="150" y="214" text-anchor="end">övriga</text><rect x="158" y="202" width="32" height="18" rx="3" fill="#d0d4d7"/><text x="196" y="216">4 %</text>
+</g></svg><figcaption>Principen för generering. Modellen beräknar en sannolikhet för varje möjlig nästa token, väljer en, lägger till den och börjar om. Siffrorna är påhittade. Egen figur.</figcaption></figure>
+<p>Modellen har under träningen sett enorma mängder text och lärt sig vilka fortsättningar som brukar följa på vilka sammanhang. När den svarar beräknar den en sannolikhet för varje möjlig nästa token, väljer en, lägger till den i texten och upprepar. Ett svar på hundra ord är alltså hundratals små val i rad.</p>
+<p>Valet görs inte alltid av den mest sannolika token. En inställning som ofta kallas <strong>temperatur</strong> styr hur mycket slump som tillåts. Låg temperatur ger förutsägbara, ibland stela svar. Högre temperatur ger mer variation, och fler överraskningar. Därför kan samma fråga ge olika svar vid olika tillfällen.</p>
+<div><h3>Tumregel</h3><div><strong>Sannolik text är inte kontrollerad text.</strong> Modellen väljer det som passar mönstret, inte det som är sant. Ofta sammanfaller de, eftersom träningsdatan innehåller mycket korrekt text. Men inte alltid.</div></div>
+<div><h3>Vanligt missförstånd</h3><div>”Modellen slår upp svaret i en databas.” En språkmodell har ingen tabell med fakta. Kunskapen finns utspridd i miljarder parametrar som mönster. Vissa tjänster kombinerar modellen med sökning i dokument eller på webben, men då är det sökningen som hämtar text, och modellen som formulerar svaret.</div></div>
+</div>
+<div class="panel">
+<div><h2>Snabb kontroll: förutsäg nästa ord</h2><p>Fortsätt meningarna med det ord du tror är mest sannolikt: ”Spara filen som PDF innan du …”, ”Absolut referens skrivs med ett …”. Lägg märke till att du gjorde ungefär det modellen gör: du gissade utifrån mönster du sett många gånger.</p></div>
+</div>
+
+</div>
+</main>
+<div class="pager"><a class="secondary" href="01_modulstart.html">Föregående sida</a><a href="03_kontext.html">Nästa sida</a></div>
+<footer class="site-foot"><a href="../../index.html">A323TG Digitala verktyg</a> · <a href="#" data-canvas="start">kurswebbsida</a> · uppdaterad 13 december 2026</footer>
+<script src="../../js/main.js" defer></script></body>
+</html>
+
+

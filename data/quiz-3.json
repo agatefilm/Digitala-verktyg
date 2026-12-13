@@ -1,0 +1,84 @@
+{
+ "modul": 3,
+ "titel": "Strukturera information",
+ "fragor": [
+  {
+   "nr": 1,
+   "fraga": "En projektgrupp har en mapp per medlem: Anna, Bilal, Chen och Dana. Bilal byter grupp mitt i projektet. Vilket problem är mest sannolikt?",
+   "alternativ": {
+    "A": "Bilals filer raderas automatiskt när kontot tas bort från gruppen",
+    "B": "OneDrive slutar synkronisera mappen",
+    "C": "Ingen vet om filerna i Bilals mapp fortfarande gäller eller var de hör hemma",
+    "D": "De övriga kan inte längre öppna filer som Bilal har skapat, eftersom skaparen alltid måste vara medlem i gruppen"
+   },
+   "ratt": "C",
+   "feedbackRatt": "Rätt. Mappar efter person blir svarta lådor när roller ändras. Ordna efter funktion och status.",
+   "feedbackFel": "Tekniken fungerar oftast. Problemet är att strukturen bygger på en person i stället för på funktion och status."
+  },
+  {
+   "nr": 2,
+   "fraga": "Vilket filnamn följer bäst en konsekvent namnkonvention för en granskad rapport?",
+   "alternativ": {
+    "A": "KorrLabb Rapport Granskad.docx",
+    "B": "rapport_14-2-26_v3.docx",
+    "C": "Rapport final GRANSKAD (Annas version).docx",
+    "D": "KorrLabb_Rapport_2026-02-14_v03_Granskad.docx"
+   },
+   "ratt": "D",
+   "feedbackRatt": "Rätt. Projekt, innehåll, ÅÅÅÅ-MM-DD, version med inledande nolla och status utan mellanslag.",
+   "feedbackFel": "Leta efter datum som ÅÅÅÅ-MM-DD, version med inledande nolla, status i stället för final och inga mellanslag eller parenteser."
+  },
+  {
+   "nr": 3,
+   "fraga": "Filerna Matning_v2.xlsx och Matning_v10.xlsx ligger i samma mapp. Varför visas v10 före v2 när mappen sorteras på namn?",
+   "alternativ": {
+    "A": "Sorteringen är slumpmässig när filnamnen är nästan lika",
+    "B": "Datorn jämför tecken för tecken, och 1 kommer före 2",
+    "C": "OneDrive sorterar alltid den senast ändrade filen först i listan oavsett vilket namn filen har",
+    "D": "Filen med högre versionsnummer har större filstorlek"
+   },
+   "ratt": "B",
+   "feedbackRatt": "Rätt. Därför används inledande nolla: v02 och v10 sorteras korrekt.",
+   "feedbackFel": "Namnsortering jämför tecken för tecken. Lösningen är inledande nollor, till exempel v02."
+  },
+  {
+   "nr": 4,
+   "fraga": "Analytikern i energiutredningen behöver rätta några orimliga mätvärden. Vad är det mest spårbara arbetssättet?",
+   "alternativ": {
+    "A": "Arbeta i en namngiven kopia och dokumentera ändringarna, medan originalet ligger orört",
+    "B": "Skicka originalet till mätteknikern och be hen rätta",
+    "C": "Rätta direkt i originalfilen eftersom versionshistoriken ändå sparar allt",
+    "D": "Radera de orimliga värdena i originalet och skriv en kommentar i rapporten"
+   },
+   "ratt": "A",
+   "feedbackRatt": "Rätt. Orörda original och dokumenterade kopior gör att resultatet kan kontrolleras och återskapas.",
+   "feedbackFel": "Versionshistorik är en säkerhetsnät, inte en metod för spårbar bearbetning. Originaldata ska bevaras orörda."
+  },
+  {
+   "nr": 5,
+   "fraga": "OneDrive sparar versionshistorik automatiskt. Varför kan det ändå vara klokt att skriva v03 och Granskad i filnamnet?",
+   "alternativ": {
+    "A": "Filnamnet ersätter behovet av versionshistorik helt",
+    "B": "Versionshistoriken visar inte vilken version som granskats eller levererats",
+    "C": "Versionshistoriken sparas bara i sju dagar",
+    "D": "Utan versionsnummer i namnet kan OneDrive inte synkronisera filen mellan dator och moln"
+   },
+   "ratt": "B",
+   "feedbackRatt": "Rätt. Versionshistorik för vardagen, versionsnummer och status för milstolpar.",
+   "feedbackFel": "Versionshistoriken registrerar ändringar men inte projektets beslut, till exempel vilken version som granskats."
+  },
+  {
+   "nr": 6,
+   "fraga": "Du ska föreslå en mappstruktur för ett nytt projekt med fem roller och en extern beställare. Vad gör du först?",
+   "alternativ": {
+    "A": "Frågar om arbetsflöde, roller, original, åtkomst och leverans",
+    "B": "Ritar ett detaljerat mappträd med tio nivåer så att allt får en plats",
+    "C": "Skapar en mapp per person så att alla har eget utrymme",
+    "D": "Kopierar strukturen från ett tidigare projekt utan ändringar"
+   },
+   "ratt": "A",
+   "feedbackRatt": "Rätt. Krav före lösning: strukturen ska spegla projektets arbetsflöde och behov.",
+   "feedbackFel": "En struktur som designas utan kunskap om roller, original och leveranser blir en gissning."
+  }
+ ]
+}

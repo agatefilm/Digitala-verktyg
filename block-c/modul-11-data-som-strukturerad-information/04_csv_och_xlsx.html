@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modul 11 · Data som strukturerad information · CSV och XLSX | A323TG Digitala verktyg</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Hoppa till innehållet</a>
+<header class="site-top"><div class="wrap"><a class="brand" href="../../index.html">A323TG · Digitala verktyg</a><nav class="pagenav" aria-label="Sidor i modulen"><a href="01_modulstart.html">1</a><a href="02_data_som_struktur.html">2</a><a href="03_datatyper_och_saknade_varden.html">3</a><a class="cur" href="04_csv_och_xlsx.html">4</a><a href="05_datadetektiven.html">5</a><a href="06_forelasning.html">6</a><a href="07_aktivitet_hitta_felen.html">7</a><a href="08_sammanfattning.html">8</a></nav></div></header>
+<main id="main">
+<div class="hero"><div class="wrap"><div class="eyebrow">MODUL 11 · SIDA 4 AV 8</div><h1>CSV och XLSX</h1><p class="lead">Mätdata kommer sällan som en snygg Excelfil. Den kommer som export från ett styrsystem, en loggare eller en databas, ofta som CSV. Att flytta den till Excel utan att något går sönder är en ingenjörsfärdighet.</p></div></div>
+
+<div class="pagewrap bare">
+<div class="panel">
+
+<h2>Utbytesformat och arbetsformat</h2>
+<p>Du mötte formaten redan i Modul 2. Nu handlar det om vad de betyder för data.</p>
+<div><table><caption>CSV jämfört med XLSX för data</caption><thead><tr><th scope="col"></th><th scope="col">CSV</th><th scope="col">XLSX</th></tr></thead><tbody><tr><th scope="row">Innehåll</th><td>Bara värden som text, en rad per post</td><td>Värden, formler, formatering, diagram, flera blad</td></tr><tr><th scope="row">Läses av</th><td>Nästan alla program och programmeringsspråk</td><td>Excel och kompatibla program</td></tr><tr><th scope="row">Risk</th><td>Avgränsare, decimaltecken och teckenkodning kan tolkas fel</td><td>Formler och formatering kan dölja hur ett värde uppstått</td></tr><tr><th scope="row">Använd för</th><td>Rådata, utbyte mellan system, arkivering av mätvärden</td><td>Analys, beräkningar och diagram</td></tr></tbody></table></div>
+</div>
+<div class="panel">
+<h2>Tre saker som går sönder vid import</h2>
+<div class="grid"><div class="card c-mint"><strong class="titel">Avgränsaren</strong><p>Svenska system använder ofta semikolon, internationella kommatecken. Fel avgränsare ger allt i en kolumn.</p></div><div class="card"><strong class="titel">Decimaltecknet</strong><p>21.4 med punkt kan bli text, eller i värsta fall ett datum, i en svensk Excel som väntar sig komma.</p></div><div class="card c-brons"><strong class="titel">Teckenkodningen</strong><p>Med fel kodning blir Våning och Närvaro till konstiga tecken. UTF-8 är standard i dag.</p></div></div>
+<p>Öppna därför inte en CSV-fil genom att dubbelklicka på den. Använd i stället importfunktionen i Excel (fliken Data, Från text/CSV). Där ser du en förhandsvisning och kan välja avgränsare, teckenkodning och vilka kolumner som ska tolkas som datum eller text innan något hamnar i bladet.</p>
+<div><h3>Tumregel</h3><div><strong>Spara rådata som den kom, och arbeta i en kopia.</strong> Lägg originalfilen i projektmappens rådatamapp (Modul 3), importera till en XLSX och skriv i filnamnet att det är en bearbetad version. Då kan du alltid gå tillbaka.</div></div>
+<div><h3>Vanligt missförstånd</h3><div>”Jag sparar min analys som CSV så att alla kan öppna den.” CSV sparar bara det som syns i det aktiva bladet. Formler, övriga blad och diagram försvinner. Excel varnar, men varningen klickas ofta bort.</div></div>
+</div>
+<div class="panel">
+<h2>Välj format efter syfte</h2>
+<ul><li><strong>Rådata från givare och system:</strong> behåll CSV, eller det format den kom i.</li><li><strong>Analys med formler och diagram:</strong> XLSX.</li><li><strong>Leverans av resultat till någon som ska läsa:</strong> PDF eller rapport, med en hänvisning till datafilen.</li><li><strong>Leverans av data till någon som ska räkna vidare:</strong> CSV plus en datadictionary.</li></ul>
+</div>
+<div class="panel">
+<div><h2>Snabb kontroll: välj format</h2><p>Du ska skicka två veckors mätvärden till en kollega som analyserar dem i Python. Vilket format väljer du, och vad skickar du med?</p></div>
+</div>
+
+</div>
+</main>
+<div class="pager"><a class="secondary" href="03_datatyper_och_saknade_varden.html">Föregående sida</a><a href="05_datadetektiven.html">Nästa sida</a></div>
+<footer class="site-foot"><a href="../../index.html">A323TG Digitala verktyg</a> · <a href="#" data-canvas="start">kurswebbsida</a> · uppdaterad 13 december 2026</footer>
+<script src="../../js/main.js" defer></script></body>
+</html>
+
+

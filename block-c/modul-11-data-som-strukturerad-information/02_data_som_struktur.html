@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modul 11 · Data som strukturerad information · Data som struktur | A323TG Digitala verktyg</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Hoppa till innehållet</a>
+<header class="site-top"><div class="wrap"><a class="brand" href="../../index.html">A323TG · Digitala verktyg</a><nav class="pagenav" aria-label="Sidor i modulen"><a href="01_modulstart.html">1</a><a class="cur" href="02_data_som_struktur.html">2</a><a href="03_datatyper_och_saknade_varden.html">3</a><a href="04_csv_och_xlsx.html">4</a><a href="05_datadetektiven.html">5</a><a href="06_forelasning.html">6</a><a href="07_aktivitet_hitta_felen.html">7</a><a href="08_sammanfattning.html">8</a></nav></div></header>
+<main id="main">
+<div class="hero"><div class="wrap"><div class="eyebrow">MODUL 11 · SIDA 2 AV 8</div><h1>Data som struktur</h1><p class="lead">En tabell kan se prydlig ut för ögat och ändå vara omöjlig att analysera. Det som avgör är inte färger och ramar, utan om varje rad, kolumn och cell betyder en sak.</p></div></div>
+
+<div class="pagewrap bare">
+<div class="panel">
+
+<h2>Observation, variabel och värde</h2>
+<p>Tänk på datatabellen som ett protokoll. Varje <strong>rad</strong> är en <strong>observation</strong>: en sak du har mätt eller registrerat vid ett tillfälle, till exempel ”rum B214 den 14 januari”. Varje <strong>kolumn</strong> är en <strong>variabel</strong>: en egenskap som mäts för alla observationer, till exempel innetemperatur eller elenergi. Där rad och kolumn möts står ett <strong>värde</strong>, och varje cell innehåller exakt ett värde.</p>
+<p>Den här formen kallas ofta en städad tabell, efter engelskans <em>tidy data</em>. Den är tråkig att titta på men lätt att räkna med. Excel, Python, R och databaser utgår alla från den. Sortering, filter, villkorsfunktioner och diagram fungerar direkt.</p>
+<div><table><caption>Utdrag ur Byggnad B:s energidata i städad form</caption><thead><tr><th scope="col">Datum</th><th scope="col">Rum</th><th scope="col">Rumstyp</th><th scope="col">Innetemp_medel_C</th><th scope="col">CO2_max_ppm</th><th scope="col">El_kWh</th></tr></thead><tbody><tr><th scope="row">2026-01-14</th><td>B205</td><td>Mötesrum</td><td>21,3</td><td>1 180</td><td>3,1</td></tr><tr><th scope="row">2026-01-14</th><td>B214</td><td>Kontor</td><td>20,6</td><td>940</td><td>5,7</td></tr><tr><th scope="row">2026-01-15</th><td>B205</td><td>Mötesrum</td><td>21,1</td><td>1 050</td><td>2,6</td></tr><tr><th scope="row">2026-01-15</th><td>B214</td><td>Kontor</td><td>20,6</td><td>980</td><td>6,0</td></tr></tbody></table></div>
+</div>
+<div class="panel">
+<h2>Fem sätt att förstöra en tabell</h2>
+<p>De flesta fel uppstår när en tabell byggs för att läsas av människor i stället för att analyseras. Känner du igen något?</p>
+<div class="grid"><div class="card c-mint"><strong class="titel">Sammanfogade celler</strong><p>En rubrik som spänner över flera kolumner gör att filter och sortering slutar fungera.</p></div><div class="card"><strong class="titel">Flera värden i en cell</strong><p>”21,3 / 18,9” eller ”B214, kontor”. Varje uppgift behöver en egen kolumn.</p></div><div class="card c-brons"><strong class="titel">Summor mitt i datan</strong><p>En rad ”Summa vecka 3” är inte en observation. Den dubbelräknas när du summerar kolumnen.</p></div><div class="card c-rosig"><strong class="titel">Färg som data</strong><p>Röd fyllning för ”för kallt” syns inte för en formel. Lägg informationen i en kolumn.</p></div><div class="card c-knoppa"><strong class="titel">Månader som kolumner</strong><p>Kolumnerna jan, feb och mar är egentligen värden i variabeln Månad. Det gör tabellen bred och svår att filtrera.</p></div></div>
+<div><h3>Tumregel</h3><div><strong>En rad, en observation. En kolumn, en variabel. En cell, ett värde.</strong> Allt annat, som summor, kommentarer och färgmarkeringar, hör hemma i ett separat analysblad.</div></div>
+<div><h3>Vanligt missförstånd</h3><div>”Det är bättre att lägga alla rum bredvid varandra, så ser jag allt på en gång.” Bred form är bra för en rapporttabell men dålig för rådata. När ett sjunde rum tillkommer måste alla formler och diagram byggas om. I lång form lägger du bara till rader.</div></div>
+</div>
+<div class="panel">
+<h2>Dokumentera strukturen</h2>
+<p>En datatabell utan beskrivning är bara siffror. Lägg därför ett blad som beskriver varje kolumn: namn, betydelse, enhet och tillåtna värden. Det kallas ofta <strong>datadictionary</strong> eller kodbok. I ett ingenjörsprojekt är det den som gör att en kollega, eller du själv om ett halvår, kan använda datan utan att gissa. DigComp 3.0 betonar just att strukturera och dokumentera data för andras skull.</p>
+</div>
+<div class="panel">
+<div><h2>Snabb kontroll: rätta en dålig tabell</h2><p>En tabell har rubrikerna <em>Rum | Jan (°C) | Feb (°C) | Mar (°C)</em> och röd fyllning på värden under 20. Hur ser samma data ut i städad form? Vilka kolumner får du? <details><summary>Visa förslag</summary><p>Rum | Månad | Innetemp_C | Under_20 (Ja/Nej). En rad per rum och månad. Den röda färgen blir en egen kolumn, eller räknas fram med en formel.</p></details></p></div>
+</div>
+
+</div>
+</main>
+<div class="pager"><a class="secondary" href="01_modulstart.html">Föregående sida</a><a href="03_datatyper_och_saknade_varden.html">Nästa sida</a></div>
+<footer class="site-foot"><a href="../../index.html">A323TG Digitala verktyg</a> · <a href="#" data-canvas="start">kurswebbsida</a> · uppdaterad 13 december 2026</footer>
+<script src="../../js/main.js" defer></script></body>
+</html>
+
+

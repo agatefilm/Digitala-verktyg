@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modul 16 · Språkmodeller och osäkerhet · Hallucination och verifiering | A323TG Digitala verktyg</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Hoppa till innehållet</a>
+<header class="site-top"><div class="wrap"><a class="brand" href="../../index.html">A323TG · Digitala verktyg</a><nav class="pagenav" aria-label="Sidor i modulen"><a href="01_modulstart.html">1</a><a href="02_tokens_och_sannolikhet.html">2</a><a href="03_kontext.html">3</a><a class="cur" href="04_hallucination_och_verifiering.html">4</a><a href="05_tokenlabbet.html">5</a><a href="06_ai_intervju_llm_inifran.html">6</a><a href="07_forelasning.html">7</a><a href="08_efteranalys.html">8</a><a href="09_sammanfattning.html">9</a></nav></div></header>
+<main id="main">
+<div class="hero"><div class="wrap"><div class="eyebrow">MODUL 16 · SIDA 4 AV 9</div><h1>Hallucination och verifiering</h1><p class="lead">När en språkmodell skriver något som låter rimligt men är fel, kallas det ofta hallucination. Ordet är en metafor, men fenomenet är verkligt och följer direkt av hur modellen fungerar.</p></div></div>
+
+<div class="pagewrap bare">
+<div class="panel">
+
+<h2>Varför modellen hittar på</h2>
+<p>Modellen är tränad att producera text som passar mönstret. En referens ser ut som en referens: författare, år, titel, tidskrift. Om modellen inte har en verklig referens att återge, kan den ändå generera något som har rätt form. Samma sak gäller siffror, standarder, paragrafer och funktionsnamn. Modellen har ingen inbyggd signal som säger ”det här vet jag inte”. Nyare modeller och tjänster säger oftare att de är osäkra, och kan söka i källor, men felen minskar, de försvinner inte.</p>
+</div>
+<div class="panel">
+<h2>Var felen brukar finnas</h2>
+<div class="grid"><div class="card c-mint"><strong class="titel">Referenser och citat</strong><p>Titlar, författare, DOI och sidnummer som ser riktiga ut men inte finns. Du såg det i Modul 9.</p></div><div class="card"><strong class="titel">Siffror och beräkningar</strong><p>Värden, enheter och mellanled. En modell som räknar i text kan tappa en tiopotens.</p></div><div class="card c-brons"><strong class="titel">Regler och standarder</strong><p>Paragrafnummer, gränsvärden och lokala regler, som dessutom ändras över tid.</p></div><div class="card c-rosig"><strong class="titel">Aktuella händelser</strong><p>Allt som hänt efter modellens träningsdata, om tjänsten inte söker på webben.</p></div></div>
+</div>
+<div class="panel">
+<h2>Verifiera i tre steg</h2>
+<ol><li><strong>Markera</strong> varje påstående som är faktauppgift, siffra, källa eller regel.</li><li><strong>Kontrollera</strong> mot en primärkälla: standarden, myndighetens sida, originalartikeln, din egen beräkning.</li><li><strong>Dokumentera</strong> vad du kontrollerat och var. Det du inte kan kontrollera skriver du inte som fakta.</li></ol>
+<div><h3>Tumregel</h3><div><strong>Ju säkrare tonen, desto viktigare kontrollen.</strong> Säkerheten i språket säger ingenting om säkerheten i innehållet.</div></div>
+<div><h3>Vanligt missförstånd</h3><div>”Jag frågar modellen om den är säker.” Modellen kan svara ”ja, jag är säker” lika flytande som allt annat. Att fråga samma modell igen är ingen kontroll. Kontrollen görs mot en källa utanför modellen.</div></div>
+</div>
+<div class="panel">
+<div><h2>Snabb kontroll: markera kontrollbehov</h2><p>Ett AI-svar säger: ”Enligt Boverkets byggregler ska temperaturen i kontor vara minst 20 °C, vilket bekräftas av Andersson (2021).” Vilka två saker måste du kontrollera? <details><summary>Visa svar</summary><p>Att regeln och gränsvärdet faktiskt finns och gäller kontor, och att referensen existerar och säger det. Gå till originalkällan, i det här fallet den aktuella regelsamlingen, och sök upp referensen själv.</p></details></p></div>
+</div>
+
+</div>
+</main>
+<div class="pager"><a class="secondary" href="03_kontext.html">Föregående sida</a><a href="05_tokenlabbet.html">Nästa sida</a></div>
+<footer class="site-foot"><a href="../../index.html">A323TG Digitala verktyg</a> · <a href="#" data-canvas="start">kurswebbsida</a> · uppdaterad 13 december 2026</footer>
+<script src="../../js/main.js" defer></script></body>
+</html>
+
+

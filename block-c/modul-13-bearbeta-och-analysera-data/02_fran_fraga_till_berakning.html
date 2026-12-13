@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modul 13 · Bearbeta och analysera data · Från fråga till beräkning | A323TG Digitala verktyg</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Hoppa till innehållet</a>
+<header class="site-top"><div class="wrap"><a class="brand" href="../../index.html">A323TG · Digitala verktyg</a><nav class="pagenav" aria-label="Sidor i modulen"><a href="01_modulstart.html">1</a><a class="cur" href="02_fran_fraga_till_berakning.html">2</a><a href="03_villkorsfunktioner.html">3</a><a href="04_sortera_och_filtrera.html">4</a><a href="05_felsokning.html">5</a><a href="06_formelfelsokaren.html">6</a><a href="07_forelasning.html">7</a><a href="08_miniworkshop.html">8</a><a href="09_sammanfattning.html">9</a></nav></div></header>
+<main id="main">
+<div class="hero"><div class="wrap"><div class="eyebrow">MODUL 13 · SIDA 2 AV 9</div><h1>Från fråga till beräkning</h1><p class="lead">Den vanligaste orsaken till en dålig analys är inte en felaktig formel. Det är en oklar fråga. Innan du öppnar en enda funktion behöver du veta vad du letar efter.</p></div></div>
+
+<div class="pagewrap bare">
+<div class="panel">
+
+<h2>Tre steg från fråga till formel</h2>
+<div class="grid"><div class="card c-mint"><strong class="titel">1. Analysfråga</strong><p>Skriv frågan så att den går att besvara med ett tal. ”Är rum 214 kallt?” blir ”Hur många vardagar hade B214 ett dygnsminimum under 18 °C?”</p></div><div class="card"><strong class="titel">2. Variabel och villkor</strong><p>Vilken kolumn räknar du på (Innetemp_min_C)? Vilka villkor avgränsar (Rum = B214, Dagtyp = Vardag, värde &lt; 18)?</p></div><div class="card c-brons"><strong class="titel">3. Operation</strong><p>Vad gör du med raderna som uppfyller villkoren: räknar dem, summerar dem eller tar medelvärdet?</p></div></div>
+<div><table><caption>Exempel: frågor till energidatan</caption><thead><tr><th scope="col">Analysfråga</th><th scope="col">Variabel</th><th scope="col">Villkor</th><th scope="col">Operation</th></tr></thead><tbody><tr><th scope="row">Hur ofta var B214 kallt på morgonen?</th><td>Innetemp_min_C</td><td>Rum = B214, Dagtyp = Vardag, &lt; 18</td><td>Räkna (ANTAL.OMF)</td></tr><tr><th scope="row">Hur mycket el använde labbet i februari?</th><td>El_kWh</td><td>Rum = B101, Månad = 2</td><td>Summera (SUMMA.OMF)</td></tr><tr><th scope="row">Är det varmare på vardagar än helger?</th><td>Innetemp_medel_C</td><td>Rum = B214, Dagtyp = Vardag respektive Helg</td><td>Medelvärde (MEDEL.OMF), sedan skillnad</td></tr><tr><th scope="row">Vilket rum har oftast dålig luft?</th><td>CO2_max_ppm</td><td>Värde &gt; 1 000, per rum</td><td>Räkna per rum och jämför</td></tr></tbody></table></div>
+</div>
+<div class="panel">
+<h2>Gör ett överslag innan du räknar</h2>
+<p>När frågan är formulerad vet du också ungefär vad svaret kan bli. B214 har cirka 62 vardagar under kvartalet. Svaret på den första frågan måste alltså ligga mellan 0 och 62. Labbet använder runt 20 kWh per dygn, så februari bör ge ungefär 500–600 kWh. Om formeln säger 5 000 vet du direkt att något är fel.</p>
+<div><h3>Tumregel</h3><div><strong>Skriv frågan, villkoren och ett ungefärligt svar innan du skriver formeln.</strong> Det tar en minut och fångar de flesta fel.</div></div>
+<div><h3>Vanligt missförstånd</h3><div>”Jag räknar ut så mycket som möjligt och ser vad som verkar intressant.” Det ger ofta många tal men få svar, och risken att hitta ett mönster som bara är slump ökar. Börja med frågan.</div></div>
+</div>
+<div class="panel">
+<div><h2>Snabb kontroll: välj angreppssätt</h2><p>Förvaltaren undrar om datorsalen B310 drar mer el när fler är där. Vilka två variabler behöver du, och är det en summa, ett medelvärde eller något annat?</p></div>
+</div>
+
+</div>
+</main>
+<div class="pager"><a class="secondary" href="01_modulstart.html">Föregående sida</a><a href="03_villkorsfunktioner.html">Nästa sida</a></div>
+<footer class="site-foot"><a href="../../index.html">A323TG Digitala verktyg</a> · <a href="#" data-canvas="start">kurswebbsida</a> · uppdaterad 13 december 2026</footer>
+<script src="../../js/main.js" defer></script></body>
+</html>
+
+

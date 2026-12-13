@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modul 11 · Data som strukturerad information · Datatyper och saknade värden | A323TG Digitala verktyg</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Hoppa till innehållet</a>
+<header class="site-top"><div class="wrap"><a class="brand" href="../../index.html">A323TG · Digitala verktyg</a><nav class="pagenav" aria-label="Sidor i modulen"><a href="01_modulstart.html">1</a><a href="02_data_som_struktur.html">2</a><a class="cur" href="03_datatyper_och_saknade_varden.html">3</a><a href="04_csv_och_xlsx.html">4</a><a href="05_datadetektiven.html">5</a><a href="06_forelasning.html">6</a><a href="07_aktivitet_hitta_felen.html">7</a><a href="08_sammanfattning.html">8</a></nav></div></header>
+<main id="main">
+<div class="hero"><div class="wrap"><div class="eyebrow">MODUL 11 · SIDA 3 AV 8</div><h1>Datatyper och saknade värden</h1><p class="lead">Excel gissar vilken datatyp du menar när du skriver i en cell. Oftast gissar det rätt. När det gissar fel blir felet tyst: formeln fungerar, men räknar inte med det du tror.</p></div></div>
+
+<div class="pagewrap bare">
+<div class="panel">
+
+<h2>Fyra datatyper du måste känna igen</h2>
+<div><table><caption>Datatyper i kalkylblad</caption><thead><tr><th scope="col">Datatyp</th><th scope="col">Exempel</th><th scope="col">Känns igen på</th><th scope="col">Används till</th></tr></thead><tbody><tr><th scope="row">Tal</th><td>21,4 · 1 180 · −3,5</td><td>Högerjusteras som standard</td><td>Beräkningar, medelvärden, diagramaxlar</td></tr><tr><th scope="row">Text</th><td>B214 · Kontor · Vardag</td><td>Vänsterjusteras som standard</td><td>Kategorier att gruppera och filtrera på</td></tr><tr><th scope="row">Datum och tid</th><td>2026-01-14</td><td>Högerjusteras, är egentligen ett löpnummer</td><td>Tidsserier, sortering, filtrering på period</td></tr><tr><th scope="row">Logiskt värde</th><td>SANT · FALSKT</td><td>Centreras</td><td>Resultat av villkor, till exempel =B2&lt;20</td></tr></tbody></table></div>
+<p>Ett datum är i Excel ett tal: antalet dagar sedan en startpunkt, med ett datumformat ovanpå. Därför kan du räkna ut hur många dagar som ligger mellan två datum. Men om ett datum har tolkats som text, till exempel ”19/1/2026” i en fil där Excel väntar sig ”2026-01-19”, så sorteras det alfabetiskt och försvinner ur datumfilter.</p>
+</div>
+<div class="panel">
+<h2>Tal som inte är tal</h2>
+<p>Den vanligaste fällan är tal lagrade som text. Det händer när någon skriver enheten i cellen (”21,4 °C”), när en CSV-fil använder punkt som decimaltecken medan din Excel väntar sig komma, eller när ett mellanslag har följt med från ett annat system. Excel visar ofta en liten grön triangel i hörnet. Talet ser rätt ut, men SUMMA och MEDEL hoppar över det utan att säga något.</p>
+<div><h3>Snabbtest</h3><div>Jämför två formler på samma kolumn: =ANTAL(H2:H85) räknar bara tal (engelska COUNT) och =ANTALV(H2:H85) räknar alla celler som inte är tomma (COUNTA). Blir svaren olika finns det celler som ser ut som tal men inte är det.</div></div>
+</div>
+<div class="panel">
+<h2>Saknade värden: tom, noll eller −999?</h2>
+<p>Mätningar faller bort. En givare tappar kontakten, en fil skrivs inte. Frågan är hur det syns i datan. Tre vanliga varianter ger tre helt olika resultat:</p>
+<div class="grid"><div class="card c-mint"><strong class="titel">Tom cell</strong><p>Bästa valet. MEDEL och ANTAL hoppar över den, och det syns att värdet saknas.</p></div><div class="card"><strong class="titel">Noll</strong><p>Farligt. 0 °C eller 0 kWh är ett mätvärde. Medelvärdet dras ned utan varning.</p></div><div class="card c-brons"><strong class="titel">Kod som −999</strong><p>Vanligt i äldre system. Måste ersättas före analys, annars förstörs medelvärden och diagram.</p></div></div>
+<p>Ett exempel från Byggnad B: om en av sju dagar har CO₂-värdet −999 i stället för en tom cell blir veckans medelvärde cirka 630 ppm i stället för cirka 900 ppm. Ingen formel varnar.</p>
+<div><h3>Gissa inte</h3><div>Fyll inte i saknade värden med medelvärdet eller med ”ungefär vad det brukar vara”. Det skapar data som aldrig mätts. Låt cellen vara tom, räkna hur många värden som saknas och redovisa det i din analys.</div></div>
+<div><h3>Kontrollera ditt lärande</h3><div>Vilken datatyp ska kolumnerna <em>Rum</em>, <em>Datum</em>, <em>CO2_max_ppm</em> och <em>Dagtyp</em> ha? Vad händer med ANTAL.OM(Rum;"B214") om en cell innehåller ”B 214”?</div></div>
+</div>
+
+</div>
+</main>
+<div class="pager"><a class="secondary" href="02_data_som_struktur.html">Föregående sida</a><a href="04_csv_och_xlsx.html">Nästa sida</a></div>
+<footer class="site-foot"><a href="../../index.html">A323TG Digitala verktyg</a> · <a href="#" data-canvas="start">kurswebbsida</a> · uppdaterad 13 december 2026</footer>
+<script src="../../js/main.js" defer></script></body>
+</html>
+
+

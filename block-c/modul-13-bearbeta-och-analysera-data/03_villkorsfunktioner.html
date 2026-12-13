@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modul 13 · Bearbeta och analysera data · Villkorsfunktioner | A323TG Digitala verktyg</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Hoppa till innehållet</a>
+<header class="site-top"><div class="wrap"><a class="brand" href="../../index.html">A323TG · Digitala verktyg</a><nav class="pagenav" aria-label="Sidor i modulen"><a href="01_modulstart.html">1</a><a href="02_fran_fraga_till_berakning.html">2</a><a class="cur" href="03_villkorsfunktioner.html">3</a><a href="04_sortera_och_filtrera.html">4</a><a href="05_felsokning.html">5</a><a href="06_formelfelsokaren.html">6</a><a href="07_forelasning.html">7</a><a href="08_miniworkshop.html">8</a><a href="09_sammanfattning.html">9</a></nav></div></header>
+<main id="main">
+<div class="hero"><div class="wrap"><div class="eyebrow">MODUL 13 · SIDA 3 AV 9</div><h1>Villkorsfunktioner</h1><p class="lead">Villkorsfunktionerna räknar bara med de rader som uppfyller dina villkor. De är arbetshästarna i ingenjörsanalys i kalkylblad.</p></div></div>
+
+<div class="pagewrap bare">
+<div class="panel">
+
+<div><table><caption>Villkorsfunktioner</caption><thead><tr><th scope="col">Svensk Excel</th><th scope="col">Engelsk Excel</th><th scope="col">Gör</th></tr></thead><tbody><tr><th scope="row">ANTAL.OM / ANTAL.OMF</th><td>COUNTIF / COUNTIFS</td><td>Räknar rader som uppfyller ett eller flera villkor</td></tr><tr><th scope="row">SUMMA.OM / SUMMA.OMF</th><td>SUMIF / SUMIFS</td><td>Summerar värden på rader som uppfyller villkoren</td></tr><tr><th scope="row">MEDEL.OM / MEDEL.OMF</th><td>AVERAGEIF / AVERAGEIFS</td><td>Medelvärde av värden på rader som uppfyller villkoren</td></tr></tbody></table></div>
+</div>
+<div class="panel">
+<h2>Läs formeln som en mening</h2>
+<div>=ANTAL.OMF(Rådata!D2:D541;"B214"; Rådata!C2:C541;"Vardag"; Rådata!I2:I541;"&lt;18")</div>
+<p>Läs: <em>räkna raderna där Rum är B214 och Dagtyp är Vardag och Innetemp_min_C är mindre än 18.</em> Varje villkor är ett par: ett område och ett villkor. Alla villkor måste vara uppfyllda samtidigt. I energidatan blir svaret 11 av 62 vardagar.</p>
+<div>=SUMMA.OMF(Rådata!L2:L541; Rådata!D2:D541;"B101"; Rådata!B2:B541;2)</div>
+<p>För SUMMA.OMF och MEDEL.OMF kommer området du räknar på <strong>först</strong>, sedan villkorsparen. För SUMMA.OM med ett enda villkor är ordningen omvänd: villkorsområde, villkor och sist summaområde. Det är en klassisk felkälla, så kontrollera ordningen i funktionshjälpen.</p>
+</div>
+<div class="panel">
+<h2>Villkor som text, tal och cellreferens</h2>
+<ul><li>Exakt text: <code>"B214"</code>. Stavningen måste stämma, även mellanslag. Excel skiljer däremot inte på versaler och gemener.</li><li>Jämförelse: <code>"&lt;18"</code>, <code>"&gt;=26"</code> eller <code>"&lt;&gt;Helg"</code> (inte lika med).</li><li>Villkor från en cell: <code>"&lt;"&amp;B4</code>. Tecknet &amp; sätter ihop jämförelsen med värdet i B4. Då kan du ändra gränsen på ett ställe, precis som elpriset i Modul 12.</li><li>Rummet i en cell: <code>A9</code> utan citattecken. Används när du bygger en tabell med ett rum per rad.</li></ul>
+<div><h3>Tumregel</h3><div><strong>Bygg en sammanställningstabell med villkoret i en cell.</strong> Skriv rummen i kolumn A, en formel i B med A9 som villkor och låsta områden, och kopiera nedåt. Då får du alla rum med en formel, och du har tränat Modul 12.</div></div>
+<div><h3>Vanligt missförstånd</h3><div>”MEDEL.OM gav #DIVISION/0!, alltså är datan fel.” Oftast betyder det att <em>ingen rad</em> uppfyllde villkoret, till exempel för att villkoret är ”Kontor ” med ett mellanslag på slutet. Kontrollera villkoret med ANTAL.OMF först.</div></div>
+</div>
+<div class="panel">
+<div><h2>Snabb kontroll: fyll i saknade delar</h2><p>Medeltemperaturen i B214 på helger: =MEDEL.OMF(Rådata!H2:H541; Rådata!D2:D541; ___ ; ___ ; "Helg"). Vad saknas? <details><summary>Visa svar</summary><p>"B214" och Rådata!C2:C541. Svaret blir 18,6 °C, jämfört med 20,4 °C på vardagar.</p></details></p></div>
+</div>
+
+</div>
+</main>
+<div class="pager"><a class="secondary" href="02_fran_fraga_till_berakning.html">Föregående sida</a><a href="04_sortera_och_filtrera.html">Nästa sida</a></div>
+<footer class="site-foot"><a href="../../index.html">A323TG Digitala verktyg</a> · <a href="#" data-canvas="start">kurswebbsida</a> · uppdaterad 13 december 2026</footer>
+<script src="../../js/main.js" defer></script></body>
+</html>
+
+

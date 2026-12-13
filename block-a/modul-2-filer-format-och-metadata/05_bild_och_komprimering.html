@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modul 2 · Filer, format och metadata · Bilder, upplösning och komprimering | A323TG Digitala verktyg</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Hoppa till innehållet</a>
+<header class="site-top"><div class="wrap"><a class="brand" href="../../index.html">A323TG · Digitala verktyg</a><nav class="pagenav" aria-label="Sidor i modulen"><a href="01_modulstart.html">1</a><a href="02_vad_ar_en_fil.html">2</a><a href="03_metadata.html">3</a><a href="04_valj_format.html">4</a><a class="cur" href="05_bild_och_komprimering.html">5</a><a href="06_formatlabbet.html">6</a><a href="07_forelasning.html">7</a><a href="08_aktivitet_formatcase.html">8</a><a href="09_sammanfattning.html">9</a></nav></div></header>
+<main id="main">
+<div class="hero"><div class="wrap"><div class="eyebrow">MODUL 2 · SIDA 5 AV 9</div><h1>Bilder, upplösning och komprimering</h1><p class="lead">Ett diagram som ser skarpt ut på skärmen kan bli suddigt i rapporten. Orsaken är nästan alltid valet mellan raster och vektor eller en komprimering som tagit bort detaljer.</p></div></div>
+
+<div class="pagewrap bare">
+<div class="panel">
+
+<h2>Raster och vektor</h2>
+<p>En <strong>rasterbild</strong> är ett rutnät av pixlar där varje pixel har en färg. Foton och skärmbilder är raster. Hur skarp bilden blir beror på hur många pixlar den har i förhållande till hur stort den visas. Förstorar du en liten bild måste programmet hitta på pixlar som inte finns, och bilden blir suddig eller trappstegsformad.</p>
+<p>En <strong>vektorbild</strong> beskriver former med geometri: linjer, kurvor, fyllnader och text. Programmet räknar om formerna vid varje storlek, så kanterna förblir skarpa. Diagram, ritningar, symboler och logotyper passar därför ofta som vektor, till exempel SVG, EMF eller PDF. CAD-ritningar i bygg- och energiprojekt är i grunden vektorbaserade.</p>
+<figure aria-labelledby="m2-rv-caption"><div role="img" aria-label="Vänster: en cirkel byggd av 12 gånger 12 pixlar som ser trappstegsformad ut när den förstoras. Höger: samma cirkel som vektor med slät kant."><div class="grid"><div class="card c-mint"><strong class="titel">Raster, förstorad</strong><div><div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div><div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div><div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div><div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div><div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div><div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div><div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div><div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div><div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div><div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div><div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div><div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div></div><p>12 × 12 pixlar. Kanten blir trappstegsformad.</p></div><div class="card"><strong class="titel">Vektor, samma förstoring</strong><div><div></div></div><p>Beskrivs som en cirkel med mittpunkt och radie. Kanten är alltid slät.</p></div></div></div><figcaption id="m2-rv-caption"><strong>Samma form som raster och som vektor vid kraftig förstoring.</strong> Illustration framtagen för A323TG.</figcaption></figure>
+</div>
+<div class="panel">
+<h2>Förlustfri och förstörande komprimering</h2>
+<div class="grid"><div class="card c-brons"><strong class="titel">Förlustfri</strong><p>Filen blir mindre men kan packas upp till exakt samma innehåll. PNG och ZIP fungerar så. Passar diagram, skärmbilder och data.</p></div><div class="card c-rosig"><strong class="titel">Förstörande</strong><p>Detaljer som ögat har svårt att se tas bort för att filen ska bli mycket mindre. JPEG fungerar så. Passar foton.</p></div><div class="card c-knoppa"><strong class="titel">Generationsförlust</strong><p>Varje gång en JPEG öppnas, ändras och sparas igen komprimeras den på nytt. Efter många varv syns blockiga mönster.</p></div></div>
+<div><h3>Vanligt missförstånd</h3><div>”Jag gör bilden skarpare genom att öka upplösningen i efterhand.” Fler pixlar skapar inte fler detaljer. Gå tillbaka till originalet, exportera diagrammet i högre upplösning eller som vektor.</div></div>
+<div><h3>Tumregel</h3><div><strong>Foto blir JPEG, skärmbild och diagram blir PNG eller vektor.</strong> Spara originalet orört och gör en mindre kopia för webben eller e-post.</div></div>
+</div>
+<div class="panel">
+<div><h2>Snabb kontroll</h2><p>Ta en skärmbild av ett diagram och spara den både som PNG och som JPEG med låg kvalitet. Zooma in på texten i båda. Var syns skillnaden först?</p></div>
+</div>
+
+</div>
+</main>
+<div class="pager"><a class="secondary" href="04_valj_format.html">Föregående sida</a><a href="06_formatlabbet.html">Nästa sida</a></div>
+<footer class="site-foot"><a href="../../index.html">A323TG Digitala verktyg</a> · <a href="#" data-canvas="start">kurswebbsida</a> · uppdaterad 13 december 2026</footer>
+<script src="../../js/main.js" defer></script></body>
+</html>
+
+

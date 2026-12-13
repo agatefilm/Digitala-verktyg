@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modul 12 · Formler och cellreferenser · Relativa och absoluta referenser | A323TG Digitala verktyg</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Hoppa till innehållet</a>
+<header class="site-top"><div class="wrap"><a class="brand" href="../../index.html">A323TG · Digitala verktyg</a><nav class="pagenav" aria-label="Sidor i modulen"><a href="01_modulstart.html">1</a><a href="02_formler_och_funktioner.html">2</a><a class="cur" href="03_relativa_och_absoluta_referenser.html">3</a><a href="04_grundfunktioner_och_rimlighet.html">4</a><a href="05_referenslabbet.html">5</a><a href="06_forelasning.html">6</a><a href="07_ai_excelhandledaren.html">7</a><a href="08_sammanfattning.html">8</a></nav></div></header>
+<main id="main">
+<div class="hero"><div class="wrap"><div class="eyebrow">MODUL 12 · SIDA 3 AV 8</div><h1>Relativa och absoluta referenser</h1><p class="lead">Det som gör kalkylblad kraftfulla är att du skriver en formel en gång och kopierar den. Det som gör dem farliga är att kopian inte alltid gör det du tror.</p></div></div>
+
+<div class="pagewrap bare">
+<div class="panel">
+
+<h2>Relativ referens: formeln minns vägen, inte adressen</h2>
+<p>När du skriver =B6*C6 i D6 sparar Excel egentligen ”ta cellen två steg till vänster gånger cellen ett steg till vänster”. Kopierar du formeln till D7 blir det =B7*C7. Det är precis vad du vill när samma beräkning ska göras på varje rad.</p>
+</div>
+<div class="panel">
+<h2>Absolut referens: lås med $</h2>
+<p>Men om formeln i C7 är =B7*B4, där B4 är elpriset, blir kopian i C8 =B8*B5. B5 är tom, så kostnaden blir 0. Lösningen är att låsa priset: =B7*$B$4. Dollartecknet framför kolumnbokstaven låser kolumnen, dollartecknet framför radnumret låser raden. Tryck F4 när markören står i referensen för att växla mellan varianterna (på Mac: Cmd+T).</p>
+<div><table><caption>Vad händer när formeln kopieras ett steg ned och ett steg åt höger?</caption><thead><tr><th scope="col">Referens</th><th scope="col">Typ</th><th scope="col">Kopierad ned</th><th scope="col">Kopierad åt höger</th></tr></thead><tbody><tr><th scope="row">B4</th><td>Relativ</td><td>B5</td><td>C4</td></tr><tr><th scope="row">$B$4</th><td>Absolut</td><td>$B$4</td><td>$B$4</td></tr><tr><th scope="row">$B4</th><td>Kolumnen låst</td><td>$B5</td><td>$B4</td></tr><tr><th scope="row">B$4</th><td>Raden låst</td><td>B$4</td><td>C$4</td></tr></tbody></table></div>
+</div>
+<div class="panel">
+<h2>Blandade referenser: när du kopierar åt två håll</h2>
+<p>Tänk dig en tabell med rummens elenergi i kolumn B och fyra olika elpriser på rad 5. Kostnaden i C6 är energin gånger priset. Formeln ska kopieras både nedåt och åt höger. Energin står alltid i kolumn B, så kolumnen låses: $B6. Priset står alltid på rad 5, så raden låses: C$5. Formeln =$B6*C$5 fungerar i hela tabellen. Det här är blad 4 i övningsfilen.</p>
+<div><h3>Tumregel</h3><div>Fråga för varje referens: <strong>ska den följa med när jag kopierar, eller stå still?</strong> Följ med: ingen $. Stå still åt alla håll: $ på båda. Stå still åt ett håll: $ framför det som inte ska ändras.</div></div>
+<div><h3>Vanligt missförstånd</h3><div>”Jag sätter $ överallt för säkerhets skull.” Då står allt still, och varje kopierad formel ger samma svar som den första. Det är ett av de vanligaste felen i Modul 13: villkoret blev låst och alla rum fick samma värde.</div></div>
+</div>
+<div class="panel">
+<div><h2>Snabb kontroll: förutsäg kopierad formel</h2><p>D6 innehåller =B6/$C$2*100. Vilken formel står i D9 efter att du kopierat nedåt? <details><summary>Visa svar</summary><p>=B9/$C$2*100. B6 är relativ och flyttar tre rader, $C$2 är absolut och står still.</p></details></p></div>
+</div>
+
+</div>
+</main>
+<div class="pager"><a class="secondary" href="02_formler_och_funktioner.html">Föregående sida</a><a href="04_grundfunktioner_och_rimlighet.html">Nästa sida</a></div>
+<footer class="site-foot"><a href="../../index.html">A323TG Digitala verktyg</a> · <a href="#" data-canvas="start">kurswebbsida</a> · uppdaterad 13 december 2026</footer>
+<script src="../../js/main.js" defer></script></body>
+</html>
+
+
