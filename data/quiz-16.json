@@ -1,0 +1,84 @@
+{
+ "modul": 16,
+ "titel": "Språkmodeller och osäkerhet",
+ "fragor": [
+  {
+   "nr": 1,
+   "fraga": "Du ställer samma fråga till en chattbot två gånger och får två formuleringar med delvis olika innehåll. Vad är den bästa förklaringen?",
+   "alternativ": {
+    "A": "Modellen väljer tokens med ett inslag av slump",
+    "B": "Det första svaret sparades och rättades automatiskt",
+    "C": "Modellen har tränats om mellan de två frågorna",
+    "D": "Tjänsten hämtade svaren från två olika databaser"
+   },
+   "ratt": "A",
+   "feedbackRatt": "Rätt. Temperaturen ger variation. Inget av svaren är kontrollerat.",
+   "feedbackFel": "Tänk på hur svaret byggs upp, token för token. Se Modul 16 sida 2."
+  },
+  {
+   "nr": 2,
+   "fraga": "Vad är en token?",
+   "alternativ": {
+    "A": "En bit text som modellen räknar med, till exempel en orddel",
+    "B": "En hel mening i modellens svar",
+    "C": "En sammanfattning av hela frågan",
+    "D": "Ett lösenord eller en nyckel som krävs för att få använda en språkmodell"
+   },
+   "ratt": "A",
+   "feedbackRatt": "Rätt. Texten delas upp i tokens innan modellen kan bearbeta den.",
+   "feedbackFel": "Se Modul 16 sida 2."
+  },
+  {
+   "nr": 3,
+   "fraga": "Du klistrar in mätdata från rum 214 och frågar varför rummet är kallt. Svaret blir mer relevant än utan data. Varför?",
+   "alternativ": {
+    "A": "Modellen kan nu garantera att svaret är rätt",
+    "B": "Mätdatan ingår i kontexten som modellen bygger sitt svar på",
+    "C": "Modellen lärde sig av datan och är nu tränad på Byggnad B",
+    "D": "Modellen kontrollerade datan mot en databas"
+   },
+   "ratt": "B",
+   "feedbackRatt": "Rätt. Kontexten påverkar svaret, men svaret är fortfarande en tolkning som ska granskas.",
+   "feedbackFel": "Skilj på kontext och träning. Se Modul 16 sida 3."
+  },
+  {
+   "nr": 4,
+   "fraga": "Ett AI-svar innehåller: ”Enligt föreskrift X § 14 ska temperaturen vara minst 21,5 °C (Lindgren 2022).” Vad är bästa sättet att kontrollera påståendet?",
+   "alternativ": {
+    "A": "Kontrollera att referensen har rätt format enligt Harvardsystemet",
+    "B": "Fråga chattboten om den är säker på sitt svar",
+    "C": "Ställa samma fråga till en annan chattbot och jämföra",
+    "D": "Söka upp föreskriften och referensen själv"
+   },
+   "ratt": "D",
+   "feedbackRatt": "Rätt. Verifiering görs mot källor utanför modellen.",
+   "feedbackFel": "Att fråga igen är ingen kontroll. Se Modul 16 sida 4."
+  },
+  {
+   "nr": 5,
+   "fraga": "Agenten i Modul 16 säger: ”Jag tänker efter innan jag svarar.” Hur ska påståendet bäst klassas?",
+   "alternativ": {
+    "A": "Som ett tekniskt belägg, eftersom modellen beskriver sig själv inifrån",
+    "B": "Som en metafor för beräkningar",
+    "C": "Som ett bevis på att modellen är medveten",
+    "D": "Som en hänvisning till modellens tekniska dokumentation"
+   },
+   "ratt": "B",
+   "feedbackRatt": "Rätt. Behandla modellens självbeskrivning som en källa som ska granskas.",
+   "feedbackFel": "Modellen saknar säker insyn i sina egna beräkningar. Se Modul 16 sida 8."
+  },
+  {
+   "nr": 6,
+   "fraga": "En kurskamrat har en mycket lång chatt med tre bifogade rapporter. Mot slutet blandar chattboten ihop uppgifter från den första rapporten. Vilket råd är bäst?",
+   "alternativ": {
+    "A": "Be chattboten att anstränga sig mer",
+    "B": "Klistra in alla tre rapporterna en gång till i samma chatt",
+    "C": "Starta en ny chatt med bara det underlag som behövs för frågan",
+    "D": "Fortsätta i samma chatt och skriva frågan med versaler"
+   },
+   "ratt": "C",
+   "feedbackRatt": "Rätt. Kontextfönstret har en gräns, och för mycket underlag gör det viktiga svårare att hitta.",
+   "feedbackFel": "Se Modul 16 sida 3 om kontextfönstret."
+  }
+ ]
+}

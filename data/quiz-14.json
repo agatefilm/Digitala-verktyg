@@ -1,0 +1,84 @@
+{
+ "modul": 14,
+ "titel": "Visualisering och tolkning",
+ "fragor": [
+  {
+   "nr": 1,
+   "fraga": "Förvaltaren vill se hur innetemperaturen i B220 förändras från januari till juni. Vilket diagram väljer du?",
+   "alternativ": {
+    "A": "Punktdiagram med rum på x-axeln",
+    "B": "Stapeldiagram med ett rum per stapel",
+    "C": "Cirkeldiagram med en bit per månad",
+    "D": "Linjediagram med tid på x-axeln"
+   },
+   "ratt": "D",
+   "feedbackRatt": "Rätt. Förändring över tid visas bäst med en linje.",
+   "feedbackFel": "Vad gäller frågan: tid, jämförelse eller samband? Se Modul 14 sida 2."
+  },
+  {
+   "nr": 2,
+   "fraga": "Ett stapeldiagram visar el för tre kontor: 168, 158 och 169 kWh. Y-axeln börjar på 150. Vad är problemet?",
+   "alternativ": {
+    "A": "Små skillnader ser stora ut",
+    "B": "Diagrammet saknar rutnät",
+    "C": "Värdena borde avrundas till hela tiotal",
+    "D": "Staplarna borde vara liggande så att rumsnamnen får plats och kan läsas utan lutning"
+   },
+   "ratt": "A",
+   "feedbackRatt": "Rätt. Staplar ska börja på noll. Här ser 6 % ut som en halvering.",
+   "feedbackFel": "Vad bär värdet i ett stapeldiagram? Se Modul 14 sida 3."
+  },
+  {
+   "nr": 3,
+   "fraga": "Ett diagram visar el och CO₂ med två y-axlar, och kurvorna ligger nästan ovanpå varandra. Vad kan du säga?",
+   "alternativ": {
+    "A": "Diagrammet visar att ventilationen styrs av elen",
+    "B": "El och CO₂ har ett starkt orsakssamband i rummet",
+    "C": "Att skalvalet kan skapa likheten, så diagrammet bevisar inget samband",
+    "D": "Diagrammet är tydligt eftersom båda måtten syns samtidigt och kan jämföras dag för dag utan att byta diagram"
+   },
+   "ratt": "C",
+   "feedbackRatt": "Rätt. Visa sambandet i ett punktdiagram eller två diagram med samma x-axel.",
+   "feedbackFel": "Vem bestämmer var kurvorna hamnar i ett diagram med två skalor? Se Modul 14 sida 3."
+  },
+  {
+   "nr": 4,
+   "fraga": "Vilken formulering är en observation, inte en förklaring?",
+   "alternativ": {
+    "A": "B220 hade dygnsmedel över 26 °C på fem vardagar",
+    "B": "B220 har sämre ventilation än övriga rum",
+    "C": "Solskydd skulle lösa problemet i B220",
+    "D": "B220 blir varmt eftersom fönstren vetter mot söder och saknar utvändigt solskydd"
+   },
+   "ratt": "A",
+   "feedbackRatt": "Rätt. Observationen beskriver vad datan visar, med värde, tid och rum.",
+   "feedbackFel": "En observation säger vad, inte varför. Se Modul 14 sida 4."
+  },
+  {
+   "nr": 5,
+   "fraga": "Inne- och utetemperatur i B220 samvarierar starkt under april–juni. Vilken slutsats håller?",
+   "alternativ": {
+    "A": "Innetemperaturen påverkar utetemperaturen",
+    "B": "Sambandet finns, men solinstrålning kan vara en gemensam orsak som behöver kontrolleras",
+    "C": "Sambandet visar att rummet behöver kylning",
+    "D": "Utetemperaturen orsakar övertemperaturen i rummet"
+   },
+   "ratt": "B",
+   "feedbackRatt": "Rätt. Ett samband är inte en orsak. Skriv vad som behöver kontrolleras.",
+   "feedbackFel": "Kan något tredje påverka båda mätvärdena? Se Modul 14 sida 4."
+  },
+  {
+   "nr": 6,
+   "fraga": "Ett AI-verktyg gör ett diagram och skriver: ”Rum B214 använder dramatiskt mindre el än övriga kontor.” Vad kontrollerar du först?",
+   "alternativ": {
+    "A": "Att diagrammet har tydliga färger och att förklaringen står bredvid staplarna",
+    "B": "Axelns startvärde och den faktiska skillnaden",
+    "C": "Att AI-verktyget är populärt bland ingenjörer",
+    "D": "Att texten är grammatiskt korrekt"
+   },
+   "ratt": "B",
+   "feedbackRatt": "Rätt. Kontrollera skalan och räkna skillnaden själv innan du använder ordet dramatiskt.",
+   "feedbackFel": "Vad kan få en liten skillnad att se stor ut? Se Modul 14 sida 3 och 6."
+  }
+ ]
+}
