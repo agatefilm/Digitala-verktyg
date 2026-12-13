@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modul 12 · Formler och cellreferenser · Formler och funktioner | A323TG Digitala verktyg</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Hoppa till innehållet</a>
+<header class="site-top"><div class="wrap"><a class="brand" href="../../index.html">A323TG · Digitala verktyg</a><nav class="pagenav" aria-label="Sidor i modulen"><a href="01_modulstart.html">1</a><a class="cur" href="02_formler_och_funktioner.html">2</a><a href="03_relativa_och_absoluta_referenser.html">3</a><a href="04_grundfunktioner_och_rimlighet.html">4</a><a href="05_referenslabbet.html">5</a><a href="06_forelasning.html">6</a><a href="07_ai_excelhandledaren.html">7</a><a href="08_sammanfattning.html">8</a></nav></div></header>
+<main id="main">
+<div class="hero"><div class="wrap"><div class="eyebrow">MODUL 12 · SIDA 2 AV 8</div><h1>Formler och funktioner</h1><p class="lead">En formel är en instruktion till kalkylbladet: hämta de här värdena, gör den här operationen, visa resultatet. Att kunna läsa en formel är lika viktigt som att kunna skriva den.</p></div></div>
+
+<div class="pagewrap bare">
+<div class="panel">
+
+<h2>Anatomin hos en formel</h2>
+<div>=SUMMA(B6:B10) / C11 * $B$4</div>
+<div><table><caption>Formelns delar</caption><thead><tr><th scope="col">Del</th><th scope="col">Exempel</th><th scope="col">Betyder</th></tr></thead><tbody><tr><th scope="row">Likhetstecken</th><td>=</td><td>Det här är en beräkning, inte text. Utan = visas formeln som den är skriven.</td></tr><tr><th scope="row">Funktion</th><td>SUMMA( … )</td><td>En färdig beräkning. Namnet följs av parentes med argument.</td></tr><tr><th scope="row">Område</th><td>B6:B10</td><td>Alla celler från B6 till B10.</td></tr><tr><th scope="row">Operator</th><td>/ och *</td><td>Division och multiplikation. Övriga: + − och ^ för upphöjt.</td></tr><tr><th scope="row">Referens</th><td>C11, $B$4</td><td>Hämta värdet från en annan cell. Med $ låses referensen.</td></tr></tbody></table></div>
+</div>
+<div class="panel">
+<h2>Räkneordning och parenteser</h2>
+<p>Excel följer samma prioritetsordning som matematiken: först upphöjt, sedan multiplikation och division, sist addition och subtraktion. =20+2*3 blir 26, inte 66. Vill du ha något annat använder du parenteser. En bra vana är att sätta parenteser även när de inte krävs, om det gör formeln lättare att läsa.</p>
+</div>
+<div class="panel">
+<h2>Svensk och engelsk Excel</h2>
+<p>Funktionsnamnen är översatta. SUMMA heter SUM i engelsk Excel, MEDEL heter AVERAGE och ANTAL.OM heter COUNTIF. Dessutom skiljer svensk Excel argument med semikolon, eftersom kommatecknet är decimaltecken. Engelsk Excel använder kommatecken.</p>
+<div><table><caption>Samma formel i två språkversioner</caption><thead><tr><th scope="col"></th><th scope="col">Svensk Excel</th><th scope="col">Engelsk Excel</th></tr></thead><tbody><tr><th scope="row">Summa</th><td>=SUMMA(B6:B10)</td><td>=SUM(B6:B10)</td></tr><tr><th scope="row">Medelvärde</th><td>=MEDEL(B6:B36)</td><td>=AVERAGE(B6:B36)</td></tr><tr><th scope="row">Avrunda</th><td>=AVRUNDA(D5;1)</td><td>=ROUND(D5,1)</td></tr></tbody></table></div>
+<p>Det spelar roll när du hittar en formel på nätet eller får ett förslag från en AI. Excel översätter automatiskt formler som redan finns i en fil, men inte text du klistrar in. Ett engelskt funktionsnamn i svensk Excel ger felvärdet #NAMN?.</p>
+<div><h3>Tumregel</h3><div><strong>Skriv aldrig ett tal i en formel som kan ändras.</strong> Pris, börvärde, omräkningsfaktor och gränsvärde står i egna celler med en etikett bredvid. Formeln hänvisar dit. Då syns antagandena, och de går att ändra på ett ställe.</div></div>
+<div><h3>Vanligt missförstånd</h3><div>”Formeln fungerar, alltså är den rätt.” En formel kan ge ett tal utan felvärde och ändå räkna på fel celler. Klicka på resultatcellen och läs formeln: pekar den dit du tror?</div></div>
+</div>
+<div class="panel">
+<div><h2>Snabb kontroll: skriv enkla formler</h2><p>Cell B6 innehåller 6,5 kWh. Skriv en formel som räknar om till MJ (1 kWh = 3,6 MJ) och en som räknar kostnaden om elpriset står i B4. <details><summary>Visa förslag</summary><p>=B6*3,6 och =B6*$B$4. Omräkningsfaktorn 3,6 är en fysikalisk konstant och kan stå i formeln. Priset ändras och ska därför stå i en cell.</p></details></p></div>
+</div>
+
+</div>
+</main>
+<div class="pager"><a class="secondary" href="01_modulstart.html">Föregående sida</a><a href="03_relativa_och_absoluta_referenser.html">Nästa sida</a></div>
+<footer class="site-foot"><a href="../../index.html">A323TG Digitala verktyg</a> · <a href="#" data-canvas="start">kurswebbsida</a> · uppdaterad 13 december 2026</footer>
+<script src="../../js/main.js" defer></script></body>
+</html>
+
+
