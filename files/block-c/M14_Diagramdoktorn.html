@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diagramdoktorn | A323TG Digitala verktyg</title>
+<style>:root{--norrsken:#152938;--brons:#836344;--blamussla:#476D88;--mint:#6EAEB9;--rosig:#A86465;--knoppa:#9FB07C;--honung:#DFBB62;--morgonsol:#F7E2AA;--bg:#fefcf6;--kant:#d0d4d7;--dampad:#5b6973}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--norrsken);font-family:Arial,Helvetica,sans-serif;line-height:1.6;font-size:17px}
+a{color:var(--blamussla)}:focus-visible{outline:3px solid var(--honung);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px;z-index:9}
+.top{background:var(--norrsken);color:#fff;padding:10px 0;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase}
+.wrap{width:min(1000px,calc(100% - 28px));margin:auto}
+.hero{background:var(--norrsken);color:#fff;padding:34px 0 40px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:var(--mint);opacity:.85;right:-70px;top:-110px}
+.hero:after{content:"";position:absolute;width:120px;height:120px;border-radius:50%;background:var(--rosig);opacity:.9;right:150px;bottom:-80px}
+.eyebrow{color:var(--morgonsol);font-weight:bold;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem}
+h1{font-family:Georgia,serif;font-size:clamp(1.9rem,5vw,3rem);margin:.3rem 0 .6rem;max-width:760px;line-height:1.15}
+.lead{max-width:720px;color:rgba(255,255,255,.9);font-size:1.1rem;margin:0}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.badge{border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:5px 11px;font-size:.82rem}
+main{padding:26px 0 60px}
+.card{background:#fff;border:1px solid var(--kant);border-radius:16px;padding:22px;margin:0 0 20px;box-shadow:0 10px 28px rgba(21,41,56,.08)}
+.card h2{font-family:Georgia,serif;margin:0 0 10px;font-size:1.45rem}.card h3{margin:16px 0 6px;font-size:1.05rem}
+.progress{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 16px}.dot{width:30px;height:8px;border-radius:6px;background:var(--kant)}.dot.ok{background:var(--knoppa)}.dot.cur{background:var(--blamussla)}
+.scen{font-size:1.08rem;background:#d1dae1;border-left:6px solid var(--blamussla);border-radius:0 12px 12px 0;padding:14px 16px;margin:0 0 14px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;font:inherit;background:#fff;border:2px solid var(--kant);border-radius:12px;padding:12px 14px;cursor:pointer;color:var(--norrsken)}
+.opt:hover{border-color:var(--blamussla)}.opt[aria-pressed=true].good{border-color:var(--knoppa);background:#e6ebde}.opt[aria-pressed=true].bad{border-color:var(--rosig);background:#e9d8d8}
+.fb{margin-top:14px;border-radius:0 12px 12px 0;padding:12px 16px;display:none}.fb.show{display:block}.fb.good{background:#e6ebde;border-left:6px solid var(--knoppa)}.fb.bad{background:#e9d8d8;border-left:6px solid var(--rosig)}.fb.info{background:#f7eed8;border-left:6px solid #dfbb62}
+.nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{font:inherit;font-weight:bold;background:var(--norrsken);color:#fff;border:0;border-radius:10px;padding:11px 18px;cursor:pointer}.btn.sec{background:#fff;color:var(--norrsken);border:2px solid var(--norrsken)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+select,input[type=text],textarea{font:inherit;border:2px solid var(--kant);border-radius:8px;padding:6px 8px;background:#fff;color:var(--norrsken);max-width:100%}
+textarea{width:100%;min-height:80px}
+label{font-weight:bold}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.85rem;font-weight:bold}
+.ok{color:#576144}.no{color:#754646}
+.mono{font-family:Consolas,Menlo,monospace;background:var(--norrsken);color:#fff;border-radius:10px;padding:12px 14px;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--kant);padding:7px 9px;text-align:left;vertical-align:top}th{background:var(--norrsken);color:#fff}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+footer{color:var(--dampad);font-size:.85rem;padding:10px 0 30px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.dt td,.dt th{font-size:.92rem;padding:0}.dt td button{all:unset;display:block;width:100%;box-sizing:border-box;padding:6px 8px;cursor:pointer;min-height:1.6em}
+.dt td button:focus-visible{outline:3px solid var(--honung)}.dt td.mark{background:#f7eed8}.dt td.hit{background:#e6ebde}.dt td.miss{box-shadow:inset 0 0 0 3px var(--honung)}.dt td.fp{background:#e9d8d8}
+.tw{overflow-x:auto}.row{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin:10px 0}.row>div{min-width:150px}
+.legend{font-size:.85rem;color:var(--dampad)}.grid td,.grid th{text-align:right;font-family:Consolas,Menlo,monospace}.grid td.okc{background:#e6ebde}.grid td.badc{background:#e9d8d8}
+.res{font-size:1.3rem;font-weight:bold}.chk li{margin:3px 0}.sv{font-family:Consolas,Menlo,monospace;background:#d1dae1;border-radius:6px;padding:2px 6px}
+fieldset{border:1px solid var(--kant);border-radius:10px;padding:8px 12px;margin:0}legend{font-weight:bold;padding:0 4px}
+.chart{background:#fff;border:1px solid var(--kant);border-radius:12px;padding:8px}
+</style></head><body>
+<a class="skip" href="#main">Hoppa till innehållet</a>
+<div class="top"><div class="wrap">Högskolan i Borås · A323TG Digitala verktyg</div></div>
+<header class="hero"><div class="wrap"><div class="eyebrow">Interaktiv övning · Modul 14</div><h1>Diagramdoktorn</h1><p class="lead">Bygg om diagram tills de är ärliga och läsbara, bedöm vilseledande grafik och skilj observation från övertolkning.</p>
+<div class="badges"><span class="badge">⏱ 10–12 minuter</span><span class="badge">DigComp 3.0: 3.2, 1.2, 3.1</span><span class="badge">Kursmål 2.4, 3.1</span></div></div></header>
+<main id="main" class="wrap"><section class="card" aria-labelledby="d1-h"><h2 id="d1-h">Del 1: Bygg ett ärligt diagram</h2>
+<p>Välj en fråga. Ställ sedan in diagrammet tills det svarar på frågan och går att läsa rätt. Diagrammet ritas om direkt, och listan under visar vad som återstår.</p>
+<div class="row"><div><label for="q">Fråga</label><br><select id="q"><option value="0">Hur förändras innetemperaturen i B220 över halvåret?</option><option value="1">Vilket rum använde mest el i januari?</option><option value="2">Hänger inne- och utetemperatur ihop i B220?</option></select></div></div>
+<div class="row"><fieldset><legend>Diagramtyp</legend><label><input type="radio" name="typ" value="line" checked> Linje</label> <label><input type="radio" name="typ" value="bar"> Stapel</label> <label><input type="radio" name="typ" value="scatter"> Punkt</label></fieldset>
+<fieldset><legend>Utformning</legend><label><input type="checkbox" id="zero"> Y-axeln börjar på noll</label><br><label><input type="checkbox" id="unit"> Axeltitlar med enhet</label><br><label><input type="checkbox" id="claim"> Rubrik som påstående</label><br><label><input type="checkbox" id="onecol"> En färg och direkta etiketter</label></fieldset></div>
+<div class="chart" id="ch"></div>
+<ul class="chk" id="ck" aria-live="polite"></ul></section>
+<section class="card" aria-labelledby="sc-h"><h2 id="sc-h">Del 2: Bedöm fyra diagram</h2><p>Vad är huvudproblemet i varje diagram?</p>
+<div id="sc-box"><div class="progress" id="sc-prog" aria-hidden="true"></div><p id="sc-count" style="color:var(--dampad);margin:0 0 6px"></p>
+<div class="scen" id="sc-text" tabindex="-1"></div><div class="opts" id="sc-opts"></div><div class="fb" id="sc-fb" role="status" aria-live="polite"></div>
+<div class="nav"><button class="btn" id="sc-next" disabled>Nästa</button></div></div>
+<div id="sc-done" hidden tabindex="-1"><p id="sc-score" style="font-weight:bold"></p><p>Använd det du sett när du förbättrar diagrammet i aktiviteten på sidan 7.</p><button class="btn sec" id="sc-restart">Börja om</button></div></section>
+<section class="card" aria-labelledby="s3-h"><h2 id="s3-h">Del 3: Observation, samband, förklaring eller övertolkning?</h2>
+<p>Sortera åtta påståenden om Byggnad B. Tryck sedan på Kontrollera.</p><div id="st"></div>
+<div class="nav"><button class="btn" id="st-check">Kontrollera</button></div><div class="fb" id="st-fb" role="status" aria-live="polite"></div></section></main>
+<footer class="wrap">A323TG Digitala verktyg · Modul 14 · Diagramdoktorn · Version 1.0, 2026-12-08.  Fiktiva data från Byggnad B. Övningen sparar och skickar ingenting. Inga poäng registreras.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+
+function scenarios(S, ids){
+  let i=0,score=0,answered=[];
+  const g=id=>document.getElementById(ids+'-'+id);
+  function render(){const s=S[i];g('prog').innerHTML=S.map((_,k)=>`<span class="dot ${k<i?'ok':(k==i?'cur':'')}"></span>`).join('');
+    g('count').textContent=`Scenario ${i+1} av ${S.length}`;g('text').innerHTML=s.q;
+    g('opts').innerHTML=s.o.map((o,k)=>`<button class="opt" aria-pressed="false" data-k="${k}">${'ABCD'[k]}. ${o}</button>`).join('');
+    g('fb').className='fb';g('fb').innerHTML='';g('next').disabled=true;
+    g('opts').querySelectorAll('.opt').forEach(b=>b.onclick=()=>choose(+b.dataset.k));}
+  function choose(k){const s=S[i];if(answered[i]===undefined){answered[i]=k;if(k===s.a)score++;}
+    g('opts').querySelectorAll('.opt').forEach(b=>{const kk=+b.dataset.k;b.setAttribute('aria-pressed',kk===k);b.classList.toggle('good',kk===k&&k===s.a);b.classList.toggle('bad',kk===k&&k!==s.a)});
+    const fb=g('fb');fb.className='fb show '+(k===s.a?'good':'bad');fb.innerHTML=(k===s.a?'<strong>Bra val.</strong> ':'<strong>Inte riktigt.</strong> ')+s.f[k]+(k!==s.a?'<br><em>Försök igen, eller gå vidare och läs återkopplingen för rätt svar.</em>':'');
+    g('next').disabled=false;}
+  g('next').onclick=()=>{if(i<S.length-1){i++;render();g('text').focus();}else{g('box').hidden=true;g('done').hidden=false;g('score').textContent=`Du valde rätt på första försöket i ${score} av ${S.length} scenarier.`;g('done').focus();}};
+  g('restart').onclick=()=>{i=0;score=0;answered=[];g('box').hidden=false;g('done').hidden=true;render();};
+  render();
+}
+
+window.DS={"weekly": [21.3, 21.4, 21.2, 21.3, 21.3, 21.4, 21.5, 21.3, 21.2, 21.6, 21.5, 21.3, 21.5, 21.6, 21.8, 21.6, 22.6, 22.7, 23.3, 23.5, 23.7, 25.9, 26.2, 24.1, 25.2], "jan": {"B114": 168, "B214": 158, "B220": 169, "B101": 582, "B310": 401, "B205": 67}, "scatter": [[7.9, 21.5], [6.3, 21.5], [2.2, 21.8], [6.9, 21.6], [3.7, 21.6], [6.6, 21.8], [7.8, 21.7], [5.8, 21.5], [6.3, 22.0], [5.7, 21.7], [3.1, 21.9], [5.3, 21.9], [9.9, 21.6], [7.7, 21.4], [9.2, 21.5], [4.5, 21.7], [9.4, 21.7], [8.9, 21.8], [9.4, 21.8], [8.5, 21.7], [13.0, 24.2], [9.8, 23.5], [9.4, 21.8], [10.4, 23.0], [8.6, 21.8], [10.3, 23.0], [10.7, 22.4], [10.1, 23.4], [6.0, 23.2], [12.3, 23.0], [10.1, 23.3], [7.7, 23.3], [7.6, 23.6], [15.0, 23.8], [9.3, 22.3], [10.8, 23.1], [13.0, 23.8], [15.7, 24.6], [12.4, 23.3], [14.1, 23.4], [12.1, 23.2], [13.1, 24.4], [13.4, 24.4], [10.5, 23.0], [18.5, 26.6], [11.2, 23.0], [22.9, 29.3], [21.4, 27.4], [23.1, 30.1], [16.9, 25.0], [19.9, 27.0], [15.1, 25.3], [13.3, 23.4], [11.9, 22.0], [16.5, 25.9], [9.0, 23.3], [14.8, 25.3], [16.2, 24.0], [16.2, 24.7], [17.4, 25.8]]};
+window.SCEN=[{"q": "<p>Vad är huvudproblemet i diagrammet?</p><svg viewBox=\"0 0 260 130\" width=\"260\" role=\"img\" aria-label=\"Stapeldiagram med tre staplar där y-axeln börjar på 150 kWh\"><line x1=\"34\" y1=\"10\" x2=\"34\" y2=\"110\" stroke=\"#5b6973\"/><line x1=\"34\" y1=\"110\" x2=\"250\" y2=\"110\" stroke=\"#5b6973\"/><text x=\"2\" y=\"14\" font-size=\"9\">172</text><text x=\"2\" y=\"110\" font-size=\"9\">150</text><rect x=\"50\" y=\"24\" width=\"40\" height=\"86\" fill=\"#476D88\"/><rect x=\"120\" y=\"74\" width=\"40\" height=\"36\" fill=\"#CF8255\"/><rect x=\"190\" y=\"20\" width=\"40\" height=\"90\" fill=\"#836344\"/><text x=\"56\" y=\"124\" font-size=\"9\">B114</text><text x=\"126\" y=\"124\" font-size=\"9\">B214</text><text x=\"196\" y=\"124\" font-size=\"9\">B220</text></svg>", "o": ["Staplarna har olika färger", "Y-axeln börjar på 150, så skillnaden ser mycket större ut än den är", "Det borde vara ett linjediagram", "Det saknas rutnät"], "a": 1, "f": ["Det är ett problem, men inte det största.", "Rätt. B214 ser ut att använda hälften så mycket el, men skillnaden är cirka 6 %. Staplar ska börja på noll.", "Rum är kategorier, så staplar är rätt val.", "Rutnät är en detalj."]}, {"q": "<p>Diagrammet ska visa att el och CO₂ i datorsalen hänger ihop. Vad är problemet?</p><svg viewBox=\"0 0 260 130\" width=\"260\" role=\"img\" aria-label=\"Linjediagram med två y-axlar, el till vänster och koldioxid till höger, där kurvorna ligger nästan ovanpå varandra\"><line x1=\"30\" y1=\"10\" x2=\"30\" y2=\"110\" stroke=\"#476D88\"/><line x1=\"230\" y1=\"10\" x2=\"230\" y2=\"110\" stroke=\"#CF8255\"/><line x1=\"30\" y1=\"110\" x2=\"230\" y2=\"110\" stroke=\"#5b6973\"/><polyline fill=\"none\" stroke=\"#476D88\" stroke-width=\"2\" points=\"30,80 60,40 90,70 120,30 150,60 180,25 210,50 230,45\"/><polyline fill=\"none\" stroke=\"#CF8255\" stroke-width=\"2\" points=\"30,84 60,44 90,66 120,34 150,58 180,30 210,46 230,48\"/><text x=\"2\" y=\"20\" font-size=\"9\" fill=\"#476D88\">kWh</text><text x=\"234\" y=\"20\" font-size=\"9\" fill=\"#CF8255\">ppm</text></svg>", "o": ["Två y-axlar gör att skalorna kan väljas så att kurvorna ser ut att följas åt", "Linjerna borde vara tjockare", "Det borde vara ett stapeldiagram", "Det finns inga problem"], "a": 0, "f": ["Rätt. Med dubbla axlar styr skalvalet intrycket. Visa sambandet i ett punktdiagram eller två diagram under varandra.", "Tjocklek ändrar inte budskapet.", "Staplar passar inte en tidsserie.", "Diagrammet kan vara sant, men det bevisar ingenting eftersom skalan är fritt vald."]}, {"q": "<p>Rubriken påstår att elanvändningen ökar. Stämmer det?</p><svg viewBox=\"0 0 260 130\" width=\"260\" role=\"img\" aria-label=\"Linjediagram som stiger jämnt hela vägen, med rubriken Elanvändningen ökar hela tiden\"><text x=\"34\" y=\"12\" font-size=\"10\" font-weight=\"bold\">Elanvändningen ökar hela tiden!</text><line x1=\"30\" y1=\"18\" x2=\"30\" y2=\"110\" stroke=\"#5b6973\"/><line x1=\"30\" y1=\"110\" x2=\"250\" y2=\"110\" stroke=\"#5b6973\"/><polyline fill=\"none\" stroke=\"#CF8255\" stroke-width=\"2.5\" points=\"30,108 70,92 110,77 150,61 190,45 230,30 250,22\"/><text x=\"34\" y=\"124\" font-size=\"9\">jan</text><text x=\"230\" y=\"124\" font-size=\"9\">jun</text></svg>", "o": ["Ja, kurvan stiger hela tiden", "Nej, det är en kumulativ summa, som alltid stiger. Förbrukningen per dag kan vara oförändrad.", "Det går inte att avgöra utan rutnät", "Ja, men bara på våren"], "a": 1, "f": ["En löpande summa stiger alltid så länge något förbrukas.", "Rätt. Rum B214 använder ungefär lika mycket el varje månad. Visa värde per månad för att se förändring.", "Rutnät hjälper inte här.", "Lutningen är nästan konstant, alltså är förbrukningen per dag stabil."]}, {"q": "<p>Diagrammet ska visa hur elen fördelas mellan åtta rum. Vad gör du?</p><svg viewBox=\"0 0 260 130\" width=\"260\" role=\"img\" aria-label=\"Tredimensionellt cirkeldiagram med åtta tårtbitar i olika färger och en förklaring\"><ellipse cx=\"90\" cy=\"72\" rx=\"70\" ry=\"34\" fill=\"#d0d4d7\"/><ellipse cx=\"90\" cy=\"64\" rx=\"70\" ry=\"34\" fill=\"#e6194b\"/><path d=\"M90 64 L160 64 A70 34 0 0 1 120 94 Z\" fill=\"#3cb44b\"/><path d=\"M90 64 L120 94 A70 34 0 0 1 60 95 Z\" fill=\"#ffe119\"/><path d=\"M90 64 L60 95 A70 34 0 0 1 22 72 Z\" fill=\"#4363d8\"/><path d=\"M90 64 L22 72 A70 34 0 0 1 40 40 Z\" fill=\"#f58231\"/><path d=\"M90 64 L40 40 A70 34 0 0 1 90 30 Z\" fill=\"#911eb4\"/><path d=\"M90 64 L90 30 A70 34 0 0 1 135 38 Z\" fill=\"#46f0f0\"/><g font-size=\"8\"><text x=\"180\" y=\"30\">B101</text><text x=\"180\" y=\"42\">B102</text><text x=\"180\" y=\"54\">B114</text><text x=\"180\" y=\"66\">B205</text><text x=\"180\" y=\"78\">B214</text><text x=\"180\" y=\"90\">B220</text><text x=\"180\" y=\"102\">B301</text><text x=\"180\" y=\"114\">B310</text></g></svg>", "o": ["Behåller det, cirkeldiagram är bra för andelar", "Tar bort 3D-effekten men behåller tårtbitarna", "Byter till ett liggande stapeldiagram sorterat efter storlek, utan 3D", "Lägger till procentsatser på varje bit"], "a": 2, "f": ["Med åtta bitar och 3D går andelarna inte att jämföra.", "Bättre, men åtta bitar är fortfarande svåra att jämföra.", "Rätt. Längder längs en gemensam axel är lättast att jämföra. Sortering visar rangordningen direkt.", "Siffrorna hjälper, men då gör diagrammet inte jobbet längre."]}];
+window.STAT=[["B220 hade en dygnsmedeltemperatur över 26 °C på fem vardagar, alla i juni.", 0], ["Labbet B101 använde cirka 530 kWh el i februari.", 0], ["Inne- och utetemperaturen i B220 samvarierar starkt under april–juni.", 1], ["CO₂-halten i datorsalen är högre de dagar med fler närvarotimmar.", 1], ["Solinstrålning genom södervända fönster kan förklara en del av övertemperaturen i B220.", 2], ["Den sänkta temperaturen på helger är förenlig med att värmen sänks när huset är tomt.", 2], ["B220 behöver solskydd för att klara arbetsmiljökraven.", 3], ["Rum 214 är dåligt isolerat eftersom det är kallare än de andra rummen.", 3]];
+
+const DS=window.DS,CAT=['Observation','Samband','Möjlig förklaring','Övertolkning'];
+const TIT=[['Temperatur','B220 blir varmt först i juni'],['Elanvändning','Labbet B101 använde mest el i januari'],['Temperaturer','Varmare ute, varmare inne i B220']];
+const RIGHT=['line','bar','scatter'];
+function draw(){const q=+$('q').value,typ=document.querySelector('input[name=typ]:checked').value,zero=$('zero').checked,unit=$('unit').checked,claim=$('claim').checked,one=$('onecol').checked;
+ const W=640,Hh=320,l=64,b=46,t=40,r=20,pw=W-l-r,ph=Hh-t-b;let s=`<svg viewBox="0 0 ${W} ${Hh}" width="100%" role="img" aria-label="Diagram som ritas om efter dina val">`;
+ s+=`<text x="${l}" y="22" font-size="16" font-weight="bold" fill="#152938">${claim?TIT[q][1]:TIT[q][0]}</text>`;
+ let xs=[],ys=[],labs=[];
+ if(q===0){ys=DS.weekly;xs=ys.map((_,k)=>k);}else if(q===1){const e=Object.entries(DS.jan).sort((a,b)=>b[1]-a[1]);labs=e.map(x=>x[0]);ys=e.map(x=>x[1]);xs=ys.map((_,k)=>k);}else{xs=DS.scatter.map(p=>p[0]);ys=DS.scatter.map(p=>p[1]);}
+ let y0=zero?0:Math.floor(Math.min(...ys)*0.97),y1=Math.ceil(Math.max(...ys)*1.05);if(!zero&&typ==='bar')y0=Math.floor(Math.min(...ys)*0.95);
+ let x0=Math.min(...xs),x1=Math.max(...xs);if(typ==='bar'){x0=-0.6;x1=xs.length-0.4;}if(q===2&&typ!=='bar'){x0=Math.floor(x0);x1=Math.ceil(x1);}
+ const X=v=>l+(v-x0)/(x1-x0||1)*pw,Y=v=>t+ph-(v-y0)/(y1-y0)*ph;
+ for(let k=0;k<=4;k++){const v=y0+(y1-y0)*k/4;s+=`<line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#d0d4d7"/><text x="${l-6}" y="${Y(v)+4}" font-size="11" text-anchor="end" fill="#5b6973">${Math.round(v)}</text>`;}
+ s+=`<line x1="${l}" x2="${W-r}" y1="${t+ph}" y2="${t+ph}" stroke="#5b6973"/>`;
+ const cols=['#476D88','#CF8255','#836344','#9FB07C','#A86465','#6EAEB9'];
+ if(typ==='line'){const pts=xs.map((x,k)=>`${X(x)},${Y(ys[k])}`).join(' ');s+=`<polyline fill="none" stroke="${one?'#476D88':'#CF8255'}" stroke-width="2.5" points="${pts}"/>`;}
+ else if(typ==='bar'){const bw=pw/(xs.length+1)*0.6;xs.forEach((x,k)=>{s+=`<rect x="${X(k)-bw/2}" y="${Y(ys[k])}" width="${bw}" height="${Math.max(0,Y(y0)-Y(ys[k]))}" fill="${one?'#476D88':cols[k%6]}" rx="3"/>`;if(one)s+=`<text x="${X(k)}" y="${Y(ys[k])-5}" font-size="11" text-anchor="middle">${Math.round(ys[k])}</text>`;});}
+ else{xs.forEach((x,k)=>{s+=`<circle cx="${X(x)}" cy="${Y(ys[k])}" r="4.5" fill="${one?'#476D88':cols[k%6]}" stroke="#fff"/>`;});}
+ if(q===1){labs.forEach((lab,k)=>{if(typ==='bar')s+=`<text x="${X(k)}" y="${t+ph+16}" font-size="11" text-anchor="middle">${lab}</text>`;});}
+ if(q===0)s+=`<text x="${l}" y="${t+ph+16}" font-size="11">jan</text><text x="${W-r}" y="${t+ph+16}" font-size="11" text-anchor="end">jun</text>`;
+ if(q===2&&typ!=='bar')for(let v=Math.ceil(x0/5)*5;v<=x1;v+=5)s+=`<text x="${X(v)}" y="${t+ph+16}" font-size="11" text-anchor="middle">${v}</text>`;
+ if(unit){const xl=['Vecka (vardagar, jan–jun 2026)','Rum','Utetemperatur, dygnsmedel (°C)'][q],yl=['Innetemperatur, veckomedel (°C)','Elenergi januari (kWh)','Innetemperatur, dygnsmedel (°C)'][q];
+  s+=`<text x="${l+pw/2}" y="${Hh-6}" font-size="12" text-anchor="middle" fill="#152938">${xl}</text><text x="16" y="${t+ph/2}" font-size="12" text-anchor="middle" transform="rotate(-90 16 ${t+ph/2})" fill="#152938">${yl}</text>`;}
+ if(!one&&typ!=='line')s+=`<g font-size="10"><rect x="${W-r-90}" y="${t}" width="88" height="40" fill="#fff" stroke="#d0d4d7"/><text x="${W-r-84}" y="${t+16}">Förklaring</text><text x="${W-r-84}" y="${t+30}">Serie 1 …</text></g>`;
+ $('ch').innerHTML=s+'</svg>';
+ const ck=[];ck.push([typ===RIGHT[q],typ===RIGHT[q]?'Diagramtypen passar frågan.':['Förändring över tid visas bäst med en linje.','Jämförelse mellan rum, som är kategorier, visas bäst med staplar.','Ett samband mellan två mätvärden visas bäst i ett punktdiagram.'][q]]);
+ if(typ==='bar')ck.push([zero,zero?'Staplarna börjar på noll.':'Staplar måste börja på noll, annars stämmer längderna inte.']);else ck.push([true,zero?'Axeln börjar på noll. För temperatur är det tillåtet men gör variationen svår att se.':'Linje- och punktdiagram får börja ovanför noll när det syns på axeln.']);
+ ck.push([unit,unit?'Axlarna har titlar med enhet.':'Axeltitlar med enhet saknas. Vad betyder talen?']);
+ ck.push([claim,claim?'Rubriken säger vad läsaren ska se.':'Rubriken beskriver bara ämnet. Skriv budskapet.']);
+ ck.push([one,one?'En färg och direkta etiketter: inget att avkoda.':'Flera färger antyder olika kategorier och kräver en förklaring.']);
+ const n=ck.filter(c=>c[0]).length;$('ck').innerHTML=ck.map(c=>`<li>${c[0]?'✔':'○'} ${c[1]}</li>`).join('')+`<li><strong>${n} av 5 klara.</strong>${n===5?' Det här diagrammet går att sätta in i en rapport.':''}</li>`;}
+document.querySelectorAll('#q,input[name=typ],#zero,#unit,#claim,#onecol').forEach(e=>e.onchange=draw);draw();
+scenarios(window.SCEN,'sc');
+const ST=window.STAT;$('st').innerHTML=ST.map((x,k)=>`<p style="margin:10px 0"><label for="st${k}">${k+1}. ${x[0]}</label><br><select id="st${k}"><option value="">Välj …</option>${CAT.map((c,j)=>`<option value="${j}">${c}</option>`).join('')}</select> <span id="st${k}-r"></span></p>`).join('');
+const WHY=['Beskriver vad datan visar, med värde och avgränsning.','Beskriver att två saker varierar tillsammans, utan att säga varför.','Föreslår en orsak med reservation (kan, förenlig med).','Påstår mer än datan visar: ett behov eller en orsak som inte är undersökt.'];
+$('st-check').onclick=()=>{let ok=0;ST.forEach((x,k)=>{const v=$(`st${k}`).value;const r=$(`st${k}-r`);if(v===''){r.textContent='';return;}if(+v===x[1]){ok++;r.innerHTML='<span class="ok">✔ Rätt.</span> '+WHY[x[1]];}else{r.innerHTML='<span class="no">✗</span> Det här är snarare: <strong>'+CAT[x[1]]+'</strong>. '+WHY[x[1]];}});
+ const fb=$('st-fb');fb.className='fb show '+(ok>=6?'good':'info');fb.innerHTML=`<strong>${ok} av ${ST.length} rätt.</strong> Lägg märke till orden: ”visar” och ”uppmättes” för observationer, ”samvarierar” för samband, ”kan” för förklaringar.`;};
+
+</script>
+<script src="../../js/main.js" defer></script></body></html>
+
+
