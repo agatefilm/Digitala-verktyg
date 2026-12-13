@@ -1,0 +1,84 @@
+{
+ "modul": 4,
+ "titel": "Molnlagring och säker åtkomst",
+ "fragor": [
+  {
+   "nr": 1,
+   "fraga": "Du raderar av misstag mappen Labbdata i OneDrive-mappen på din dator. Vad är det bästa första steget?",
+   "alternativ": {
+    "A": "Stäng av datorn snabbt innan synkroniseringen hinner skicka ändringen",
+    "B": "Gå till OneDrives papperskorg och återställ mappen",
+    "C": "Ingenting, mappen finns kvar i molnet eftersom molnet fungerar som en separat säkerhetskopia av datorn",
+    "D": "Kontakta Microsoft och be dem återskapa mappen"
+   },
+   "ratt": "B",
+   "feedbackRatt": "Rätt. Raderingen synkas till molnet, men mappen hamnar i papperskorgen och kan återställas.",
+   "feedbackFel": "Synkronisering sprider även raderingar. Molnet är inte en separat kopia. Papperskorgen är det närmaste skyddsnätet."
+  },
+  {
+   "nr": 2,
+   "fraga": "En kurskamrat ska granska din labbrapport och lämna kommentarer, men inte skriva om texten. Vilken delning passar bäst?",
+   "alternativ": {
+    "A": "Specifika personer med Kan visa",
+    "B": "Dela hela kursmappen med Kan redigera",
+    "C": "Personer i organisationen med Kan redigera",
+    "D": "Alla med länken med Kan visa, eftersom det är enklast och fungerar även om kamraten inte är inloggad"
+   },
+   "ratt": "A",
+   "feedbackRatt": "Rätt. Smal delning och lägsta behörighet som räcker för uppgiften.",
+   "feedbackFel": "Tänk minsta möjliga åtkomst: bara den person som ska granska, och bara den behörighet som behövs."
+  },
+  {
+   "nr": 3,
+   "fraga": "Varför är en synkroniserad OneDrive-mapp inte en fullständig säkerhetskopia?",
+   "alternativ": {
+    "A": "Filer i molnet kan inte återställas om de har ändrats av någon annan än ägaren",
+    "B": "OneDrive sparar bara filer som är mindre än 100 MB",
+    "C": "Raderingar och fel sprids till alla enheter",
+    "D": "Synkroniseringen sker bara en gång per dygn"
+   },
+   "ratt": "C",
+   "feedbackRatt": "Rätt. Synk betyder lika, inte säker. En säkerhetskopia är separat och ändras inte automatiskt.",
+   "feedbackFel": "Poängen är att synkroniseringen gör alla kopior lika, även när ändringen är ett misstag."
+  },
+  {
+   "nr": 4,
+   "fraga": "Projektgruppen delade projektmappen med en extern konsult under tre veckor. Uppdraget är nu klart. Vad bör gruppen göra?",
+   "alternativ": {
+    "A": "Flytta alla filer till en ny mapp och radera den gamla, så att konsulten inte längre hittar dem i sin lista",
+    "B": "Ta bort konsultens åtkomst under Hantera åtkomst",
+    "C": "Byta namn på mappen så att länken slutar fungera",
+    "D": "Låta delningen vara kvar ifall konsulten behövs igen"
+   },
+   "ratt": "B",
+   "feedbackRatt": "Rätt. Delning är en livscykel och ska avslutas när behovet är slut.",
+   "feedbackFel": "Att byta namn eller flytta påverkar inte alltid behörigheten. Kontrollera och ta bort åtkomsten där den hanteras."
+  },
+  {
+   "nr": 5,
+   "fraga": "Två studenter ändrar samma Excelfil. Den ena arbetar offline på tåget. När studenten kommer online finns två filer, där den ena har datorns namn i filnamnet. Vad har hänt?",
+   "alternativ": {
+    "A": "Den andra studenten har gjort en kopia för att skydda sitt arbete",
+    "B": "OneDrive har skapat en automatisk säkerhetskopia",
+    "C": "Filen är skadad och måste återställas från papperskorgen",
+    "D": "En synkkonflikt: OneDrive kunde inte slå ihop ändringarna och sparade båda"
+   },
+   "ratt": "D",
+   "feedbackRatt": "Rätt. Samredigering online slås ihop löpande. Offline-ändringar kan ge konflikter som måste lösas manuellt.",
+   "feedbackFel": "Filnamnet med datornamnet är OneDrives sätt att visa en synkkonflikt. Båda versionerna sparas."
+  },
+  {
+   "nr": 6,
+   "fraga": "En fil med deltagarlista och e-postadresser från en enkät ska delas med handledaren. Vilket val är mest ansvarsfullt?",
+   "alternativ": {
+    "A": "Specifika personer med Kan visa, och kontroll av Hantera åtkomst efteråt",
+    "B": "Personer i organisationen, eftersom alla på HB har tystnadsplikt",
+    "C": "Skicka filen som bilaga till handledarens privata e-post",
+    "D": "Alla med länken, eftersom handledaren kanske läser i mobilen utan att vara inloggad"
+   },
+   "ratt": "A",
+   "feedbackRatt": "Rätt. Personuppgifter kräver smal delning och kontroll av vem som har åtkomst.",
+   "feedbackFel": "Personuppgifter ska aldrig delas bredare än nödvändigt. En bilaga till privat e-post lämnar dessutom organisationens kontroll."
+  }
+ ]
+}

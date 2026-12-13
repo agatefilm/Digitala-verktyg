@@ -1,0 +1,84 @@
+{
+ "modul": 2,
+ "titel": "Filer, format och metadata",
+ "fragor": [
+  {
+   "nr": 1,
+   "fraga": "En student ska lämna in en PDF men har bara rapporten i Word. Hen byter namn på filen från rapport.docx till rapport.pdf. Vad är den mest sannolika följden?",
+   "alternativ": {
+    "A": "Filen konverteras till PDF men förlorar formatmallar och innehållsförteckning",
+    "B": "Filen går inte att öppna som PDF eftersom innehållet fortfarande är ett Word-dokument",
+    "C": "Filen blir en PDF eftersom ändelsen styr formatet",
+    "D": "Word upptäcker ändringen automatiskt och sparar en korrekt PDF-version av rapporten i samma mapp"
+   },
+   "ratt": "B",
+   "feedbackRatt": "Rätt. Ändelsen är en etikett. För att byta format måste ett program exportera eller spara som.",
+   "feedbackFel": "Att byta namn ändrar bara etiketten. Innehållet är fortfarande Office Open XML, så en PDF-läsare kan inte tolka filen."
+  },
+  {
+   "nr": 2,
+   "fraga": "Din grupp har mätdata från en temperaturgivare. Om tre år ska ett annat team kunna göra en egen analys i ett program ni inte känner till. Vilket upplägg är mest robust för rådata?",
+   "alternativ": {
+    "A": "PNG-bild av diagrammet",
+    "B": "PDF med tabellen så att ingen kan ändra värdena av misstag",
+    "C": "CSV med en kort beskrivning av kolumner, enheter och mättid",
+    "D": "XLSX med alla formler och diagram, eftersom Excel är vanligast"
+   },
+   "ratt": "C",
+   "feedbackRatt": "Rätt. CSV är ett brett läsbart utbytesformat, och beskrivningen gör värdena tolkbara.",
+   "feedbackFel": "Fundera på vad nästa team ska GÖRA med datan. De behöver värden som alla program kan läsa och information om vad värdena betyder."
+  },
+  {
+   "nr": 3,
+   "fraga": "Du ska publicera två foton från en fuktmätning i en privat lägenhet i en rapport på webben. Vad är viktigast att kontrollera i filerna innan publicering?",
+   "alternativ": {
+    "A": "Inbäddad metadata som GPS-position och tidpunkt",
+    "B": "Att fotona har ändelsen .jpeg och inte .jpg, eftersom webbläsare bara visar den ena varianten",
+    "C": "Filsystemets skapat-datum",
+    "D": "Att fotona är sparade som PNG för bästa kvalitet"
+   },
+   "ratt": "A",
+   "feedbackRatt": "Rätt. EXIF-data kan avslöja var bilden togs. Ta bort det som inte behövs för syftet.",
+   "feedbackFel": ".jpg och .jpeg är samma format, och PNG ger stora filer för foton. Integritetsrisken ligger i den inbäddade metadatan."
+  },
+  {
+   "nr": 4,
+   "fraga": "Ett diagram ser skarpt ut på skärmen men texten blir suddig när rapporten visas på projektor. Diagrammet klistrades in som en skärmbild. Vilken åtgärd löser problemet bäst?",
+   "alternativ": {
+    "A": "Exportera diagrammet som vektor, till exempel SVG eller PDF, från originalprogrammet",
+    "B": "Byt filändelse från .png till .svg",
+    "C": "Spara skärmbilden som JPEG med högsta kvalitet",
+    "D": "Öka upplösningen på skärmbilden i ett bildprogram så att fler pixlar ger skarpare axeltexter"
+   },
+   "ratt": "A",
+   "feedbackRatt": "Rätt. Vektorgrafik räknas om vid varje storlek och ger skarp text.",
+   "feedbackFel": "Fler pixlar skapar inte nya detaljer, och JPEG ger artefakter runt text. Att byta ändelse ändrar inte formatet."
+  },
+  {
+   "nr": 5,
+   "fraga": "En kollega i Tyskland öppnar er CSV-fil och alla värden hamnar i en kolumn, och 3,5 tolkas fel. Vad är den troligaste orsaken?",
+   "alternativ": {
+    "A": "Filen är skadad och måste exporteras på nytt direkt från temperaturgivaren",
+    "B": "Svenska inställningar: semikolon som avgränsare och decimalkomma",
+    "C": "Kollegan har en äldre version av Excel",
+    "D": "CSV kan inte innehålla decimaltal"
+   },
+   "ratt": "B",
+   "feedbackRatt": "Rätt. Avgränsare och decimaltecken följer språkinställningar. Kontrollera filen i en textredigerare och beskriv formatet.",
+   "feedbackFel": "CSV är ren text och kan innehålla decimaltal. Problemet uppstår när avsändare och mottagare har olika regler för avgränsare och decimaltecken."
+  },
+  {
+   "nr": 6,
+   "fraga": "Projektet med Byggnad B stängs. Vad bör arkiveras för slutrapporten så att den både kan läsas och rättas i framtiden?",
+   "alternativ": {
+    "A": "En ZIP-fil med hela projektmappen inklusive interna utkast",
+    "B": "Endast DOCX, eftersom den kan exporteras till PDF när det behövs",
+    "C": "Endast en vanlig PDF eftersom den ser likadan ut överallt",
+    "D": "Rapporten som PDF/A och källfilen i DOCX"
+   },
+   "ratt": "D",
+   "feedbackRatt": "Rätt. PDF/A är gjort för långtidslagring och källfilen behövs för rättelser.",
+   "feedbackFel": "En fil räcker sällan för både läsbarhet och redigerbarhet. Hela projektmappen riskerar att innehålla mer än som ska sparas."
+  }
+ ]
+}

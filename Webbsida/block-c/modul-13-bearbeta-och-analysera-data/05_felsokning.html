@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modul 13 · Bearbeta och analysera data · Felsökning | A323TG Digitala verktyg</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Hoppa till innehållet</a>
+<header class="site-top"><div class="wrap"><a class="brand" href="../../index.html">A323TG · Digitala verktyg</a><nav class="pagenav" aria-label="Sidor i modulen"><a href="01_modulstart.html">1</a><a href="02_fran_fraga_till_berakning.html">2</a><a href="03_villkorsfunktioner.html">3</a><a href="04_sortera_och_filtrera.html">4</a><a class="cur" href="05_felsokning.html">5</a><a href="06_formelfelsokaren.html">6</a><a href="07_forelasning.html">7</a><a href="08_miniworkshop.html">8</a><a href="09_sammanfattning.html">9</a></nav></div></header>
+<main id="main">
+<div class="hero"><div class="wrap"><div class="eyebrow">MODUL 13 · SIDA 5 AV 9</div><h1>Felsökning</h1><p class="lead">Alla som arbetar med kalkylblad gör fel. Skillnaden ligger i hur snabbt felen hittas. Det finns två sorters fel: de som Excel säger till om, och de som Excel inte märker.</p></div></div>
+
+<div class="pagewrap bare">
+<div class="panel">
+
+<h2>Felvärden: Excel säger själv att något är fel</h2>
+<div><table><caption>Vanliga felvärden</caption><thead><tr><th scope="col">Svensk Excel</th><th scope="col">Engelsk Excel</th><th scope="col">Betyder oftast</th></tr></thead><tbody><tr><th scope="row">#DIVISION/0!</th><td>#DIV/0!</td><td>Division med noll, eller medelvärde där inga rader matchar villkoret</td></tr><tr><th scope="row">#VÄRDEFEL!</th><td>#VALUE!</td><td>Text där Excel väntar sig ett tal, till exempel ”21,4 °C”</td></tr><tr><th scope="row">#NAMN?</th><td>#NAME?</td><td>Okänt funktionsnamn, stavfel eller engelsk funktion i svensk Excel</td></tr><tr><th scope="row">#REFERENS!</th><td>#REF!</td><td>Referensen pekar på en cell, rad eller ett blad som har tagits bort</td></tr><tr><th scope="row">#SAKNAS!</th><td>#N/A</td><td>Ett uppslag hittade inget som matchar</td></tr></tbody></table></div>
+</div>
+<div class="panel">
+<h2>Tysta fel: inget felvärde, men fel svar</h2>
+<p>Felvärden är irriterande men ofarliga, eftersom de syns. De tysta felen är farligare. Tre exempel från övningsfilen:</p>
+<div class="grid"><div class="card c-mint"><strong class="titel">Ett villkor saknas</strong><p>ANTAL.OM(min; "&lt;18") ger 171. Men B214 har bara 62 vardagar. Formeln räknade alla rum och alla dagar.</p></div><div class="card"><strong class="titel">Fel cell är låst</strong><p>En tabell med el per rum ger samma värde för alla rum. Villkoret skrevs $A$9 och följde inte med vid kopiering.</p></div><div class="card c-brons"><strong class="titel">Text som tal</strong><p>En summa blir för låg utan varning, eftersom två värden är text och hoppas över.</p></div></div>
+</div>
+<div class="panel">
+<h2>En arbetsgång för felsökning</h2>
+<ol><li><strong>Läs formeln högt.</strong> Säg med ord vad den gör. Stämmer det med frågan?</li><li><strong>Kontrollera områdena.</strong> Klicka i formelfältet, så färgmarkeras områdena i bladet.</li><li><strong>Testa på lite data.</strong> Filtrera fram några rader och räkna för hand.</li><li><strong>Jämför med en kontroll.</strong> Summerar delarna till helheten? Ger filtret samma antal?</li><li><strong>Rätta och logga.</strong> Skriv vad du ändrade, så att någon annan kan följa det.</li></ol>
+<div><h3>Tumregel</h3><div><strong>Gör alltid en kontrollsumma.</strong> Om du delar upp elen per rum ska summan av rummen vara lika med summan av hela kolumnen. En enda cell som jämför de två fångar en stor del av alla tysta fel.</div></div>
+<p><a href="../../files/block-c/M13_Felsokningschecklista.pdf">Felsökningschecklista för kalkylblad (PDF)</a></p>
+</div>
+<div class="panel">
+<div><h2>Snabb kontroll: diagnostisera</h2><p>MEDEL.OM(Rumstyp; "Kontor "; Innetemp) ger #DIVISION/0!. Vad är fel? Hur kontrollerar du din teori?</p></div>
+</div>
+
+</div>
+</main>
+<div class="pager"><a class="secondary" href="04_sortera_och_filtrera.html">Föregående sida</a><a href="06_formelfelsokaren.html">Nästa sida</a></div>
+<footer class="site-foot"><a href="../../index.html">A323TG Digitala verktyg</a> · <a href="#" data-canvas="start">kurswebbsida</a> · uppdaterad 13 december 2026</footer>
+<script src="../../js/main.js" defer></script></body>
+</html>
+
+
