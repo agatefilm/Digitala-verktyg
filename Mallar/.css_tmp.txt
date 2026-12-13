@@ -1,5 +1,0 @@
-
-/* Filrad på filsidan (mall 13) */
-.filerow{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 16px;border:1px solid var(--kant);border-radius:12px;background:#fff;margin:0 0 10px;flex-wrap:wrap}
-.filerow .fname{font-weight:bold;color:var(--norrsken)}
-.filerow .fmeta{font-size:.85rem;color:var(--dampad)}
