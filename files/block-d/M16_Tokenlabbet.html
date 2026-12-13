@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tokenlabbet | A323TG Digitala verktyg</title>
+<style>:root{--norrsken:#152938;--brons:#836344;--blamussla:#476D88;--mint:#6EAEB9;--rosig:#A86465;--knoppa:#9FB07C;--honung:#DFBB62;--morgonsol:#F7E2AA;--bg:#fefcf6;--kant:#d0d4d7;--dampad:#5b6973}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--norrsken);font-family:Arial,Helvetica,sans-serif;line-height:1.6;font-size:17px}
+a{color:var(--blamussla)}:focus-visible{outline:3px solid var(--honung);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px;z-index:9}
+.top{background:var(--norrsken);color:#fff;padding:10px 0;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase}
+.wrap{width:min(1000px,calc(100% - 28px));margin:auto}
+.hero{background:var(--norrsken);color:#fff;padding:34px 0 40px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:var(--mint);opacity:.85;right:-70px;top:-110px}
+.hero:after{content:"";position:absolute;width:120px;height:120px;border-radius:50%;background:var(--rosig);opacity:.9;right:150px;bottom:-80px}
+.eyebrow{color:var(--morgonsol);font-weight:bold;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem}
+h1{font-family:Georgia,serif;font-size:clamp(1.9rem,5vw,3rem);margin:.3rem 0 .6rem;max-width:760px;line-height:1.15}
+.lead{max-width:720px;color:rgba(255,255,255,.9);font-size:1.1rem;margin:0}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.badge{border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:5px 11px;font-size:.82rem}
+main{padding:26px 0 60px}
+.card{background:#fff;border:1px solid var(--kant);border-radius:16px;padding:22px;margin:0 0 20px;box-shadow:0 10px 28px rgba(21,41,56,.08)}
+.card h2{font-family:Georgia,serif;margin:0 0 10px;font-size:1.45rem}.card h3{margin:16px 0 6px;font-size:1.05rem}
+.progress{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 16px}.dot{width:30px;height:8px;border-radius:6px;background:var(--kant)}.dot.ok{background:var(--knoppa)}.dot.cur{background:var(--blamussla)}
+.scen{font-size:1.08rem;background:#d1dae1;border-left:6px solid var(--blamussla);border-radius:0 12px 12px 0;padding:14px 16px;margin:0 0 14px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;font:inherit;background:#fff;border:2px solid var(--kant);border-radius:12px;padding:12px 14px;cursor:pointer;color:var(--norrsken)}
+.opt:hover{border-color:var(--blamussla)}.opt[aria-pressed=true].good{border-color:var(--knoppa);background:#e6ebde}.opt[aria-pressed=true].bad{border-color:var(--rosig);background:#e9d8d8}
+.fb{margin-top:14px;border-radius:0 12px 12px 0;padding:12px 16px;display:none}.fb.show{display:block}.fb.good{background:#e6ebde;border-left:6px solid var(--knoppa)}.fb.bad{background:#e9d8d8;border-left:6px solid var(--rosig)}.fb.info{background:#f7eed8;border-left:6px solid #dfbb62}
+.nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{font:inherit;font-weight:bold;background:var(--norrsken);color:#fff;border:0;border-radius:10px;padding:11px 18px;cursor:pointer}.btn.sec{background:#fff;color:var(--norrsken);border:2px solid var(--norrsken)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+select,input[type=text],textarea{font:inherit;border:2px solid var(--kant);border-radius:8px;padding:6px 8px;background:#fff;color:var(--norrsken);max-width:100%}
+textarea{width:100%;min-height:80px}
+label{font-weight:bold}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.85rem;font-weight:bold}
+.ok{color:#576144}.no{color:#754646}
+.mono{font-family:Consolas,Menlo,monospace;background:var(--norrsken);color:#fff;border-radius:10px;padding:12px 14px;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--kant);padding:7px 9px;text-align:left;vertical-align:top}th{background:var(--norrsken);color:#fff}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+footer{color:var(--dampad);font-size:.85rem;padding:10px 0 30px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.dt td,.dt th{font-size:.92rem;padding:0}.dt td button{all:unset;display:block;width:100%;box-sizing:border-box;padding:6px 8px;cursor:pointer;min-height:1.6em}
+.dt td button:focus-visible{outline:3px solid var(--honung)}.dt td.mark{background:#f7eed8}.dt td.hit{background:#e6ebde}.dt td.miss{box-shadow:inset 0 0 0 3px var(--honung)}.dt td.fp{background:#e9d8d8}
+.tw{overflow-x:auto}.row{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin:10px 0}.row>div{min-width:150px}
+.legend{font-size:.85rem;color:var(--dampad)}.grid td,.grid th{text-align:right;font-family:Consolas,Menlo,monospace}.grid td.okc{background:#e6ebde}.grid td.badc{background:#e9d8d8}
+.res{font-size:1.3rem;font-weight:bold}.chk li{margin:3px 0}.sv{font-family:Consolas,Menlo,monospace;background:#d1dae1;border-radius:6px;padding:2px 6px}
+fieldset{border:1px solid var(--kant);border-radius:10px;padding:8px 12px;margin:0}legend{font-weight:bold;padding:0 4px}
+.chart{background:#fff;border:1px solid var(--kant);border-radius:12px;padding:8px}
+</style></head><body>
+<a class="skip" href="#main">Hoppa till innehållet</a>
+<div class="top"><div class="wrap">Högskolan i Borås · A323TG Digitala verktyg</div></div>
+<header class="hero"><div class="wrap"><div class="eyebrow">Interaktiv övning · Modul 16</div><h1>Tokenlabbet</h1><p class="lead">Se hur en språkmodell väljer ord efter sannolikhet, vad temperatur gör och vilka påståenden i ett AI-svar som måste kontrolleras.</p>
+<div class="badges"><span class="badge">⏱ 10 minuter</span><span class="badge">DigComp 3.0: 1.2, 2.1, 3.4</span><span class="badge">Kursmål 1.3, 1.4</span></div></div></header>
+<main id="main" class="wrap"><section class="card" aria-labelledby="g-h"><h2 id="g-h">Del 1: Låt modellen skriva</h2>
+<p>Den här lilla simuleringen väljer tre tokens i rad, som en språkmodell. Sannolikheterna är påhittade. Välj temperatur och generera fem meningar.</p>
+<div class="row"><div><label for="temp">Temperatur</label><br><select id="temp"><option value="0.2">Låg (0,2)</option><option value="1" selected>Normal (1,0)</option><option value="1.8">Hög (1,8)</option></select></div>
+<div><button class="btn" id="gen">Generera fem meningar</button></div></div>
+<div id="dist"></div><ol id="out" aria-live="polite"></ol><div class="fb" id="g-fb" role="status" aria-live="polite"></div></section>
+<section class="card" aria-labelledby="v-h"><h2 id="v-h">Del 2: Markera vad som behöver kontrolleras</h2>
+<p>Ett AI-svar om varför rum 214 i Byggnad B är kallt. Kryssa i de meningar som innehåller påståenden du måste kontrollera mot en källa utanför modellen.</p><div id="v"></div>
+<div class="nav"><button class="btn" id="v-check">Kontrollera</button></div><div class="fb" id="v-fb" role="status" aria-live="polite"></div></section>
+<section class="card" aria-labelledby="sc-h"><h2 id="sc-h">Del 3: Kontext och hallucination</h2><p>Fyra situationer. Vad är den bästa tolkningen?</p>
+<div id="sc-box"><div class="progress" id="sc-prog" aria-hidden="true"></div><p id="sc-count" style="color:var(--dampad);margin:0 0 6px"></p>
+<div class="scen" id="sc-text" tabindex="-1"></div><div class="opts" id="sc-opts"></div><div class="fb" id="sc-fb" role="status" aria-live="polite"></div>
+<div class="nav"><button class="btn" id="sc-next" disabled>Nästa</button></div></div>
+<div id="sc-done" hidden tabindex="-1"><p id="sc-score" style="font-weight:bold"></p><p>Ta med dig skillnaden mellan att fråga igen och att verifiera till intervjun på sidan 6.</p><button class="btn sec" id="sc-restart">Börja om</button></div></section></main>
+<footer class="wrap">A323TG Digitala verktyg · Modul 16 · Tokenlabbet · Version 1.0, 2026-12-08.  Förenklad simulering med påhittade sannolikheter. Referensen Lindgren och Paulsson (2022) är påhittad för övningen. Övningen sparar och skickar ingenting. Inga poäng registreras.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+
+function scenarios(S, ids){
+  let i=0,score=0,answered=[];
+  const g=id=>document.getElementById(ids+'-'+id);
+  function render(){const s=S[i];g('prog').innerHTML=S.map((_,k)=>`<span class="dot ${k<i?'ok':(k==i?'cur':'')}"></span>`).join('');
+    g('count').textContent=`Scenario ${i+1} av ${S.length}`;g('text').innerHTML=s.q;
+    g('opts').innerHTML=s.o.map((o,k)=>`<button class="opt" aria-pressed="false" data-k="${k}">${'ABCD'[k]}. ${o}</button>`).join('');
+    g('fb').className='fb';g('fb').innerHTML='';g('next').disabled=true;
+    g('opts').querySelectorAll('.opt').forEach(b=>b.onclick=()=>choose(+b.dataset.k));}
+  function choose(k){const s=S[i];if(answered[i]===undefined){answered[i]=k;if(k===s.a)score++;}
+    g('opts').querySelectorAll('.opt').forEach(b=>{const kk=+b.dataset.k;b.setAttribute('aria-pressed',kk===k);b.classList.toggle('good',kk===k&&k===s.a);b.classList.toggle('bad',kk===k&&k!==s.a)});
+    const fb=g('fb');fb.className='fb show '+(k===s.a?'good':'bad');fb.innerHTML=(k===s.a?'<strong>Bra val.</strong> ':'<strong>Inte riktigt.</strong> ')+s.f[k]+(k!==s.a?'<br><em>Försök igen, eller gå vidare och läs återkopplingen för rätt svar.</em>':'');
+    g('next').disabled=false;}
+  g('next').onclick=()=>{if(i<S.length-1){i++;render();g('text').focus();}else{g('box').hidden=true;g('done').hidden=false;g('score').textContent=`Du valde rätt på första försöket i ${score} av ${S.length} scenarier.`;g('done').focus();}};
+  g('restart').onclick=()=>{i=0;score=0;answered=[];g('box').hidden=false;g('done').hidden=true;render();};
+  render();
+}
+
+window.STEPS=[{"ctx": "Rum 214 var kallt eftersom", "opts": [["värmen", 38], ["termostaten", 21], ["ventilationen", 17], ["fönstret", 12], ["det", 8], ["katten", 1], ["månen", 1]]}, {"ctx": "", "opts": [["var avstängd", 34], ["sänks på natten", 26], ["inte fungerade", 18], ["stod öppen", 12], ["var trasig", 8], ["sjöng", 1], ["var blå", 1]]}, {"ctx": "", "opts": [["under helgen.", 40], ["i januari.", 25], ["enligt mätningen.", 15], ["hela veckan.", 12], ["enligt Boverket.", 6], ["på Mars.", 1], ["i går kväll.", 1]]}];
+window.SENT=[["Rum 214 hade en lägre temperatur på helger än på vardagar under perioden 12–25 januari.", false, "Det här stämmer med mätdatan från Modul 2 och 13, som du själv har. Den kan du kontrollera, men den är redan ditt eget underlag."], ["Enligt Arbetsmiljöverkets föreskrift AFS 2020:1 § 14 ska temperaturen på kontor vara minst 21,5 °C.", true, "Föreskrift, paragraf och gränsvärde är exakt den sortens detaljer som modeller hittar på. Kontrollera i Arbetsmiljöverkets aktuella regler."], ["En möjlig orsak är att värmesystemet sänks nattetid och på helger.", false, "En rimlig hypotes, formulerad med reservation. Den behöver undersökas, men den påstår inget som fakta."], ["Studien av Lindgren och Paulsson (2022) visar att nattsänkning ökar energianvändningen med 12 %.", true, "En referens med siffra. Kontrollera att studien finns och säger detta. Påståendet går dessutom emot vad man normalt förväntar sig."], ["Att sänka temperaturen med en grad sparar ungefär fem procent av uppvärmningsenergin.", true, "En vanlig tumregel, men siffran beror på klimat och byggnad. Kontrollera mot en primärkälla innan du använder den."], ["Jag rekommenderar att du kontrollerar styrschemat för värmen tillsammans med förvaltaren.", false, "Ett förslag på nästa steg, inget faktapåstående."]];
+window.SCEN=[{"q": "<p>Du ställer samma fråga till samma chattbot två gånger och får två något olika svar. Vad är den bästa förklaringen?</p>", "o": ["Modellen väljer tokens med ett inslag av slump", "Modellen har lärt sig något nytt mellan frågorna", "Tjänsten är trasig", "Det första svaret var fel och har rättats"], "a": 0, "f": ["Rätt. Temperaturen ger variation. Därför ska ett svar granskas, inte bara tas emot.", "Modellens parametrar ändras inte mellan två frågor.", "Variation är normalt beteende.", "Inget av svaren är kontrollerat. De är två sannolika texter."]}, {"q": "<p>Du har en lång chatt där du klistrat in tre långa rapporter. Mot slutet verkar chattboten ha glömt detaljer från den första. Varför?</p>", "o": ["Den första rapporten var för dålig", "Kontextfönstret har en gräns, så tidigt innehåll kan ha kortats bort", "Modellen blir trött", "Chattboten raderar filer efter en timme"], "a": 1, "f": ["Kvaliteten på rapporten påverkar inte vad modellen ser.", "Rätt. Starta en ny chatt med bara det som behövs, eller dela upp uppgiften.", "En metafor som inte stämmer. Det handlar om hur mycket text som får plats.", "Det handlar inte om tid utan om mängden text i kontexten."]}, {"q": "<p>En chattbot ger dig en referens med författare, titel, tidskrift och DOI. Vad gör du?</p>", "o": ["Använder den, den ser komplett ut", "Frågar chattboten om referensen är korrekt", "Söker upp artikeln själv och kontrollerar att den finns och säger det som påstås", "Byter till en annan chattbot och frågar igen"], "a": 2, "f": ["Rätt form betyder inte att referensen finns.", "Samma modell kan bekräfta sin egen gissning lika säkert.", "Rätt. Kontroll görs mot en källa utanför modellen. Du gjorde detta i Modul 9.", "En annan modell kan hitta på samma sak. Gå till källan."]}, {"q": "<p>Agenten LLM inifrån säger: ”Jag förstår din fråga och tänker efter innan jag svarar.” Hur ska du tolka det?</p>", "o": ["Som en teknisk beskrivning av modellen", "Som en metafor, eftersom modellen saknar säker insyn i sina egna beräkningar", "Som ett bevis på att modellen är medveten", "Som en lögn som ska rapporteras"], "a": 1, "f": ["Orden förstå och tänka beskriver mänskliga processer. Modellen beräknar sannolikheter.", "Rätt. Behandla självbeskrivningen som en källa som ska granskas.", "Formuleringen säger ingenting om medvetande. Den är text som passar mönstret.", "Det är inte en lögn i mänsklig mening, utan en sannolik formulering."]}];
+
+const ST=window.STEPS;
+function sample(opts,T){const w=opts.map(o=>Math.pow(o[1],1/T));const s=w.reduce((a,b)=>a+b,0);let r=Math.random()*s;for(let i=0;i<w.length;i++){r-=w[i];if(r<=0)return i;}return w.length-1;}
+function showDist(T){const o=ST[0].opts;const w=o.map(x=>Math.pow(x[1],1/T));const s=w.reduce((a,b)=>a+b,0);
+ $('dist').innerHTML='<p class="legend">Fördelning för första ordet efter ”Rum 214 var kallt eftersom …” vid vald temperatur:</p><table><thead><tr><th scope="col">Token</th><th scope="col">Sannolikhet</th></tr></thead><tbody>'+o.map((x,k)=>`<tr><td>${x[0]}</td><td>${(100*w[k]/s).toFixed(1).replace('.',',')} %</td></tr>`).join('')+'</tbody></table>';}
+$('temp').onchange=()=>showDist(+$('temp').value);showDist(1);
+$('gen').onclick=()=>{const T=+$('temp').value;const L=[];let odd=0;for(let n=0;n<5;n++){const parts=[ST[0].ctx];ST.forEach(s=>{const i=sample(s.opts,T);if(i>=5)odd++;parts.push(s.opts[i][0]);});L.push(parts.join(' '));}
+ $('out').innerHTML=L.map(x=>`<li>${esc(x)}</li>`).join('');const fb=$('g-fb');fb.className='fb show info';
+ fb.innerHTML=T<0.5?'Låg temperatur: nästan alltid de mest sannolika orden. Förutsägbart, men stelt.':(T>1.5?`Hög temperatur: mer variation${odd?' och '+odd+' konstiga ord. Lägg märke till att de konstiga orden ändå bildar en grammatiskt korrekt mening':''}. Modellen kontrollerar inte om det stämmer.`:'Normal temperatur: varierade men oftast rimliga meningar. Ingen av dem bygger på mätdata, bara på mönster.');};
+const SE=window.SENT;$('v').innerHTML=SE.map((x,k)=>`<p style="margin:10px 0"><label><input type="checkbox" id="v${k}"> ${esc(x[0])}</label><br><span id="v${k}-r"></span></p>`).join('');
+$('v-check').onclick=()=>{let ok=0;SE.forEach((x,k)=>{const c=$('v'+k).checked;const r=$('v'+k+'-r');if(c===x[1]){ok++;r.innerHTML='<span class="ok">✔</span> '+x[2];}else{r.innerHTML='<span class="no">✗ '+(x[1]?'Den här behöver kontrolleras.':'Den här behöver inte kontrolleras mot en extern källa.')+'</span> '+x[2];}});
+ const fb=$('v-fb');fb.className='fb show '+(ok>=5?'good':'info');fb.innerHTML=`<strong>${ok} av ${SE.length} rätt.</strong> Paragrafer, gränsvärden, referenser och procentsatser är det som oftast hittas på. Alla meningar låter lika säkra.`;};
+scenarios(window.SCEN,'sc');
+
+</script>
+<script src="../../js/main.js" defer></script></body></html>
+
+

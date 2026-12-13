@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Promptverkstaden | A323TG Digitala verktyg</title>
+<style>:root{--norrsken:#152938;--brons:#836344;--blamussla:#476D88;--mint:#6EAEB9;--rosig:#A86465;--knoppa:#9FB07C;--honung:#DFBB62;--morgonsol:#F7E2AA;--bg:#fefcf6;--kant:#d0d4d7;--dampad:#5b6973}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--norrsken);font-family:Arial,Helvetica,sans-serif;line-height:1.6;font-size:17px}
+a{color:var(--blamussla)}:focus-visible{outline:3px solid var(--honung);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px;z-index:9}
+.top{background:var(--norrsken);color:#fff;padding:10px 0;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase}
+.wrap{width:min(1000px,calc(100% - 28px));margin:auto}
+.hero{background:var(--norrsken);color:#fff;padding:34px 0 40px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:var(--mint);opacity:.85;right:-70px;top:-110px}
+.hero:after{content:"";position:absolute;width:120px;height:120px;border-radius:50%;background:var(--rosig);opacity:.9;right:150px;bottom:-80px}
+.eyebrow{color:var(--morgonsol);font-weight:bold;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem}
+h1{font-family:Georgia,serif;font-size:clamp(1.9rem,5vw,3rem);margin:.3rem 0 .6rem;max-width:760px;line-height:1.15}
+.lead{max-width:720px;color:rgba(255,255,255,.9);font-size:1.1rem;margin:0}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.badge{border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:5px 11px;font-size:.82rem}
+main{padding:26px 0 60px}
+.card{background:#fff;border:1px solid var(--kant);border-radius:16px;padding:22px;margin:0 0 20px;box-shadow:0 10px 28px rgba(21,41,56,.08)}
+.card h2{font-family:Georgia,serif;margin:0 0 10px;font-size:1.45rem}.card h3{margin:16px 0 6px;font-size:1.05rem}
+.progress{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 16px}.dot{width:30px;height:8px;border-radius:6px;background:var(--kant)}.dot.ok{background:var(--knoppa)}.dot.cur{background:var(--blamussla)}
+.scen{font-size:1.08rem;background:#d1dae1;border-left:6px solid var(--blamussla);border-radius:0 12px 12px 0;padding:14px 16px;margin:0 0 14px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;font:inherit;background:#fff;border:2px solid var(--kant);border-radius:12px;padding:12px 14px;cursor:pointer;color:var(--norrsken)}
+.opt:hover{border-color:var(--blamussla)}.opt[aria-pressed=true].good{border-color:var(--knoppa);background:#e6ebde}.opt[aria-pressed=true].bad{border-color:var(--rosig);background:#e9d8d8}
+.fb{margin-top:14px;border-radius:0 12px 12px 0;padding:12px 16px;display:none}.fb.show{display:block}.fb.good{background:#e6ebde;border-left:6px solid var(--knoppa)}.fb.bad{background:#e9d8d8;border-left:6px solid var(--rosig)}.fb.info{background:#f7eed8;border-left:6px solid #dfbb62}
+.nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{font:inherit;font-weight:bold;background:var(--norrsken);color:#fff;border:0;border-radius:10px;padding:11px 18px;cursor:pointer}.btn.sec{background:#fff;color:var(--norrsken);border:2px solid var(--norrsken)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+select,input[type=text],textarea{font:inherit;border:2px solid var(--kant);border-radius:8px;padding:6px 8px;background:#fff;color:var(--norrsken);max-width:100%}
+textarea{width:100%;min-height:80px}
+label{font-weight:bold}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.85rem;font-weight:bold}
+.ok{color:#576144}.no{color:#754646}
+.mono{font-family:Consolas,Menlo,monospace;background:var(--norrsken);color:#fff;border-radius:10px;padding:12px 14px;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--kant);padding:7px 9px;text-align:left;vertical-align:top}th{background:var(--norrsken);color:#fff}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+footer{color:var(--dampad);font-size:.85rem;padding:10px 0 30px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.dt td,.dt th{font-size:.92rem;padding:0}.dt td button{all:unset;display:block;width:100%;box-sizing:border-box;padding:6px 8px;cursor:pointer;min-height:1.6em}
+.dt td button:focus-visible{outline:3px solid var(--honung)}.dt td.mark{background:#f7eed8}.dt td.hit{background:#e6ebde}.dt td.miss{box-shadow:inset 0 0 0 3px var(--honung)}.dt td.fp{background:#e9d8d8}
+.tw{overflow-x:auto}.row{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin:10px 0}.row>div{min-width:150px}
+.legend{font-size:.85rem;color:var(--dampad)}.grid td,.grid th{text-align:right;font-family:Consolas,Menlo,monospace}.grid td.okc{background:#e6ebde}.grid td.badc{background:#e9d8d8}
+.res{font-size:1.3rem;font-weight:bold}.chk li{margin:3px 0}.sv{font-family:Consolas,Menlo,monospace;background:#d1dae1;border-radius:6px;padding:2px 6px}
+fieldset{border:1px solid var(--kant);border-radius:10px;padding:8px 12px;margin:0}legend{font-weight:bold;padding:0 4px}
+.chart{background:#fff;border:1px solid var(--kant);border-radius:12px;padding:8px}
+</style></head><body>
+<a class="skip" href="#main">Hoppa till innehållet</a>
+<div class="top"><div class="wrap">Högskolan i Borås · A323TG Digitala verktyg</div></div>
+<header class="hero"><div class="wrap"><div class="eyebrow">Interaktiv övning · Modul 17</div><h1>Promptverkstaden</h1><p class="lead">Bygg ett tydligt uppdrag, bedöm vad som får delas och träna omdömet om iteration och verifiering.</p>
+<div class="badges"><span class="badge">⏱ 10–12 minuter</span><span class="badge">DigComp 3.0: 2.1, 4.2, 1.2</span><span class="badge">Kursmål 2.6, 1.4, 3.1</span></div></div></header>
+<main id="main" class="wrap"><section class="card" aria-labelledby="pp-h"><h2 id="pp-h">Del 1: Bygg en prompt</h2>
+<p>Uppgift: få hjälp att skriva ett kort underlag om rum 214 till förvaltaren. Bocka ur och i delarna och se hur prompten och kommentaren förändras.</p>
+<div class="grid2"><fieldset><legend>Byggstenar</legend><label style="display:block;margin:6px 0"><input type="checkbox" id="pp-mal" checked> Mål</label><label style="display:block;margin:6px 0"><input type="checkbox" id="pp-kontext" checked> Kontext</label><label style="display:block;margin:6px 0"><input type="checkbox" id="pp-underlag" checked> Underlag</label><label style="display:block;margin:6px 0"><input type="checkbox" id="pp-begr" checked> Begränsningar</label><label style="display:block;margin:6px 0"><input type="checkbox" id="pp-format" checked> Format</label></fieldset><div><div class="mono" id="pp-out" aria-live="polite"></div><div class="nav"><button class="btn sec" id="pp-copy">Kopiera prompten</button></div></div></div>
+<ul class="chk" id="pp-ck" aria-live="polite"></ul></section>
+<section class="card" aria-labelledby="c1-h"><h2 id="c1-h">Del 2: Trafikljuset</h2><p>Vad får laddas upp i en AI-tjänst? Sortera tio typer av underlag.</p><div id="c1"></div>
+<div class="nav"><button class="btn" id="c1-check">Kontrollera</button></div><div class="fb" id="c1-fb" role="status" aria-live="polite"></div></section>
+<section class="card" aria-labelledby="sc-h"><h2 id="sc-h">Del 3: Iteration, verifiering och omdöme</h2><p>Fem situationer. Vad gör du?</p>
+<div id="sc-box"><div class="progress" id="sc-prog" aria-hidden="true"></div><p id="sc-count" style="color:var(--dampad);margin:0 0 6px"></p>
+<div class="scen" id="sc-text" tabindex="-1"></div><div class="opts" id="sc-opts"></div><div class="fb" id="sc-fb" role="status" aria-live="polite"></div>
+<div class="nav"><button class="btn" id="sc-next" disabled>Nästa</button></div></div>
+<div id="sc-done" hidden tabindex="-1"><p id="sc-score" style="font-weight:bold"></p><p>Använd mallen i Del 1 nästa gång du ger ett AI-verktyg en uppgift.</p><button class="btn sec" id="sc-restart">Börja om</button></div></section></main>
+<footer class="wrap">A323TG Digitala verktyg · Modul 17 · Promptverkstaden · Version 1.0, 2026-12-08.  Fiktiva data från Byggnad B. Övningen sparar och skickar ingenting. Inga poäng registreras.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+
+function scenarios(S, ids){
+  let i=0,score=0,answered=[];
+  const g=id=>document.getElementById(ids+'-'+id);
+  function render(){const s=S[i];g('prog').innerHTML=S.map((_,k)=>`<span class="dot ${k<i?'ok':(k==i?'cur':'')}"></span>`).join('');
+    g('count').textContent=`Scenario ${i+1} av ${S.length}`;g('text').innerHTML=s.q;
+    g('opts').innerHTML=s.o.map((o,k)=>`<button class="opt" aria-pressed="false" data-k="${k}">${'ABCD'[k]}. ${o}</button>`).join('');
+    g('fb').className='fb';g('fb').innerHTML='';g('next').disabled=true;
+    g('opts').querySelectorAll('.opt').forEach(b=>b.onclick=()=>choose(+b.dataset.k));}
+  function choose(k){const s=S[i];if(answered[i]===undefined){answered[i]=k;if(k===s.a)score++;}
+    g('opts').querySelectorAll('.opt').forEach(b=>{const kk=+b.dataset.k;b.setAttribute('aria-pressed',kk===k);b.classList.toggle('good',kk===k&&k===s.a);b.classList.toggle('bad',kk===k&&k!==s.a)});
+    const fb=g('fb');fb.className='fb show '+(k===s.a?'good':'bad');fb.innerHTML=(k===s.a?'<strong>Bra val.</strong> ':'<strong>Inte riktigt.</strong> ')+s.f[k]+(k!==s.a?'<br><em>Försök igen, eller gå vidare och läs återkopplingen för rätt svar.</em>':'');
+    g('next').disabled=false;}
+  g('next').onclick=()=>{if(i<S.length-1){i++;render();g('text').focus();}else{g('box').hidden=true;g('done').hidden=false;g('score').textContent=`Du valde rätt på första försöket i ${score} av ${S.length} scenarier.`;g('done').focus();}};
+  g('restart').onclick=()=>{i=0;score=0;answered=[];g('box').hidden=false;g('done').hidden=true;render();};
+  render();
+}
+
+window.PARTS=[["mal", "Mål", "Du hjälper mig skriva ett kort underlag till förvaltaren av ett kontorshus, som ska avgöra om styrschemat för värmen ska ändras.", "Utan mål vet modellen inte vem svaret är till eller vad det ska användas till."], ["kontext", "Kontext", "Byggnad B är ett kontorshus från 1970-talet. Rum 214 ligger mot norr och upplevs som kallt.", "Utan kontext blir svaret allmänt och kan gälla vilket rum som helst."], ["underlag", "Underlag", "Underlag: dygnsmedeltemperatur i rum 214 januari–mars, vardagar 20,4 °C och helger 18,6 °C.", "Utan underlag kan modellen bara gissa. Den har inte din data."], ["begr", "Begränsningar", "Hitta inte på siffror eller källor. Skriv vad som behöver kontrolleras för varje förklaring.", "Utan begränsningar ökar risken för påhittade siffror, och osäkerheten syns inte."], ["format", "Format", "Svara i tre punkter, högst 100 ord, på svenska.", "Utan format kan svaret bli långt och svårt att granska."]];
+window.ITEMS=[{"t": "Kursens fiktiva mätdata från Byggnad B", "c": 0, "w": "Fiktiv kursdata utan personuppgifter."}, {"t": "En egen text om absoluta referenser som du skrivit", "c": 0, "w": "Ditt eget material utan känsliga uppgifter."}, {"t": "En kurskamrats rapportutkast som du fått för kamratrespons", "c": 1, "w": "Materialet tillhör någon annan. Fråga först, och ladda inte upp det utan lov."}, {"t": "En vetenskaplig artikel som du laddat ner via biblioteket", "c": 1, "w": "Upphovsrättsskyddat. Ladda inte upp till tjänster som tränar på material. Kontrollera licens och tjänstens villkor."}, {"t": "Opublicerade mätresultat från ditt examensarbete hos ett företag", "c": 1, "w": "Kan vara konfidentiellt. Fråga handledaren på företaget innan något laddas upp."}, {"t": "En lista med kurskamraters namn och mejladresser", "c": 2, "w": "Personuppgifter om andra. Får inte delas."}, {"t": "Ditt lösenord, för att få hjälp att se om det är starkt", "c": 2, "w": "Lösenord delas aldrig, med någon tjänst."}, {"t": "Felanmälningar från sommarjobbet med hyresgästers namn och lägenhetsnummer", "c": 2, "w": "Personuppgifter och arbetsgivarens material."}, {"t": "Ett läkarintyg för att få hjälp att formulera en ansökan om förlängd skrivtid", "c": 2, "w": "Hälsouppgifter är känsliga personuppgifter."}, {"t": "En allmän fråga om skillnaden mellan synk och backup", "c": 0, "w": "Allmän fråga utan uppgifter om någon."}];
+window.CATS=["🟢 Grönt: får delas", "🟡 Gult: tänk efter", "🔴 Rött: får inte delas"];
+window.SCEN=[{"q": "<p>Du har fått ett första svar som verkar bra men innehåller en procentsats utan källa. Vad är nästa steg?</p>", "o": ["Använd svaret, det verkar rimligt", "Be modellen bekräfta procentsatsen", "Markera siffran, sök en primärkälla och stryk den om källa saknas", "Ta bort hela svaret och börja om"], "a": 2, "f": ["Rimligt är inte kontrollerat.", "Bekräftelsen är också genererad text.", "Rätt. Kritik och kontroll är ditt arbete.", "Onödigt. Resten av svaret kan vara användbart."]}, {"q": "<p>Du ska lämna in en reflektion där läraren skrivit att AI inte får användas för att skriva text. Du vill bara ”förbättra språket lite”. Vad gäller?</p>", "o": ["Det är tillåtet eftersom det bara är språket", "Det är inte tillåtet utan att läraren godkänt det. Fråga läraren", "Det är tillåtet om du redovisar det efteråt", "Det spelar ingen roll om ingen märker det"], "a": 1, "f": ["Läraren avgör, och språkbearbetning är också textproduktion.", "Rätt. Vid HB avgör läraren vad som är tillåtet i varje uppgift.", "Redovisning gör inte otillåten användning tillåten.", "Otillåten AI-användning kan vara ett disciplinärende."]}, {"q": "<p>Ett AI-svar säger att 412 MWh till 0,95 kr/kWh kostar cirka 39 000 kr. Vad är snabbaste kontrollen?</p>", "o": ["Ett överslag: 400 000 kWh × 1 kr ≈ 400 000 kr", "Fråga en annan AI", "Söka på webben efter fjärrvärmepriser", "Lita på svaret om det har två decimaler"], "a": 0, "f": ["Rätt. Överslaget visar direkt att svaret är fel med en faktor tio.", "En annan modell kan göra samma fel.", "Priset är redan givet. Det är beräkningen som ska kontrolleras.", "Decimaler säger inget om rätt storleksordning."]}, {"q": "<p>Du behöver få 15 rader text i en tabell omformaterade till punktlista. Det tar två minuter för hand. Ska du använda AI?</p>", "o": ["Ja, AI ska alltid användas när det går", "Nej, AI får inte användas till formatering", "Det kan vara rimligt, men kontrollera att inget innehåll ändrats", "Nej, det är fusk"], "a": 2, "f": ["Ibland tar det längre tid att formulera och kontrollera än att göra själv.", "Det finns ingen sådan regel, om uppgiften tillåter AI.", "Rätt. Både vägarna är rimliga. Om du använder AI, kontrollera att inget ändrats eller tappats.", "Inte om uppgiften tillåter AI och innehållet är ditt."]}, {"q": "<p>Du vill visa förvaltaren hur du tagit fram ett AI-stött underlag. Vad är mest användbart?</p>", "o": ["Hela chatten utan kommentar", "En kort AI-deklaration: verktyg, datum, vad AI gjorde och vad du kontrollerade", "Ingenting, det viktiga är resultatet", "Att skriva att AI har gjort allt"], "a": 1, "f": ["En lång chatt är svår att granska. Spara den, men sammanfatta.", "Rätt. Spårbart och läsbart. Samma princip som AI-deklarationen i Modul 10.", "Mottagaren behöver veta vad som är kontrollerat.", "Det stämmer inte, och säger inget om kontrollen."]}];
+
+function classify(ids, items, cats, summary){
+  const box=$(ids);
+  box.innerHTML=items.map((x,k)=>`<p style="margin:12px 0"><label for="${ids}${k}">${k+1}. ${x.t}</label><br><select id="${ids}${k}"><option value="">Välj …</option>${cats.map((c,j)=>`<option value="${j}">${c}</option>`).join('')}</select> <span id="${ids}${k}-r" aria-live="polite"></span></p>`).join('');
+  $(ids+'-check').onclick=()=>{let ok=0,n=0;items.forEach((x,k)=>{const v=$(ids+k).value,r=$(ids+k+'-r');if(v===''){r.textContent='';return;}n++;
+    if(+v===x.c){ok++;r.innerHTML='<span class="ok">✔ Rätt.</span> '+x.w;}else{r.innerHTML='<span class="no">✗ Snarare: <strong>'+cats[x.c]+'</strong>.</span> '+x.w;}});
+    const fb=$(ids+'-fb');fb.className='fb show '+(ok>=Math.ceil(items.length*0.7)?'good':'info');
+    fb.innerHTML=`<strong>${ok} av ${items.length} rätt</strong>${n<items.length?` (${items.length-n} obesvarade)`:''}. ${summary}`;};
+}
+function order(ids, steps, summary){
+  const box=$(ids); const idx=steps.map((_,k)=>k); for(let i=idx.length-1;i>0;i--){const j=(i*7+3)%(i+1);[idx[i],idx[j]]=[idx[j],idx[i]];}
+  box.innerHTML='<p class="legend">Välj plats 1–'+steps.length+' för varje steg.</p>'+idx.map(k=>`<p style="margin:10px 0"><label for="${ids}${k}">${steps[k]}</label><br><select id="${ids}${k}"><option value="">Plats …</option>${steps.map((_,j)=>`<option value="${j}">${j+1}</option>`).join('')}</select> <span id="${ids}${k}-r"></span></p>`).join('');
+  $(ids+'-check').onclick=()=>{let ok=0;steps.forEach((s,k)=>{const v=$(ids+k).value,r=$(ids+k+'-r');if(v===''){r.textContent='';return;}if(+v===k){ok++;r.innerHTML='<span class="ok">✔</span>';}else{r.innerHTML='<span class="no">✗ ska vara plats '+(k+1)+'</span>';}});
+    const fb=$(ids+'-fb');fb.className='fb show '+(ok===steps.length?'good':'info');fb.innerHTML=`<strong>${ok} av ${steps.length} på rätt plats.</strong> ${summary}`;};
+}
+
+const PA=window.PARTS;
+function build(){const on=PA.filter(p=>$('pp-'+p[0]).checked);$('pp-out').textContent=on.length?on.map(p=>p[2]).join(' '):'(tom prompt)';
+ const miss=PA.filter(p=>!$('pp-'+p[0]).checked);$('pp-ck').innerHTML=(miss.length?miss.map(p=>`<li>○ <strong>${p[1]} saknas.</strong> ${p[3]}</li>`).join(''):'<li>✔ Alla fem delar finns. Svaret blir riktat och lätt att granska, men det är fortfarande ett utkast.</li>');}
+PA.forEach(p=>$('pp-'+p[0]).onchange=build);build();
+$('pp-copy').onclick=()=>{const t=$('pp-out').textContent;if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>{$('pp-copy').textContent='Kopierad';},()=>{});};
+classify('c1',window.ITEMS,window.CATS,'Fråga dig: tillhör det någon annan, kan det peka ut en person, eller är det hemligt? Då är det inte grönt.');
+scenarios(window.SCEN,'sc');
+
+</script>
+<script src="../../js/main.js" defer></script></body></html>
+
+

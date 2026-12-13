@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Referensrättaren | A323TG Digitala verktyg</title>
+<style>:root{--norrsken:#152938;--brons:#836344;--blamussla:#476D88;--mint:#6EAEB9;--rosig:#A86465;--knoppa:#9FB07C;--honung:#DFBB62;--morgonsol:#F7E2AA;--bg:#fefcf6;--kant:#d0d4d7;--dampad:#5b6973}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--norrsken);font-family:Arial,Helvetica,sans-serif;line-height:1.6;font-size:17px}
+a{color:var(--blamussla)}:focus-visible{outline:3px solid var(--honung);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px;z-index:9}
+.top{background:var(--norrsken);color:#fff;padding:10px 0;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase}
+.wrap{width:min(1000px,calc(100% - 28px));margin:auto}
+.hero{background:var(--norrsken);color:#fff;padding:34px 0 40px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:var(--mint);opacity:.85;right:-70px;top:-110px}
+.hero:after{content:"";position:absolute;width:120px;height:120px;border-radius:50%;background:var(--rosig);opacity:.9;right:150px;bottom:-80px}
+.eyebrow{color:var(--morgonsol);font-weight:bold;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem}
+h1{font-family:Georgia,serif;font-size:clamp(1.9rem,5vw,3rem);margin:.3rem 0 .6rem;max-width:760px;line-height:1.15}
+.lead{max-width:720px;color:rgba(255,255,255,.9);font-size:1.1rem;margin:0}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.badge{border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:5px 11px;font-size:.82rem}
+main{padding:26px 0 60px}
+.card{background:#fff;border:1px solid var(--kant);border-radius:16px;padding:22px;margin:0 0 20px;box-shadow:0 10px 28px rgba(21,41,56,.08)}
+.card h2{font-family:Georgia,serif;margin:0 0 10px;font-size:1.45rem}.card h3{margin:16px 0 6px;font-size:1.05rem}
+.progress{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 16px}.dot{width:30px;height:8px;border-radius:6px;background:var(--kant)}.dot.ok{background:var(--knoppa)}.dot.cur{background:var(--blamussla)}
+.scen{font-size:1.08rem;background:#d1dae1;border-left:6px solid var(--blamussla);border-radius:0 12px 12px 0;padding:14px 16px;margin:0 0 14px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;font:inherit;background:#fff;border:2px solid var(--kant);border-radius:12px;padding:12px 14px;cursor:pointer;color:var(--norrsken)}
+.opt:hover{border-color:var(--blamussla)}.opt[aria-pressed=true].good{border-color:var(--knoppa);background:#e6ebde}.opt[aria-pressed=true].bad{border-color:var(--rosig);background:#e9d8d8}
+.fb{margin-top:14px;border-radius:0 12px 12px 0;padding:12px 16px;display:none}.fb.show{display:block}.fb.good{background:#e6ebde;border-left:6px solid var(--knoppa)}.fb.bad{background:#e9d8d8;border-left:6px solid var(--rosig)}.fb.info{background:#f7eed8;border-left:6px solid #dfbb62}
+.nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{font:inherit;font-weight:bold;background:var(--norrsken);color:#fff;border:0;border-radius:10px;padding:11px 18px;cursor:pointer}.btn.sec{background:#fff;color:var(--norrsken);border:2px solid var(--norrsken)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+select,input[type=text],textarea{font:inherit;border:2px solid var(--kant);border-radius:8px;padding:6px 8px;background:#fff;color:var(--norrsken);max-width:100%}
+textarea{width:100%;min-height:80px}
+label{font-weight:bold}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.85rem;font-weight:bold}
+.ok{color:#576144}.no{color:#754646}
+.mono{font-family:Consolas,Menlo,monospace;background:var(--norrsken);color:#fff;border-radius:10px;padding:12px 14px;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--kant);padding:7px 9px;text-align:left;vertical-align:top}th{background:var(--norrsken);color:#fff}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+footer{color:var(--dampad);font-size:.85rem;padding:10px 0 30px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}</style></head><body>
+<a class="skip" href="#main">Hoppa till innehållet</a>
+<div class="top"><div class="wrap">Högskolan i Borås · A323TG Digitala verktyg</div></div>
+<header class="hero"><div class="wrap"><div class="eyebrow">Interaktiv övning · Modul 10</div><h1>Referensrättaren</h1><p class="lead">Rätta sex hänvisningar och referenser enligt HB:s Harvardguide, bygg ett utkast till AI-deklaration och träna på sex scenarier.</p>
+<div class="badges"><span class="badge">⏱ 10–12 minuter</span><span class="badge">DigComp 3.0: 3.3, 1.2</span><span class="badge">Kursmål 2.5, 2.6</span></div></div></header>
+<main id="main" class="wrap"><section class="card" aria-labelledby="rr-h"><h2 id="rr-h">Del 1: Hitta felet</h2>
+<p>Varje rad innehåller ett typiskt fel enligt HB:s Harvardguide. Välj vilket fel det är och klicka på Kontrollera.</p><div id="rr-list"></div>
+<div class="nav"><button class="btn" id="rr-check">Kontrollera</button></div><div class="fb" id="rr-sum" role="status" aria-live="polite"></div></section>
+<section class="card" aria-labelledby="ad-h"><h2 id="ad-h">Del 2: Bygg ett utkast till AI-deklaration</h2>
+<p><label for="ad-tool">Verktyg</label><br><select id="ad-tool"><option value="Microsoft Copilot med HB-konto">Microsoft Copilot med HB-konto</option><option value="annat AI-verktyg">Annat AI-verktyg</option><option value="">Jag har inte använt AI</option></select></p>
+<p><label for="ad-when">När (till exempel december 2026)</label><br><input type="text" id="ad-when" value="december 2026"></p>
+<fieldset style="border:2px solid var(--kant);border-radius:8px;padding:8px 12px"><legend>Vad använde du det till?</legend>
+<label><input type="checkbox" class="ad-u" value="att föreslå söktermer"> Söktermer</label><br><label><input type="checkbox" class="ad-u" value="att förklara begrepp"> Förklaring av begrepp</label><br>
+<label><input type="checkbox" class="ad-u" value="att få återkoppling på språk"> Återkoppling på språk</label><br><label><input type="checkbox" class="ad-u" value="att få förslag på disposition"> Förslag på disposition</label></fieldset>
+<p><label for="ad-parts">Vilka delar av rapporten påverkades?</label><br><input type="text" id="ad-parts" style="width:100%" placeholder="till exempel avsnitt 2 och sammanfattningen"></p>
+<p><label for="ad-check">Hur kontrollerade du resultatet?</label><br><textarea id="ad-check" rows="3" style="width:100%" placeholder="till exempel testade söktermerna i Primo och sökte upp alla källor själv"></textarea></p>
+<h3>Ditt utkast</h3><div class="mono" id="ad-out" aria-live="polite" style="white-space:normal"></div><div class="fb" id="ad-fb" role="status"></div>
+<div class="nav"><button class="btn sec" id="ad-copy">Kopiera utkastet</button></div></section><section class="card" aria-labelledby="sc-h"><h2 id="sc-h">Beslutsträning</h2>
+<div id="sc-box"><div class="progress" id="sc-prog" aria-hidden="true"></div><p id="sc-count" style="color:var(--dampad);margin:0 0 6px"></p>
+<div class="scen" id="sc-text" tabindex="-1"></div><div class="opts" id="sc-opts"></div><div class="fb" id="sc-fb" role="status" aria-live="polite"></div>
+<div class="nav"><button class="btn" id="sc-next" disabled>Nästa</button></div></div>
+<div id="sc-done" hidden tabindex="-1"><p id="sc-score" style="font-weight:bold"></p><p>Spara utkastet till AI-deklaration inför Inlämning 2.</p><button class="btn sec" id="sc-restart">Börja om</button></div></section></main>
+<footer class="wrap">A323TG Digitala verktyg · Modul 10 · Referensrättaren · Version 1.0, 2026-12-08. Exemplen följer HB:s Guide till Harvardsystemet, version 10.2. Övningen sparar och skickar ingenting. Inga poäng registreras.</footer>
+<script>
+window.SCEN=[{"q": "Du skriver: Repstad och Nilsson (2007) menar att … Är det rätt?", "o": ["Ja, i löptext används ”och” och årtalet inom parentes", "Nej, det ska vara & även i löptext", "Nej, årtalet ska stå efter verbet", "Nej, författarnamn får inte stå i löptext"], "a": 0, "f": ["Rätt. & används inom parentes och i referenslistan.", "I löptext används ”och”.", "Årtalet står direkt efter namnen.", "Det är vanligt och korrekt att nämna författarna i texten."]}, {"q": "Du har skrivit om ett resonemang med egna ord. Vad gäller?", "o": ["Ingen hänvisning behövs eftersom orden är dina", "Hänvisning behövs eftersom idén kommer från källan", "Hänvisning behövs bara om texten är längre än tre meningar", "Du ska sätta texten inom citattecken"], "a": 1, "f": ["Idén är fortfarande någon annans.", "Rätt. Parafras kräver hänvisning.", "Längden spelar ingen roll.", "Citattecken används bara för ordagrann text."]}, {"q": "Words källhanterare har skapat en referenslista i stilen Harvard. Vad gör du?", "o": ["Lämnar den som den är, eftersom Word följer HB:s regler", "Skriver om hela listan för hand", "Jämför med HB:s guide och rättar skillnaderna", "Byter till en annan referensstil"], "a": 2, "f": ["Words Harvardstil kan skilja sig från HB:s guide.", "Onödigt. Kontrollera och rätta i stället.", "Rätt. Automatik sparar tid men behöver kontrolleras.", "Kursen förutsätter Harvard enligt HB."]}, {"q": "Du hittar inget årtal på en webbsida. Hur gör du?", "o": ["Anger årets datum", "Utelämnar sidan", "Gissar på det år sidan troligen skrevs", "Skriver u.å. i både hänvisningen och referensen"], "a": 3, "f": ["Då ser det ut som om sidan publicerades i år.", "Sidan kan vara en relevant källa ändå.", "Gissningar gör referensen opålitlig.", "Rätt. u.å. betyder utan årtal."]}, {"q": "Copilot hjälpte dig att hitta söktermer. Hur redovisar du det?", "o": ["I AI-deklarationen, med vad du gjorde och hur du kontrollerade", "Som en källa i referenslistan", "Inte alls, söktermer räknas inte", "Med en fotnot på varje sida"], "a": 0, "f": ["Rätt. Deklarationen visar processen.", "Söktermer är inga fakta, och AI är inte en källa.", "Användningen ska redovisas öppet enligt HB.", "En samlad deklaration räcker."]}, {"q": "En referens i listan saknar motsvarande hänvisning i texten. Vad gör du?", "o": ["Låter den stå kvar, fler referenser ser bättre ut", "Lägger till en hänvisning där källan används, eller tar bort posten", "Flyttar den till en bilaga", "Markerar den med en asterisk"], "a": 1, "f": ["Referenslistan ska bara innehålla det du hänvisar till.", "Rätt. Hänvisningar och lista ska motsvara varandra.", "Inte en lösning i Harvardsystemet.", "Inte en lösning i Harvardsystemet."]}];
+const $=id=>document.getElementById(id);
+const IT=[["Hänvisning", "Valet av metod beror på forskningsfrågan (Repstad och Nilsson 2007, s. 11).", 0, "Inom parentes skrivs &: (Repstad & Nilsson 2007, s. 11). ”och” används i löptext."], ["Referenslista", "Forsberg, A. Omvårdnad på akademisk grund: att utvecklas och ta ansvar. Natur & kultur.", 1, "Årtalet ska stå inom parentes direkt efter författaren: Forsberg, A. (2016). …"], ["Referenslista", "W3C (2023). Web Content Accessibility Guidelines (WCAG) 2.2.", 2, "En webbsida ska ha URL och datum för åtkomst: … https://www.w3.org/TR/WCAG22/ [2026-12-08]"], ["Hänvisning", "Lärande beskrivs som ”en grundläggande komponent i vår förmåga att konstituera verkligheten på olika sätt” (Säljö 2014).", 3, "Ett direkt citat behöver sidnummer: (Säljö 2014, s. 96)."], ["Hänvisning", "En luft/vatten-värmepump har normalt en värmefaktor mellan 3 och 4 (Microsoft Copilot 2026).", 4, "En AI-tjänst är inte en källa för fakta. Hitta en kontrollerbar källa, till exempel datablad eller lärobok, och redovisa AI-användningen i AI-deklarationen."], ["Hänvisning", "Undervisning om hållbar utveckling påverkar elevers handlingskompetens (Berglund et al. 2014).", 5, "Med tre författare skrivs alla ut: (Berglund, Gericke & Chang Rundgren 2014)."]];const ER=["Fel tecken mellan författarna (& eller och)", "Årtal saknas eller står på fel plats", "URL eller åtkomstdatum saknas", "Sidnummer saknas vid direkt citat", "AI-tjänst används som källa för ett faktapåstående", "Alla tre författare ska skrivas ut"];
+
+$('rr-list').innerHTML=IT.map((t,i)=>`<div class="card" style="margin:12px 0;padding:14px 16px"><p style="margin:0 0 6px"><strong>${i+1}. ${t[0]}:</strong></p><p class="mono" style="margin:0 0 8px;white-space:normal">${t[1].replace(/&/g,'&amp;')}</p>
+<label for="rr-s${i}">Vilket fel?</label><br><select id="rr-s${i}"><option value="">Välj …</option>${ER.map((e,k)=>`<option value="${k}">${e.replace(/&/g,'&amp;')}</option>`).join('')}</select><div class="fb" id="rr-f${i}" role="status"></div></div>`).join('');
+$('rr-check').onclick=()=>{let ok=0;IT.forEach((t,i)=>{const v=$('rr-s'+i).value,f=$('rr-f'+i);if(v===''){f.className='fb show info';f.textContent='Välj ett alternativ.';return;}
+ const g=+v===t[2];if(g)ok++;f.className='fb show '+(g?'good':'bad');f.innerHTML=(g?'<strong>Rätt.</strong> ':'<strong>Inte riktigt.</strong> Felet är: '+ER[t[2]].replace(/&/g,'&amp;')+'. ')+t[3].replace(/&/g,'&amp;');});
+ $('rr-sum').className='fb show '+(ok>=5?'good':'info');$('rr-sum').innerHTML=`<strong>${ok} av ${IT.length}</strong> rätt. Kontrollera alltid detaljerna i HB:s Harvardguide.`;};
+function ad(){const tool=$('ad-tool').value,when=$('ad-when').value.trim(),us=[...document.querySelectorAll('.ad-u:checked')].map(c=>c.value),parts=$('ad-parts').value.trim(),chk=$('ad-check').value.trim();let s,w=[];
+ if(!tool){s='Jag har inte använt AI-verktyg i arbetet med den här rapporten.';}
+ else{s=`Jag har använt ${tool}${when?' i '+when:''}`+(us.length?' för '+(us.length>1?us.slice(0,-1).join(', ')+' och '+us.slice(-1):us[0]):'')+'.'+(parts?` Det påverkade ${parts}.`:'')+(chk?` Jag kontrollerade resultatet så här: ${chk.replace(/\.$/,'')}.`:'')+' Texten, källorna och slutsatserna är mina.';
+  if(!us.length)w.push('Ange vad du använde verktyget till.');if(!parts)w.push('Ange vilka delar av rapporten som påverkades.');if(!chk)w.push('Beskriv hur du kontrollerade resultatet. Det är den viktigaste delen.');}
+ $('ad-out').textContent=s;$('ad-fb').className='fb show '+(w.length?'info':'good');$('ad-fb').innerHTML=w.length?'<strong>Komplettera:</strong><ul>'+w.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'Utkastet innehåller verktyg, användning, delar och kontroll. Justera formuleringen till din egen.';}
+document.querySelectorAll('#ad-tool,#ad-when,#ad-parts,#ad-check,.ad-u').forEach(e=>{e.oninput=ad;e.onchange=ad;});
+$('ad-copy').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText($('ad-out').textContent);$('ad-copy').textContent='Kopierat';setTimeout(()=>$('ad-copy').textContent='Kopiera utkastet',1500);};ad();
+
+const S=window.SCEN;let i=0,score=0,answered=[];
+
+function render(){const s=S[i];$('sc-prog').innerHTML=S.map((_,k)=>`<span class="dot ${k<i?'ok':(k==i?'cur':'')}"></span>`).join('');
+$('sc-count').textContent=`Scenario ${i+1} av ${S.length}`;$('sc-text').innerHTML=s.q;
+$('sc-opts').innerHTML=s.o.map((o,k)=>`<button class="opt" aria-pressed="false" data-k="${k}">${'ABCD'[k]}. ${o}</button>`).join('');
+$('sc-fb').className='fb';$('sc-fb').innerHTML='';$('sc-next').disabled=true;
+document.querySelectorAll('#sc-opts .opt').forEach(b=>b.onclick=()=>choose(+b.dataset.k));$('sc-text').focus();}
+function choose(k){const s=S[i];if(answered[i]===undefined){answered[i]=k;if(k===s.a)score++;}
+document.querySelectorAll('#sc-opts .opt').forEach(b=>{const kk=+b.dataset.k;b.setAttribute('aria-pressed',kk===k);b.classList.toggle('good',kk===k&&k===s.a);b.classList.toggle('bad',kk===k&&k!==s.a)});
+const fb=$('sc-fb');fb.className='fb show '+(k===s.a?'good':'bad');fb.innerHTML=(k===s.a?'<strong>Bra val.</strong> ':'<strong>Inte riktigt.</strong> ')+s.f[k]+(k!==s.a?'<br><em>Försök igen, eller gå vidare och läs återkopplingen för rätt svar.</em>':'');
+$('sc-next').disabled=false;}
+$('sc-next').onclick=()=>{if(i<S.length-1){i++;render();}else{$('sc-box').hidden=true;$('sc-done').hidden=false;$('sc-score').textContent=`Du valde rätt direkt i ${score} av ${S.length} scenarier.`;$('sc-done').focus();}};
+$('sc-restart').onclick=()=>{i=0;score=0;answered=[];$('sc-box').hidden=false;$('sc-done').hidden=true;render();};
+render();
+</script><script src="../../js/main.js" defer></script></body></html>
+
+

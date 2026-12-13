@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Referenslabbet | A323TG Digitala verktyg</title>
+<style>:root{--norrsken:#152938;--brons:#836344;--blamussla:#476D88;--mint:#6EAEB9;--rosig:#A86465;--knoppa:#9FB07C;--honung:#DFBB62;--morgonsol:#F7E2AA;--bg:#fefcf6;--kant:#d0d4d7;--dampad:#5b6973}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--norrsken);font-family:Arial,Helvetica,sans-serif;line-height:1.6;font-size:17px}
+a{color:var(--blamussla)}:focus-visible{outline:3px solid var(--honung);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px;z-index:9}
+.top{background:var(--norrsken);color:#fff;padding:10px 0;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase}
+.wrap{width:min(1000px,calc(100% - 28px));margin:auto}
+.hero{background:var(--norrsken);color:#fff;padding:34px 0 40px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:var(--mint);opacity:.85;right:-70px;top:-110px}
+.hero:after{content:"";position:absolute;width:120px;height:120px;border-radius:50%;background:var(--rosig);opacity:.9;right:150px;bottom:-80px}
+.eyebrow{color:var(--morgonsol);font-weight:bold;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem}
+h1{font-family:Georgia,serif;font-size:clamp(1.9rem,5vw,3rem);margin:.3rem 0 .6rem;max-width:760px;line-height:1.15}
+.lead{max-width:720px;color:rgba(255,255,255,.9);font-size:1.1rem;margin:0}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.badge{border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:5px 11px;font-size:.82rem}
+main{padding:26px 0 60px}
+.card{background:#fff;border:1px solid var(--kant);border-radius:16px;padding:22px;margin:0 0 20px;box-shadow:0 10px 28px rgba(21,41,56,.08)}
+.card h2{font-family:Georgia,serif;margin:0 0 10px;font-size:1.45rem}.card h3{margin:16px 0 6px;font-size:1.05rem}
+.progress{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 16px}.dot{width:30px;height:8px;border-radius:6px;background:var(--kant)}.dot.ok{background:var(--knoppa)}.dot.cur{background:var(--blamussla)}
+.scen{font-size:1.08rem;background:#d1dae1;border-left:6px solid var(--blamussla);border-radius:0 12px 12px 0;padding:14px 16px;margin:0 0 14px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;font:inherit;background:#fff;border:2px solid var(--kant);border-radius:12px;padding:12px 14px;cursor:pointer;color:var(--norrsken)}
+.opt:hover{border-color:var(--blamussla)}.opt[aria-pressed=true].good{border-color:var(--knoppa);background:#e6ebde}.opt[aria-pressed=true].bad{border-color:var(--rosig);background:#e9d8d8}
+.fb{margin-top:14px;border-radius:0 12px 12px 0;padding:12px 16px;display:none}.fb.show{display:block}.fb.good{background:#e6ebde;border-left:6px solid var(--knoppa)}.fb.bad{background:#e9d8d8;border-left:6px solid var(--rosig)}.fb.info{background:#f7eed8;border-left:6px solid #dfbb62}
+.nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{font:inherit;font-weight:bold;background:var(--norrsken);color:#fff;border:0;border-radius:10px;padding:11px 18px;cursor:pointer}.btn.sec{background:#fff;color:var(--norrsken);border:2px solid var(--norrsken)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+select,input[type=text],textarea{font:inherit;border:2px solid var(--kant);border-radius:8px;padding:6px 8px;background:#fff;color:var(--norrsken);max-width:100%}
+textarea{width:100%;min-height:80px}
+label{font-weight:bold}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.85rem;font-weight:bold}
+.ok{color:#576144}.no{color:#754646}
+.mono{font-family:Consolas,Menlo,monospace;background:var(--norrsken);color:#fff;border-radius:10px;padding:12px 14px;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--kant);padding:7px 9px;text-align:left;vertical-align:top}th{background:var(--norrsken);color:#fff}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+footer{color:var(--dampad);font-size:.85rem;padding:10px 0 30px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.dt td,.dt th{font-size:.92rem;padding:0}.dt td button{all:unset;display:block;width:100%;box-sizing:border-box;padding:6px 8px;cursor:pointer;min-height:1.6em}
+.dt td button:focus-visible{outline:3px solid var(--honung)}.dt td.mark{background:#f7eed8}.dt td.hit{background:#e6ebde}.dt td.miss{box-shadow:inset 0 0 0 3px var(--honung)}.dt td.fp{background:#e9d8d8}
+.tw{overflow-x:auto}.row{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin:10px 0}.row>div{min-width:150px}
+.legend{font-size:.85rem;color:var(--dampad)}.grid td,.grid th{text-align:right;font-family:Consolas,Menlo,monospace}.grid td.okc{background:#e6ebde}.grid td.badc{background:#e9d8d8}
+.res{font-size:1.3rem;font-weight:bold}.chk li{margin:3px 0}.sv{font-family:Consolas,Menlo,monospace;background:#d1dae1;border-radius:6px;padding:2px 6px}
+fieldset{border:1px solid var(--kant);border-radius:10px;padding:8px 12px;margin:0}legend{font-weight:bold;padding:0 4px}
+.chart{background:#fff;border:1px solid var(--kant);border-radius:12px;padding:8px}
+</style></head><body>
+<a class="skip" href="#main">Hoppa till innehållet</a>
+<div class="top"><div class="wrap">Högskolan i Borås · A323TG Digitala verktyg</div></div>
+<header class="hero"><div class="wrap"><div class="eyebrow">Interaktiv övning · Modul 12</div><h1>Referenslabbet</h1><p class="lead">Förutsäg kopierade formler, lås rätt delar med $ och träna beslut om formler och rimlighet.</p>
+<div class="badges"><span class="badge">⏱ 8–10 minuter</span><span class="badge">DigComp 3.0: 1.3, 3.4, 5.1</span><span class="badge">Kursmål 2.4</span></div></div></header>
+<main id="main" class="wrap"><section class="card" aria-labelledby="p1-h"><h2 id="p1-h">Del 1: Förutsäg den kopierade formeln</h2>
+<p>En formel står i en cell och kopieras till en annan. Skriv hur formeln ser ut i målcellen. Du kan skriva med eller utan mellanslag, och semikolon eller kommatecken spelar ingen roll.</p>
+<div class="progress" id="p1-prog" aria-hidden="true"></div>
+<div class="scen" id="p1-text" tabindex="-1"></div>
+<p><label for="p1-in">Formeln i målcellen</label><br><input type="text" id="p1-in" size="28" autocomplete="off" spellcheck="false"> <button class="btn" id="p1-check">Kontrollera</button></p>
+<div class="fb" id="p1-fb" role="status" aria-live="polite"></div>
+<div class="nav"><button class="btn sec" id="p1-show">Visa svaret</button><button class="btn" id="p1-next" disabled>Nästa formel</button></div>
+<p id="p1-done" hidden style="font-weight:bold"></p></section>
+
+<section class="card" aria-labelledby="p2-h"><h2 id="p2-h">Del 2: Lås rätt delar</h2>
+<p>Kostnaden för januarielen vid fyra elpriser. Formeln i C6 ska kunna kopieras till hela området C6:F11. Välj vilka delar som ska låsas med $. Rutnätet räknar om direkt: grönt är rätt, rött är fel.</p>
+<div class="row"><fieldset><legend>Energin (kolumn B, rad 6)</legend><label><input type="checkbox" id="lk-ec"> lås kolumnen ($B)</label><br><label><input type="checkbox" id="lk-er"> lås raden (B$6)</label></fieldset>
+<fieldset><legend>Priset (kolumn C, rad 5)</legend><label><input type="checkbox" id="lk-pc"> lås kolumnen ($C)</label><br><label><input type="checkbox" id="lk-pr"> lås raden (C$5)</label></fieldset>
+<div><span class="legend">Formeln i C6</span><br><span class="mono" id="p2-f" style="display:inline-block"></span></div></div>
+<div class="tw"><table class="grid" id="p2-grid"><caption class="sr">Kostnadstabell som räknas om</caption></table></div>
+<p class="legend">Klicka på en cell i området för att se formeln där.</p>
+<div class="fb show info" id="p2-fb" role="status" aria-live="polite"></div></section>
+<section class="card" aria-labelledby="sc-h"><h2 id="sc-h">Del 3: Beslutsträning</h2><p>Sex situationer om formler, funktioner och rimlighet.</p>
+<div id="sc-box"><div class="progress" id="sc-prog" aria-hidden="true"></div><p id="sc-count" style="color:var(--dampad);margin:0 0 6px"></p>
+<div class="scen" id="sc-text" tabindex="-1"></div><div class="opts" id="sc-opts"></div><div class="fb" id="sc-fb" role="status" aria-live="polite"></div>
+<div class="nav"><button class="btn" id="sc-next" disabled>Nästa</button></div></div>
+<div id="sc-done" hidden tabindex="-1"><p id="sc-score" style="font-weight:bold"></p><p>Gå tillbaka till Canvas och arbeta vidare med övningsfilen och Excelhandledaren på sidan 7.</p><button class="btn sec" id="sc-restart">Börja om</button></div></section></main>
+<footer class="wrap">A323TG Digitala verktyg · Modul 12 · Referenslabbet · Version 1.0, 2026-12-08.  Fiktiva data från Byggnad B. Övningen sparar och skickar ingenting. Inga poäng registreras.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+
+function scenarios(S, ids){
+  let i=0,score=0,answered=[];
+  const g=id=>document.getElementById(ids+'-'+id);
+  function render(){const s=S[i];g('prog').innerHTML=S.map((_,k)=>`<span class="dot ${k<i?'ok':(k==i?'cur':'')}"></span>`).join('');
+    g('count').textContent=`Scenario ${i+1} av ${S.length}`;g('text').innerHTML=s.q;
+    g('opts').innerHTML=s.o.map((o,k)=>`<button class="opt" aria-pressed="false" data-k="${k}">${'ABCD'[k]}. ${o}</button>`).join('');
+    g('fb').className='fb';g('fb').innerHTML='';g('next').disabled=true;
+    g('opts').querySelectorAll('.opt').forEach(b=>b.onclick=()=>choose(+b.dataset.k));}
+  function choose(k){const s=S[i];if(answered[i]===undefined){answered[i]=k;if(k===s.a)score++;}
+    g('opts').querySelectorAll('.opt').forEach(b=>{const kk=+b.dataset.k;b.setAttribute('aria-pressed',kk===k);b.classList.toggle('good',kk===k&&k===s.a);b.classList.toggle('bad',kk===k&&k!==s.a)});
+    const fb=g('fb');fb.className='fb show '+(k===s.a?'good':'bad');fb.innerHTML=(k===s.a?'<strong>Bra val.</strong> ':'<strong>Inte riktigt.</strong> ')+s.f[k]+(k!==s.a?'<br><em>Försök igen, eller gå vidare och läs återkopplingen för rätt svar.</em>':'');
+    g('next').disabled=false;}
+  g('next').onclick=()=>{if(i<S.length-1){i++;render();g('text').focus();}else{g('box').hidden=true;g('done').hidden=false;g('score').textContent=`Du valde rätt på första försöket i ${score} av ${S.length} scenarier.`;g('done').focus();}};
+  g('restart').onclick=()=>{i=0;score=0;answered=[];g('box').hidden=false;g('done').hidden=true;render();};
+  render();
+}
+
+window.TASKS=[{"src": "D6", "f": "=B6*C6", "dst": "D9", "why": "Båda referenserna är relativa och flyttar tre rader nedåt."}, {"src": "C7", "f": "=B7*$B$4", "dst": "C12", "why": "B7 är relativ och följer med. $B$4 är priset och står still."}, {"src": "D7", "f": "=B7/$B$13", "dst": "D10", "why": "Andelen räknas mot totalen i B13, som är låst. B7 följer med."}, {"src": "E5", "f": "=B5-$H$2", "dst": "G5", "why": "Kopiering åt höger flyttar kolumnen: B blir D. $H$2 står still."}, {"src": "C6", "f": "=$B6*C$5", "dst": "F11", "why": "$B låser kolumnen och C$5 låser raden. Det som inte är låst flyttar: rad 6 blir 11, kolumn C blir F."}, {"src": "B10", "f": "=SUMMA(B6:B9)", "dst": "E10", "why": "Områden flyttar som vanliga referenser. B6:B9 blir E6:E9 när formeln kopieras tre kolumner åt höger."}];
+window.SCEN=[{"q": "Elpriset står i B4. Kostnaden i C7 är =B7*1,6. Varför är det ett problem?", "o": ["Det är inget problem, resultatet blir rätt", "Excel kan inte räkna med decimaltal i formler", "Formeln blir för lång", "Priset syns inte och måste ändras i varje formel när det ändras"], "a": 3, "f": ["Resultatet blir rätt i dag, men inte efter en prisändring.", "Excel räknar utmärkt med decimaltal i formler.", "Längden är inte problemet.", "Rätt. Skriv =B7*$B$4. Då ändrar du priset på ett ställe."]}, {"q": "Du klistrar in =AVERAGE(B6:B36) från ett AI-svar i din svenska Excel och får #NAMN?. Vad gör du?", "o": ["Skriver om till =MEDEL(B6:B36)", "Byter till engelsk Excel", "Kontrollerar att området B6:B36 innehåller tal", "Skriver formeln utan likhetstecken"], "a": 0, "f": ["Rätt. Svensk Excel känner inte igen engelska funktionsnamn i inklistrad text.", "Onödigt. Det räcker att använda det svenska namnet.", "Området är inte problemet. #NAMN? betyder att funktionsnamnet inte känns igen.", "Då blir det text, inte en formel."]}, {"q": "Medeltemperaturen för januari visar 19,5 med en decimal. Du vill använda exakt 19,5 i nästa beräkning. Vad gäller?", "o": ["Talformatet med en decimal ändrar värdet till 19,5", "Excel räknar med alla decimaler. Använd AVRUNDA om avrundningen ska påverka beräkningen.", "Det går inte att avrunda i Excel", "Skriv in 19,5 för hand i nästa formel"], "a": 1, "f": ["Talformatet ändrar bara visningen, inte värdet.", "Rätt. Formatet visar, AVRUNDA ändrar. Oftast är det bättre att räkna med alla decimaler och bara avrunda i presentationen.", "AVRUNDA (ROUND) finns.", "Då bryts kopplingen till datan."]}, {"q": "En summa av el för ett kontor i januari blir 4 610 kWh. Vad är din första reaktion?", "o": ["Rimligt, kontor använder mycket el", "Avrunda till 4 600", "Orimligt: några kWh per dygn ger runt 150–200 kWh på en månad. Kontrollera området och enheten.", "Byt till MEDEL i stället"], "a": 2, "f": ["Ett kontorsrum använder några kWh per dygn i den här datan, inte 150.", "Avrundning löser inte ett fel i storleksordning.", "Rätt. Ett överslag avslöjar felet. Kanske ingår flera rum, eller ett värde i Wh.", "Frågan gällde en summa. Byt inte funktion för att få ett rimligare tal."]}, {"q": "Vilken funktion svarar på frågan ”för hur många dygn i januari finns ett minimivärde för B214?”", "o": ["SUMMA", "ANTALV", "MAX", "ANTAL"], "a": 3, "f": ["SUMMA adderar värdena, den räknar dem inte.", "ANTALV räknar även text, till exempel ”saknas”. Då får du fel antal mätvärden.", "MAX ger högsta värdet.", "Rätt. ANTAL räknar celler med tal, alltså faktiska mätvärden."]}, {"q": "Excelhandledaren frågar: ”Vad förväntar du dig att resultatet blir, ungefär?” Varför är det en bra fråga?", "o": ["Den gör att du kan upptäcka fel i formeln själv", "Den sparar tid i Excel", "Den gör att AI:n kan räkna åt dig", "Den behövs för att formeln ska fungera"], "a": 0, "f": ["Rätt. Ett överslag är din egen kontroll. Den fungerar även när ingen AI finns till hands.", "Det tar snarare lite tid, men det är väl använd tid.", "Handledaren räknar inte åt dig, den hjälper dig att resonera.", "Formeln fungerar oavsett, men du vet inte om den är rätt."]}];
+
+const COLS='ABCDEFGHIJ';
+function shift(f,dc,dr){return f.replace(/(\$?)([A-Z])(\$?)(\d+)/g,(m,a,c,b,r)=>(a?a+c:COLS[COLS.indexOf(c)+dc])+(b?b+r:(+r+dr)));}
+function pos(a){return [COLS.indexOf(a[0]),+a.slice(1)];}
+function norm(s){return s.toUpperCase().replace(/\s/g,'').replace(/,/g,';').replace(/^([^=])/,'=$1').replace('SUM(','SUMMA(');}
+let t=0;const TS=window.TASKS;
+function show(){const x=TS[t];const [c1,r1]=pos(x.src),[c2,r2]=pos(x.dst);
+ $('p1-prog').innerHTML=TS.map((_,k)=>`<span class="dot ${k<t?'ok':(k==t?'cur':'')}"></span>`).join('');
+ $('p1-text').innerHTML=`Formel ${t+1} av ${TS.length}. Cell <strong>${x.src}</strong> innehåller <span class="sv">${x.f}</span>. Den kopieras till <strong>${x.dst}</strong> (${r2-r1} rader ${r2>=r1?'nedåt':'uppåt'} och ${c2-c1} kolumner åt höger).`;
+ $('p1-in').value='';$('p1-fb').className='fb';$('p1-next').disabled=true;}
+function ans(){const x=TS[t];const [c1,r1]=pos(x.src),[c2,r2]=pos(x.dst);return shift(x.f,c2-c1,r2-r1);}
+$('p1-check').onclick=()=>{const ok=norm($('p1-in').value)===norm(ans());const fb=$('p1-fb');fb.className='fb show '+(ok?'good':'bad');
+ fb.innerHTML=ok?`<strong>Rätt.</strong> ${ans()}. ${TS[t].why}`:`<strong>Inte riktigt.</strong> Gå igenom referenserna en i taget: har den $ framför kolumnen, framför raden, båda eller ingen? Försök igen eller visa svaret.`;if(ok)$('p1-next').disabled=false;};
+$('p1-in').addEventListener('keydown',e=>{if(e.key==='Enter')$('p1-check').click();});
+$('p1-show').onclick=()=>{const fb=$('p1-fb');fb.className='fb show info';fb.innerHTML=`Svaret är <span class="sv">${ans()}</span>. ${TS[t].why}`;$('p1-next').disabled=false;};
+$('p1-next').onclick=()=>{if(t<TS.length-1){t++;show();$('p1-text').focus();}else{$('p1-done').hidden=false;$('p1-done').textContent='Klart! Du har gått igenom alla sex formlerna.';$('p1-next').disabled=true;}};
+show();
+// Del 2
+const E=[561.6,172.0,65.0,157.9,168.3,366.4],ROOM=['B101','B114','B205','B214','B220','B310'],P=[1.20,1.60,2.00,2.40];
+function cell(col,row){if(col===1&&row>=6&&row<=11)return E[row-6];if(row===5&&col>=2&&col<=5)return P[col-2];return null;}
+function grid(){const ec=$('lk-ec').checked,er=$('lk-er').checked,pc=$('lk-pc').checked,pr=$('lk-pr').checked;
+ const f0=`=${ec?'$':''}B${er?'$':''}6*${pc?'$':''}C${pr?'$':''}5`;$('p2-f').textContent=f0;
+ let h='<thead><tr><th scope="col">Rum</th><th scope="col">B: kWh</th>'+P.map((p,k)=>`<th scope="col">${COLS[2+k]}: ${p.toFixed(2).replace('.',',')} kr</th>`).join('')+'</tr></thead><tbody>';let right=0;
+ for(let r=6;r<=11;r++){h+=`<tr><th scope="row">${ROOM[r-6]}</th><td>${E[r-6].toFixed(1).replace('.',',')}</td>`;
+  for(let c=2;c<=5;c++){const ecol=ec?1:1+(c-2),erow=er?6:r,pcol=pc?2:c,prow=pr?5:5+(r-6);const a=cell(ecol,erow),b=cell(pcol,prow);
+   const v=(a===null||b===null)?0:a*b;const ok=Math.abs(v-E[r-6]*P[c-2])<0.01;if(ok)right++;
+   const f=`=${ec?'$':''}${COLS[ecol]}${er?'$':''}${erow}*${pc?'$':''}${COLS[pcol]}${pr?'$':''}${prow}`;
+   h+=`<td class="${ok?'okc':'badc'}" tabindex="0" title="${f}" data-f="${f}">${Math.round(v).toLocaleString('sv-SE')}</td>`;}
+  h+='</tr>';}
+ $('p2-grid').innerHTML=h+'</tbody>';
+ $('p2-grid').querySelectorAll('td[data-f]').forEach(td=>{const s=()=>{$('p2-fb').className='fb show info';$('p2-fb').innerHTML=`Formeln i den här cellen: <span class="sv">${td.dataset.f}</span>`;};td.onclick=s;td.onkeydown=e=>{if(e.key==='Enter')s();};});
+ const fb=$('p2-fb');if(right===24){fb.className='fb show good';fb.innerHTML=`<strong>Alla 24 celler stämmer.</strong> ${f0}: energin står alltid i kolumn B och priset alltid på rad 5. Det är en blandad referens åt varje håll.`;}
+ else{fb.className='fb show bad';fb.innerHTML=`<strong>${right} av 24 celler stämmer.</strong> Klicka på en röd cell och se vart referenserna har flyttat. Fråga dig: ska energin flytta när formeln kopieras åt höger? Ska priset flytta när den kopieras nedåt?`;}}
+['lk-ec','lk-er','lk-pc','lk-pr'].forEach(id=>$(id).onchange=grid);grid();
+scenarios(window.SCEN,'sc');
+
+</script>
+<script src="../../js/main.js" defer></script></body></html>
+
+

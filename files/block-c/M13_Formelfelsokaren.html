@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Formelfelsökaren | A323TG Digitala verktyg</title>
+<style>:root{--norrsken:#152938;--brons:#836344;--blamussla:#476D88;--mint:#6EAEB9;--rosig:#A86465;--knoppa:#9FB07C;--honung:#DFBB62;--morgonsol:#F7E2AA;--bg:#fefcf6;--kant:#d0d4d7;--dampad:#5b6973}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--norrsken);font-family:Arial,Helvetica,sans-serif;line-height:1.6;font-size:17px}
+a{color:var(--blamussla)}:focus-visible{outline:3px solid var(--honung);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px;z-index:9}
+.top{background:var(--norrsken);color:#fff;padding:10px 0;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase}
+.wrap{width:min(1000px,calc(100% - 28px));margin:auto}
+.hero{background:var(--norrsken);color:#fff;padding:34px 0 40px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:var(--mint);opacity:.85;right:-70px;top:-110px}
+.hero:after{content:"";position:absolute;width:120px;height:120px;border-radius:50%;background:var(--rosig);opacity:.9;right:150px;bottom:-80px}
+.eyebrow{color:var(--morgonsol);font-weight:bold;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem}
+h1{font-family:Georgia,serif;font-size:clamp(1.9rem,5vw,3rem);margin:.3rem 0 .6rem;max-width:760px;line-height:1.15}
+.lead{max-width:720px;color:rgba(255,255,255,.9);font-size:1.1rem;margin:0}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.badge{border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:5px 11px;font-size:.82rem}
+main{padding:26px 0 60px}
+.card{background:#fff;border:1px solid var(--kant);border-radius:16px;padding:22px;margin:0 0 20px;box-shadow:0 10px 28px rgba(21,41,56,.08)}
+.card h2{font-family:Georgia,serif;margin:0 0 10px;font-size:1.45rem}.card h3{margin:16px 0 6px;font-size:1.05rem}
+.progress{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 16px}.dot{width:30px;height:8px;border-radius:6px;background:var(--kant)}.dot.ok{background:var(--knoppa)}.dot.cur{background:var(--blamussla)}
+.scen{font-size:1.08rem;background:#d1dae1;border-left:6px solid var(--blamussla);border-radius:0 12px 12px 0;padding:14px 16px;margin:0 0 14px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;font:inherit;background:#fff;border:2px solid var(--kant);border-radius:12px;padding:12px 14px;cursor:pointer;color:var(--norrsken)}
+.opt:hover{border-color:var(--blamussla)}.opt[aria-pressed=true].good{border-color:var(--knoppa);background:#e6ebde}.opt[aria-pressed=true].bad{border-color:var(--rosig);background:#e9d8d8}
+.fb{margin-top:14px;border-radius:0 12px 12px 0;padding:12px 16px;display:none}.fb.show{display:block}.fb.good{background:#e6ebde;border-left:6px solid var(--knoppa)}.fb.bad{background:#e9d8d8;border-left:6px solid var(--rosig)}.fb.info{background:#f7eed8;border-left:6px solid #dfbb62}
+.nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{font:inherit;font-weight:bold;background:var(--norrsken);color:#fff;border:0;border-radius:10px;padding:11px 18px;cursor:pointer}.btn.sec{background:#fff;color:var(--norrsken);border:2px solid var(--norrsken)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+select,input[type=text],textarea{font:inherit;border:2px solid var(--kant);border-radius:8px;padding:6px 8px;background:#fff;color:var(--norrsken);max-width:100%}
+textarea{width:100%;min-height:80px}
+label{font-weight:bold}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.85rem;font-weight:bold}
+.ok{color:#576144}.no{color:#754646}
+.mono{font-family:Consolas,Menlo,monospace;background:var(--norrsken);color:#fff;border-radius:10px;padding:12px 14px;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--kant);padding:7px 9px;text-align:left;vertical-align:top}th{background:var(--norrsken);color:#fff}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+footer{color:var(--dampad);font-size:.85rem;padding:10px 0 30px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.dt td,.dt th{font-size:.92rem;padding:0}.dt td button{all:unset;display:block;width:100%;box-sizing:border-box;padding:6px 8px;cursor:pointer;min-height:1.6em}
+.dt td button:focus-visible{outline:3px solid var(--honung)}.dt td.mark{background:#f7eed8}.dt td.hit{background:#e6ebde}.dt td.miss{box-shadow:inset 0 0 0 3px var(--honung)}.dt td.fp{background:#e9d8d8}
+.tw{overflow-x:auto}.row{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin:10px 0}.row>div{min-width:150px}
+.legend{font-size:.85rem;color:var(--dampad)}.grid td,.grid th{text-align:right;font-family:Consolas,Menlo,monospace}.grid td.okc{background:#e6ebde}.grid td.badc{background:#e9d8d8}
+.res{font-size:1.3rem;font-weight:bold}.chk li{margin:3px 0}.sv{font-family:Consolas,Menlo,monospace;background:#d1dae1;border-radius:6px;padding:2px 6px}
+fieldset{border:1px solid var(--kant);border-radius:10px;padding:8px 12px;margin:0}legend{font-weight:bold;padding:0 4px}
+.chart{background:#fff;border:1px solid var(--kant);border-radius:12px;padding:8px}
+</style></head><body>
+<a class="skip" href="#main">Hoppa till innehållet</a>
+<div class="top"><div class="wrap">Högskolan i Borås · A323TG Digitala verktyg</div></div>
+<header class="hero"><div class="wrap"><div class="eyebrow">Interaktiv övning · Modul 13</div><h1>Formelfelsökaren</h1><p class="lead">Bygg villkorsfunktioner mot riktig energidata och diagnostisera formler som ger felvärden eller tysta fel.</p>
+<div class="badges"><span class="badge">⏱ 10–12 minuter</span><span class="badge">DigComp 3.0: 1.3, 3.4, 5.1</span><span class="badge">Kursmål 2.4</span></div></div></header>
+<main id="main" class="wrap"><section class="card" aria-labelledby="b-h"><h2 id="b-h">Del 1: Bygg villkorsfunktionen</h2>
+<p>Ett utdrag ur energidatan: tre rum, vecka 3 (12–18 januari). Bygg en formel som besvarar frågan. Resultatet och formeln på svenska och engelska visas direkt.</p>
+<div class="scen" id="b-q" tabindex="-1"></div>
+<div class="row"><div><label for="b-fn">Funktion</label><br><select id="b-fn"><option value="count">ANTAL.OMF (räkna)</option><option value="sum">SUMMA.OMF (summera)</option><option value="avg">MEDEL.OMF (medelvärde)</option></select></div>
+<div><label for="b-val">Räkna på kolumn</label><br><select id="b-val"><option value="3">Innetemp_min_C</option><option value="4">CO2_max_ppm</option><option value="5">El_kWh</option></select></div></div>
+<div class="row" id="b-crit"></div>
+<p><span class="legend">Svensk Excel</span><br><span class="mono" id="b-sv" style="display:block"></span></p>
+<p><span class="legend">Engelsk Excel</span><br><span class="mono" id="b-en" style="display:block"></span></p>
+<p class="res" id="b-res" role="status" aria-live="polite"></p>
+<div class="fb" id="b-fb" role="status" aria-live="polite"></div>
+<div class="nav"><button class="btn" id="b-check">Kontrollera svaret</button><button class="btn sec" id="b-next">Nästa fråga</button></div>
+<details style="margin-top:14px"><summary style="cursor:pointer;font-weight:bold">Visa utdraget (21 rader)</summary><div class="tw"><table id="b-tab"><caption class="sr">Utdrag ur energidatan</caption></table></div></details></section>
+<section class="card" aria-labelledby="sc-h"><h2 id="sc-h">Del 2: Diagnostisera sex formler</h2><p>Varje formel ger ett felvärde eller ett tyst fel. Välj den troligaste orsaken.</p>
+<div id="sc-box"><div class="progress" id="sc-prog" aria-hidden="true"></div><p id="sc-count" style="color:var(--dampad);margin:0 0 6px"></p>
+<div class="scen" id="sc-text" tabindex="-1"></div><div class="opts" id="sc-opts"></div><div class="fb" id="sc-fb" role="status" aria-live="polite"></div>
+<div class="nav"><button class="btn" id="sc-next" disabled>Nästa</button></div></div>
+<div id="sc-done" hidden tabindex="-1"><p id="sc-score" style="font-weight:bold"></p><p>Gå tillbaka till Canvas och felsök formlerna i bladet Felsök på sidan 8.</p><button class="btn sec" id="sc-restart">Börja om</button></div></section></main>
+<footer class="wrap">A323TG Digitala verktyg · Modul 13 · Formelfelsökaren · Version 1.0, 2026-12-08.  Fiktiva data från Byggnad B. Övningen sparar och skickar ingenting. Inga poäng registreras.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+
+function scenarios(S, ids){
+  let i=0,score=0,answered=[];
+  const g=id=>document.getElementById(ids+'-'+id);
+  function render(){const s=S[i];g('prog').innerHTML=S.map((_,k)=>`<span class="dot ${k<i?'ok':(k==i?'cur':'')}"></span>`).join('');
+    g('count').textContent=`Scenario ${i+1} av ${S.length}`;g('text').innerHTML=s.q;
+    g('opts').innerHTML=s.o.map((o,k)=>`<button class="opt" aria-pressed="false" data-k="${k}">${'ABCD'[k]}. ${o}</button>`).join('');
+    g('fb').className='fb';g('fb').innerHTML='';g('next').disabled=true;
+    g('opts').querySelectorAll('.opt').forEach(b=>b.onclick=()=>choose(+b.dataset.k));}
+  function choose(k){const s=S[i];if(answered[i]===undefined){answered[i]=k;if(k===s.a)score++;}
+    g('opts').querySelectorAll('.opt').forEach(b=>{const kk=+b.dataset.k;b.setAttribute('aria-pressed',kk===k);b.classList.toggle('good',kk===k&&k===s.a);b.classList.toggle('bad',kk===k&&k!==s.a)});
+    const fb=g('fb');fb.className='fb show '+(k===s.a?'good':'bad');fb.innerHTML=(k===s.a?'<strong>Bra val.</strong> ':'<strong>Inte riktigt.</strong> ')+s.f[k]+(k!==s.a?'<br><em>Försök igen, eller gå vidare och läs återkopplingen för rätt svar.</em>':'');
+    g('next').disabled=false;}
+  g('next').onclick=()=>{if(i<S.length-1){i++;render();g('text').focus();}else{g('box').hidden=true;g('done').hidden=false;g('score').textContent=`Du valde rätt på första försöket i ${score} av ${S.length} scenarier.`;g('done').focus();}};
+  g('restart').onclick=()=>{i=0;score=0;answered=[];g('box').hidden=false;g('done').hidden=true;render();};
+  render();
+}
+
+window.SAMPLE=[["01-12", "Vardag", "B101", 18.3, 660, 19.5], ["01-12", "Vardag", "B205", 18.8, 1120, 3.4], ["01-12", "Vardag", "B214", 18.7, 960, 6.5], ["01-13", "Vardag", "B101", 18.4, 690, 19.8], ["01-13", "Vardag", "B205", 19.4, 1210, 3.3], ["01-13", "Vardag", "B214", 18.6, 960, 6.6], ["01-14", "Vardag", "B101", 19.0, 710, 20.3], ["01-14", "Vardag", "B205", 19.0, 960, 2.2], ["01-14", "Vardag", "B214", 18.8, 830, 5.7], ["01-15", "Vardag", "B101", 18.6, 850, 24.8], ["01-15", "Vardag", "B205", 19.3, 990, 1.6], ["01-15", "Vardag", "B214", 18.8, 940, 6.0], ["01-16", "Vardag", "B101", 18.8, 840, 25.0], ["01-16", "Vardag", "B205", 18.9, 1140, 3.2], ["01-16", "Vardag", "B214", 18.6, 980, 6.3], ["01-17", "Helg", "B101", 16.4, 470, 11.7], ["01-17", "Helg", "B205", 16.8, 470, 1.3], ["01-17", "Helg", "B214", 16.6, 680, 4.5], ["01-18", "Helg", "B101", 16.6, 460, 11.0], ["01-18", "Helg", "B205", 17.1, 470, 1.2], ["01-18", "Helg", "B214", 17.0, 470, 2.0]];
+window.SCEN=[{"q": "<span class='sv'>=MEDEL.OM(E2:E541;\"Kontor \";H2:H541)</span> ger #DIVISION/0!. Vad är orsaken?", "o": ["Kolumn H innehåller nollor", "Villkoret har ett mellanslag på slutet, så ingen rad matchar", "MEDEL.OM kan inte användas på temperaturer", "Området är för stort"], "a": 1, "f": ["Nollor ger ett lågt medelvärde, inte #DIVISION/0!.", "Rätt. Medelvärdet av noll värden går inte att räkna. Kontrollera villkoret med ANTAL.OM.", "MEDEL.OM fungerar på alla tal.", "Storleken spelar ingen roll så länge områdena är lika stora."]}, {"q": "<span class='sv'>=ANTAL.OM(I2:I541;\"&lt;18\")</span> ska svara på ”hur många vardagar hade B214 minimum under 18 °C?” och ger 171. Vad är fel?", "o": ["Inget, svaret är rimligt", "Villkoret ska vara \"&lt;=18\"", "Villkor för rum och dagtyp saknas. B214 har bara 62 vardagar.", "ANTAL.OM räknar bara heltal"], "a": 2, "f": ["Svaret kan inte vara större än antalet vardagar för rummet.", "Gränsen är inte problemet.", "Rätt. Formeln räknar alla rum och alla dagar. Använd ANTAL.OMF med tre villkor.", "ANTAL.OM räknar celler, oavsett decimaler."]}, {"q": "En tabell med el per rum har formeln <span class='sv'>=SUMMA.OM($D$2:$D$541;$A$9;$L$2:$L$541)</span> kopierad nedåt. Alla rum får samma värde. Varför?", "o": ["Villkorscellen $A$9 är låst och följer inte med", "Områdena borde vara relativa", "SUMMA.OM kan bara användas en gång per blad", "Rummen har samma elanvändning"], "a": 0, "f": ["Rätt. Villkoret ska vara A9 (relativt) så att det blir A10, A11 och så vidare. Områdena ska vara låsta.", "Relativa områden skulle flytta nedåt och tappa data. Det är villkoret som är fel.", "Funktionen kan användas hur många gånger som helst.", "Datan visar stora skillnader mellan rummen."]}, {"q": "Du filtrerar fram B214 och skriver <span class='sv'>=SUMMA(L2:L541)</span>. Svaret är 4 538 kWh. Vad har hänt?", "o": ["B214 använder mycket el", "Filtret fungerar inte", "Formeln ska vara MEDEL", "SUMMA räknar även dolda rader, så alla rum kom med"], "a": 3, "f": ["4 538 kWh är hela byggnadens el. Ett kontor ligger runt 470 kWh per kvartal.", "Filtret fungerar, men det påverkar inte SUMMA.", "Frågan gällde en summa.", "Rätt. Använd SUMMA.OMF med villkoret Rum = B214, och använd filtret för att titta."]}, {"q": "<span class='sv'>=SUMMA(H2:H85)</span> ger 1 680 men du väntade dig runt 1 760. ANTAL(H2:H85) ger 80 av 84. Vad är troligast?", "o": ["Fyra värden är text, till exempel med enhet i cellen, och hoppas över", "Excel avrundar summor", "Fyra värden är negativa", "Området är fel"], "a": 0, "f": ["Rätt. Ett tyst fel: inget felvärde, men summan blir för låg. Gör om texten till tal.", "Excel avrundar inte summor.", "Negativa tal räknas av ANTAL.", "Området är 84 rader, som väntat. Det är innehållet som är problemet."]}, {"q": "Efter att du tagit bort en kolumn i Rådata visar en formel i Analys #REFERENS!. Vad betyder det?", "o": ["Datan innehåller text", "Formeln pekade på den borttagna kolumnen, som inte finns längre", "Bladet är skrivskyddat", "Funktionsnamnet är felstavat"], "a": 1, "f": ["Text ger #VÄRDEFEL!.", "Rätt. Ångra borttagningen eller skriv om referensen. Det är ett skäl till att aldrig ändra i rådata.", "Skrivskydd ger ett meddelande, inte ett felvärde.", "Ett felstavat namn ger #NAMN?."]}];
+
+const S=window.SAMPLE,H=['Datum','Dagtyp','Rum','Innetemp_min_C','CO2_max_ppm','El_kWh'],L='ABCDEF';
+$('b-tab').innerHTML='<thead><tr>'+H.map(h=>`<th scope="col">${h}</th>`).join('')+'</tr></thead><tbody>'+S.map(r=>'<tr>'+r.map(v=>`<td>${String(v).replace('.',',')}</td>`).join('')+'</tr>').join('')+'</tbody>';
+const Q=[{t:'Hur många vardagar hade B214 ett dygnsminimum under 18,8 °C?',fn:'count',crit:[[2,'=','B214'],[1,'=','Vardag'],[3,'<','18.8']]},
+ {t:'Hur mycket el använde labbet B101 under veckan, i kWh?',fn:'sum',val:5,crit:[[2,'=','B101']]},
+ {t:'Vilken var den genomsnittliga högsta CO₂-halten i mötesrummet B205 på vardagar?',fn:'avg',val:4,crit:[[2,'=','B205'],[1,'=','Vardag']]}];
+let qi=0;
+function critRow(k){return `<fieldset><legend>Villkor ${k+1}</legend><select id="c${k}-col" aria-label="Kolumn för villkor ${k+1}"><option value="">(inget)</option>${H.slice(1).map((h,j)=>`<option value="${j+1}">${h}</option>`).join('')}</select> <select id="c${k}-op" aria-label="Jämförelse för villkor ${k+1}"><option value="=">=</option><option value="<">&lt;</option><option value=">">&gt;</option><option value="<>">&lt;&gt;</option></select> <input type="text" id="c${k}-v" size="8" aria-label="Värde för villkor ${k+1}"></fieldset>`;}
+$('b-crit').innerHTML=[0,1,2].map(critRow).join('');
+function getCrit(){const c=[];for(let k=0;k<3;k++){const col=$(`c${k}-col`).value;if(col!=='')c.push([+col,$(`c${k}-op`).value,$(`c${k}-v`).value.trim()]);}return c;}
+function match(v,op,x){const n=parseFloat(String(x).replace(',','.'));const isNum=!isNaN(n)&&/^[-\d.,]+$/.test(String(x));
+ if(isNum&&typeof v==='number'){return op==='='?v===n:op==='<'?v<n:op==='>'?v>n:v!==n;}
+ const a=String(v).toLowerCase(),b=String(x).toLowerCase();return op==='='?a===b:op==='<>'?a!==b:false;}
+function compute(fn,val,crit){const rows=S.filter(r=>crit.every(c=>match(r[c[0]],c[1],c[2])));
+ if(fn==='count')return rows.length;const vs=rows.map(r=>r[val]);if(fn==='sum')return vs.reduce((a,b)=>a+b,0);return vs.length?vs.reduce((a,b)=>a+b,0)/vs.length:NaN;}
+function fstr(lang){const fn=$('b-fn').value,val=+$('b-val').value,crit=getCrit();const sep=lang==='sv'?';':',';
+ const name={count:['ANTAL.OMF','COUNTIFS'],sum:['SUMMA.OMF','SUMIFS'],avg:['MEDEL.OMF','AVERAGEIFS']}[fn][lang==='sv'?0:1];
+ const args=[];if(fn!=='count')args.push(`${L[val]}2:${L[val]}${S.length+1}`);
+ crit.forEach(c=>{args.push(`${L[c[0]]}2:${L[c[0]]}${S.length+1}`);const isNum=/^[-\d.,]+$/.test(c[2]);let v=c[2];if(lang==='en')v=v.replace(',','.');else v=v.replace('.',',');args.push(c[1]==='='&&isNum?v:`"${c[1]==='='?'':c[1]}${v}"`);});
+ return `=${name}(${args.join(sep+' ')})`;}
+function upd(){const fn=$('b-fn').value;$('b-val').disabled=fn==='count';$('b-sv').textContent=fstr('sv');$('b-en').textContent=fstr('en');
+ const c=getCrit();if(fn!=='count'&&false)return;const r=compute(fn,+$('b-val').value,c);
+ $('b-res').textContent=c.length===0?'Lägg till minst ett villkor.':(isNaN(r)?'Resultat: #DIVISION/0! (inga rader matchar)':'Resultat: '+(Math.round(r*10)/10).toLocaleString('sv-SE'));}
+document.querySelectorAll('#b-crit select,#b-crit input,#b-fn,#b-val').forEach(e=>{e.oninput=upd;e.onchange=upd;});
+function showQ(){$('b-q').innerHTML=`<strong>Fråga ${qi+1} av ${Q.length}:</strong> ${Q[qi].t}`;$('b-fb').className='fb';}
+$('b-check').onclick=()=>{const q=Q[qi];const exp=compute(q.fn,q.val,q.crit.map(c=>[c[0],c[1],c[2]]));const fn=$('b-fn').value,c=getCrit();
+ const got=compute(fn,+$('b-val').value,c);const fb=$('b-fb');
+ const ok=fn===q.fn&&(fn==='count'||+$('b-val').value===q.val)&&Math.abs(got-exp)<0.001&&c.length===q.crit.length;
+ if(ok){fb.className='fb show good';fb.innerHTML=`<strong>Rätt.</strong> Svaret är ${(Math.round(exp*10)/10).toLocaleString('sv-SE')}. Läs formeln högt: varje villkor är ett par av område och villkor, och alla måste vara uppfyllda.`;}
+ else if(Math.abs(got-exp)<0.001){fb.className='fb show info';fb.innerHTML='Talet stämmer, men kontrollera att du har med alla villkor som frågan kräver och rätt funktion. Ett rätt tal av fel skäl håller inte när datan ändras.';}
+ else{fb.className='fb show bad';fb.innerHTML='<strong>Inte än.</strong> Skriv frågan som variabel, villkor och operation. Vilken kolumn räknar du på? Vilka villkor avgränsar? Räknar, summerar eller tar du medelvärde?';}};
+$('b-next').onclick=()=>{qi=(qi+1)%Q.length;showQ();$('b-q').focus();};
+showQ();upd();
+scenarios(window.SCEN,'sc');
+
+</script>
+<script src="../../js/main.js" defer></script></body></html>
+
+

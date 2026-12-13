@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canvas-länkar · A323TG Digitala verktyg</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Hoppa till innehållet</a>
+<header class="site-top"><div class="wrap"><a class="brand" href="index.html">A323TG · Digitala verktyg</a></div></header>
+<main id="main">
+<div class="hero"><div class="wrap"><div class="eyebrow">Canvas-länkar</div><h1>Länkar att klistra in i Canvas</h1></div></div>
+
+<div class="pagewrap bare">
+<div class="panel">
+<p>Här listas alla modulsidor på sajten utifrån <code>config.json</code> och <code>data/modules.json</code>. Kopiera länken, HTML-snuttet eller klartexten per rad, eller ladda ner hela listan som <code>canvas_lankar.txt</code>. Fyll i bas-URL i <a href="settings.html">inställningarna</a> först om sajten inte ligger på samma adress som denna sida.</p>
+<p><button type="button" class="btn" id="copyall">Kopiera alla</button>
+<button type="button" class="btn secondary" id="download">Ladda ner canvas_lankar.txt</button></p>
+<div class="notebox canvas-banner"><strong>Ställ in i Canvas (krav/upplåsning):</strong> Checkpoint A låser upp Inlämning 1, Checkpoint B låser upp Inlämning 2, Checkpoint C låser upp Inlämning 3. Checkpoint D (samma på sida 8 i Modul 18 och Modul 20) låser upp övningstentan.</div>
+<table id="lanktable"><thead><tr><th>Modul</th><th>Länk</th><th>HTML-snutt för Canvas</th><th>Klartext</th><th></th></tr></thead><tbody></tbody></table>
+<h2>Övriga Canvas-länkar (från config.json)</h2>
+<table id="extratable"><thead><tr><th>Post</th><th>Länk</th><th></th></tr></thead><tbody></tbody></table>
+</div>
+</div></main>
+<footer class="site-foot"><div class="pagewrap"><a href="index.html">Tillbaka till sajten</a> · <a href="settings.html">Inställningar</a></div></footer>
+<script>
+(function () {
+  "use strict";
+  var config = null, modulesData = null;
+  function baseURL() {
+    var b = config.kurs && config.kurs.bas_url ? config.kurs.bas_url.trim() : "";
+    if (!b) b = location.href.replace(/[^/]*$/, "");
+    if (b.charAt(b.length - 1) !== "/") b += "/";
+    return b;
+  }
+  function copyText(text, done) {
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+    else fallback();
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch (e) { window.prompt("Kopiera manuellt:", text); }
+      document.body.removeChild(ta);
+    }
+  }
+  function addRow(tbody, label, url, snippet, plain) {
+    var tr = document.createElement("tr");
+    [label, url, snippet, plain].forEach(function (txt, i) {
+      var td = document.createElement("td");
+      if (i === 1 && url) {
+        var a = document.createElement("a");
+        a.href = url; a.textContent = url; a.target = "_blank"; a.rel = "noopener";
+        td.appendChild(a);
+      } else if (i > 0 && txt) {
+        var code = document.createElement("code");
+        code.textContent = txt;
+        td.appendChild(code);
+      } else td.textContent = txt || "";
+      tr.appendChild(td);
+    });
+    var tdBtn = document.createElement("td");
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "btn small"; b.textContent = "Kopiera";
+    b.addEventListener("click", function () { copyText(snippet || url || plain, function () { b.textContent = "Kopierad!"; setTimeout(function () { b.textContent = "Kopiera"; }, 1500); }); });
+    tdBtn.appendChild(b);
+    tr.appendChild(tdBtn);
+    tbody.appendChild(tr);
+  }
+  Promise.all([
+    fetch("config.json").then(function (r) { return r.json(); }),
+    fetch("data/modules.json").then(function (r) { return r.json(); })
+  ]).then(function (res) {
+    config = res[0]; modulesData = res[1];
+    var base = baseURL();
+    var tbody = document.querySelector("#lanktable tbody");
+    var all = [];
+    modulesData.moduler.forEach(function (m) {
+      var blk = /^block-/.test(m.block) ? m.block : "block-" + m.block;
+      var url = base + blk + "/" + m.slug + "/01_modulstart.html";
+      var plain = "Modul " + m.num + " – " + m.titel + ": " + url;
+      var snippet = '<p><a href="' + url + '">Modul ' + m.num + " · " + m.titel + " (webbsajt)</a></p>";
+      addRow(tbody, "Modul " + m.num + " · " + m.titel, url, snippet, plain);
+      all.push(plain);
+    });
+    var etbody = document.querySelector("#extratable tbody");
+    var extra = [
+      ["Canvas startsida", config.canvas.start],
+      ["Schema (KronoX)", config.kurs && config.kurs.kronox],
+      ["Inlämning 1 (öppnas efter godkänd Checkpoint A)", config.canvas.inlamning_1],
+      ["Inlämning 2 (öppnas efter godkänd Checkpoint B)", config.canvas.inlamning_2],
+      ["Inlämning 3 (öppnas efter godkänd Checkpoint C)", config.canvas.inlamning_3],
+      ["Övningstenta M21 (öppnas efter godkänd Checkpoint D)", config.canvas.ovningstenta],
+      ["Checkpoint A (låser upp Inlämning 1)", config.canvas.checkpoint_a],
+      ["Checkpoint B (låser upp Inlämning 2)", config.canvas.checkpoint_b],
+      ["Checkpoint C (låser upp Inlämning 3)", config.canvas.checkpoint_c],
+      ["Checkpoint D (låser upp övningstentan; finns på sida 8 i både Modul 18 och Modul 20)", config.canvas.checkpoint_d]
+    ];
+    all.push("");
+    all.push("Villkor i Canvas: Checkpoint A låser upp Inlämning 1, Checkpoint B låser upp Inlämning 2, Checkpoint C låser upp Inlämning 3, Checkpoint D låser upp övningstentan (M21).");
+    extra.forEach(function (row) {
+      if (row[1]) addRow(etbody, row[0], row[1], '<p><a href="' + row[1] + '">' + row[0] + "</a></p>", row[0] + ": " + row[1]);
+    });
+    document.getElementById("copyall").addEventListener("click", function () {
+      copyText(all.join("\n"), function () { document.getElementById("copyall").textContent = "Kopierat!"; });
+    });
+    document.getElementById("download").addEventListener("click", function () {
+      var blob = new Blob([all.join("\n") + "\n"], { type: "text/plain;charset=utf-8" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "canvas_lankar.txt";
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
+    });
+  }).catch(function (e) {
+    document.querySelector("main .pagewrap").insertAdjacentHTML("beforeend", "<p>Kunde inte läsa config.json eller data/modules.json: " + e.message + "</p>");
+  });
+})();
+</script>
+</body>
+</html>
+
+

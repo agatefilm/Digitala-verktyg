@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Filnamnsverkstaden | A323TG Digitala verktyg</title>
+<style>
+:root{--norrsken:#152938;--brons:#836344;--blamussla:#476D88;--mint:#6EAEB9;--rosig:#A86465;--knoppa:#9FB07C;--honung:#DFBB62;--morgonsol:#F7E2AA;--bg:#fefcf6;--kant:#d0d4d7;--dampad:#5b6973}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--norrsken);font-family:Arial,Helvetica,sans-serif;line-height:1.6;font-size:17px}
+a{color:var(--blamussla)}:focus-visible{outline:3px solid var(--honung);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px;z-index:9}
+.top{background:var(--norrsken);color:#fff;padding:10px 0;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase}
+.wrap{width:min(1000px,calc(100% - 28px));margin:auto}
+.hero{background:var(--norrsken);color:#fff;padding:34px 0 40px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:var(--mint);opacity:.85;right:-70px;top:-110px}
+.hero:after{content:"";position:absolute;width:120px;height:120px;border-radius:50%;background:var(--rosig);opacity:.9;right:150px;bottom:-80px}
+.eyebrow{color:var(--morgonsol);font-weight:bold;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem}
+h1{font-family:Georgia,serif;font-size:clamp(1.9rem,5vw,3rem);margin:.3rem 0 .6rem;max-width:760px;line-height:1.15}
+.lead{max-width:720px;color:rgba(255,255,255,.9);font-size:1.1rem;margin:0}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.badge{border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:5px 11px;font-size:.82rem}
+main{padding:26px 0 60px}
+.card{background:#fff;border:1px solid var(--kant);border-radius:16px;padding:22px;margin:0 0 20px;box-shadow:0 10px 28px rgba(21,41,56,.08)}
+.card h2{font-family:Georgia,serif;margin:0 0 10px;font-size:1.45rem}
+.progress{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 16px}.dot{width:30px;height:8px;border-radius:6px;background:var(--kant)}.dot.ok{background:var(--knoppa)}.dot.cur{background:var(--blamussla)}
+.scen{font-size:1.08rem;background:#d1dae1;border-left:6px solid var(--blamussla);border-radius:0 12px 12px 0;padding:14px 16px;margin:0 0 14px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;font:inherit;background:#fff;border:2px solid var(--kant);border-radius:12px;padding:12px 14px;cursor:pointer;color:var(--norrsken)}
+.opt:hover{border-color:var(--blamussla)}.opt[aria-pressed=true].good{border-color:var(--knoppa);background:#e6ebde}.opt[aria-pressed=true].bad{border-color:var(--rosig);background:#e9d8d8}
+.fb{margin-top:14px;border-radius:0 12px 12px 0;padding:12px 16px;display:none}.fb.show{display:block}.fb.good{background:#e6ebde;border-left:6px solid var(--knoppa)}.fb.bad{background:#e9d8d8;border-left:6px solid var(--rosig)}
+.nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{font:inherit;font-weight:bold;border:0;border-radius:10px;padding:11px 18px;background:var(--norrsken);color:#fff;cursor:pointer}.btn.sec{background:#fff;color:var(--norrsken);border:2px solid var(--norrsken)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.note{font-size:.9rem;color:var(--dampad)}
+.tip{background:#f7eed8;border-left:6px solid #dfbb62;border-radius:0 12px 12px 0;padding:12px 16px;margin:14px 0}
+.warn{background:#e9d8d8;border-left:6px solid var(--rosig);border-radius:0 12px 12px 0;padding:12px 16px;margin:14px 0}
+footer{color:var(--dampad);font-size:.85rem;border-top:1px solid var(--kant);padding-top:12px;margin-top:30px}
+input[type=text]{font:inherit;width:100%;padding:11px 12px;border:2px solid var(--kant);border-radius:10px;font-family:Consolas,Menlo,monospace}
+input[type=range]{width:100%}
+.mono{font-family:Consolas,Menlo,monospace;background:var(--bg);padding:2px 6px;border-radius:6px}
+ul.checks{list-style:none;padding:0;margin:10px 0}ul.checks li{padding:6px 0 6px 30px;position:relative}ul.checks li:before{position:absolute;left:0;font-weight:bold}
+ul.checks li.ok:before{content:"✓";color:#576144}ul.checks li.no:before{content:"✗";color:var(--rosig)}
+</style></head>
+<body><a class="skip" href="#main">Hoppa till innehållet</a>
+<div class="top"><div class="wrap">Högskolan i Borås · A323TG Digitala verktyg · Modul 3</div></div>
+<header class="hero"><div class="wrap"><div class="eyebrow">Interaktiv övning · Modul 3</div><h1>Filnamnsverkstaden</h1><p class="lead">Granska dina egna filnamn mot modulens regler och träna strukturbeslut i sex korta scenarier.</p>
+<div class="badges"><span class="badge">8–12 minuter</span><span class="badge">DigComp 3.0: 1.3, 5.2</span><span class="badge">Kursmål 1.2 och 2.1</span><span class="badge">Ingen inlämning</span></div></div></header>
+<main id="main" class="wrap">
+<section class="card"><h2>Så använder du verkstaden</h2><p>Börja med filnamnsgranskaren och testa några av namnen från kaosmappen. Gå sedan igenom beslutsträningen. Använd verkstaden igen när du döper om filerna i aktiviteten.</p></section>
+<section class="card" aria-labelledby="lh"><h2 id="lh">Filnamnsgranskaren</h2>
+<p>Skriv ett filnamn och få direkt återkoppling enligt modulens namnregler. Granskaren är ett stöd, inte en domare: ibland finns goda skäl att avvika.</p>
+<label for="fn"><strong>Filnamn</strong></label><input type="text" id="fn" value="mätning tisdag NY.xlsx" autocomplete="off" spellcheck="false">
+<ul class="checks" id="res" aria-live="polite"></ul>
+<p class="note">Prova till exempel: <span class="mono">rapport_final2.docx</span>, <span class="mono">KorrLabb_Rapport_2026-02-14_v03_Granskad.docx</span>, <span class="mono">Kopia av data (1).xlsx</span></p></section>
+<section class="card" aria-labelledby="trh"><h2 id="trh">Beslutsträning</h2>
+<p class="note" id="count" aria-live="polite"></p><div class="progress" id="dots" aria-hidden="true"></div>
+<div class="scen" id="scen" tabindex="-1"></div><div class="opts" id="opts"></div>
+<div class="fb" id="fb" role="status" aria-live="polite"></div>
+<div class="nav"><button class="btn sec" id="prev" type="button">Föregående</button><button class="btn" id="next" type="button">Nästa scenario</button></div></section>
+<section class="card" id="sum" hidden aria-labelledby="sumh"><h2 id="sumh" tabindex="-1">Sammanfattning</h2><p id="sumtext"></p><div class="tip"><strong>Nästa steg:</strong> Använd principerna när du räddar kaosmappen och när du intervjuar Projektledaren.</div></section>
+<footer>A323TG Digitala verktyg · Modul 3 · Interaktiv övning · Fungerar utan inloggning, sparar inga svar och gör inga nätverksanrop.  Senast uppdaterad 2026-12-08.</footer>
+</main>
+<script>const DATA = {"scenarios": [{"q": "Gruppen har sparat <span class=\"mono\">rapport_final.docx</span>, <span class=\"mono\">rapport_final2.docx</span> och <span class=\"mono\">rapport_FINAL_ok.docx</span>. Handledaren frågar vilken som gäller.", "why": "Status med ansvarig övergång i stället för final.", "o": [{"t": "Den med senast ändrat-datum", "f": "Senast ändrad är inte samma sak som godkänd. Någon kan ha öppnat och sparat en gammal version."}, {"t": "Inför statusord och flytta den godkända versionen till mappen för leverans", "ok": true, "f": "Rätt. Status och plats avgör, inte ett ord i versaler."}, {"t": "Döp om den du tror är rätt till rapport_FINAL_FINAL.docx", "f": "Ett nytt final-ord löser inte problemet. Det visar fortfarande inte vem som godkänt filen."}]}, {"q": "Mätteknikern har lagt rådata i samma mapp som analytikerns bearbetade filer. Två filer heter nästan likadant.", "why": "Original skyddas i en egen mapp.", "o": [{"t": "Flytta originalen till en egen skrivskyddad mapp för rådata", "ok": true, "f": "Rätt. Då går det alltid att gå tillbaka till originalet."}, {"t": "Lägg till ordet ORIGINAL i namnet och låt allt ligga kvar", "f": "Bättre än inget, men det är lätt att råka spara över filen ändå."}, {"t": "Radera de filer som ser ut som dubbletter", "f": "Du riskerar att radera originalet. Undersök först."}]}, {"q": "Gruppen ska bestämma datumformat i filnamn. Förslagen är 14-02-2026, 2026-02-14 och feb14.", "why": "ISO 8601 sorterar i tidsordning.", "o": [{"t": "14-02-2026, så skriver vi i Sverige", "f": "Med dag först blandas månaderna när filerna sorteras på namn."}, {"t": "2026-02-14", "ok": true, "f": "Rätt. År först gör att namnsortering blir tidsordning."}, {"t": "feb14, det är kortast", "f": "Kort men tvetydigt. Vilket år? Sorteras februari före januari?"}]}, {"q": "Projektet har vuxit till 14 nivåer av undermappar. Nya medlemmar hittar inte.", "why": "Grunda träd med få huvudmappar.", "o": [{"t": "Lägg till en mapp som heter Viktigt högst upp", "f": "Ännu en mapp löser inte problemet med djupet."}, {"t": "Platta ut till 5–8 huvudmappar och högst två till tre nivåer", "ok": true, "f": "Rätt. Få och grunda mappar är lättare att överblicka."}, {"t": "Be alla använda sökfunktionen i stället", "f": "Sökning är ett komplement men avgör inte vilken fil som gäller."}]}, {"q": "Du kommer in i ett pågående projekt och öppnar projektmappen för första gången.", "why": "README i roten förklarar strukturen.", "o": [{"t": "Letar efter en README-fil i roten", "ok": true, "f": "Rätt. En bra README sparar dig och dina kollegor många frågor."}, {"t": "Öppnar filerna en i taget tills du förstår", "f": "Det fungerar, men tar lång tid och du kan missa vilka regler som gäller."}, {"t": "Börjar skapa en egen mapp för dina filer", "f": "Då bidrar du till personberoende struktur."}]}, {"q": "Du ska namnge ett foto från dag 14 av prov 3 i korrosionslabbet.", "why": "Namnet ska berätta vad filen är utan att öppnas.", "o": [{"t": "IMG_4471.jpg", "f": "Kamerans automatiska namn berättar ingenting om innehållet."}, {"t": "KorrLabb_Foto_Prov3_Dag14_2026-02-16.jpg", "ok": true, "f": "Rätt. Projekt, innehåll och datum gör fotot sökbart och spårbart."}, {"t": "bild prov 3 sista dagen.jpg", "f": "Mellanslag och vaga uttryck som sista dagen gör namnet svårt att sortera."}]}]};
+
+const S = DATA.scenarios; let i = 0; const done = new Array(S.length).fill(false); const firstTry = new Array(S.length).fill(null);
+const $ = id => document.getElementById(id);
+function render(){
+  const s = S[i];
+  $('count').textContent = `Scenario ${i+1} av ${S.length}`;
+  $('scen').innerHTML = s.q;
+  const box = $('opts'); box.innerHTML = '';
+  if (!s._ord) { s._ord = s.o.map((_, k) => k); for (let a = s._ord.length - 1; a > 0; a--) { const b = Math.floor(Math.random() * (a + 1)); [s._ord[a], s._ord[b]] = [s._ord[b], s._ord[a]]; } }
+  s._ord.forEach((k, pos) => { const o = s.o[k];
+    const b = document.createElement('button'); b.className = 'opt'; b.type = 'button';
+    b.setAttribute('aria-pressed', 'false'); b.innerHTML = '<strong>' + 'ABCDE'[pos] + '.</strong> ' + o.t;
+    b.onclick = () => choose(k, b); box.appendChild(b);
+  });
+  const fb = $('fb'); fb.className = 'fb'; fb.innerHTML = '';
+  $('prev').disabled = i === 0; $('next').textContent = i === S.length - 1 ? 'Visa sammanfattning' : 'Nästa scenario';
+  dots();
+}
+function choose(k, b){
+  const s = S[i], o = s.o[k];
+  document.querySelectorAll('.opt').forEach(x => { x.setAttribute('aria-pressed','false'); x.classList.remove('good','bad'); });
+  b.setAttribute('aria-pressed','true'); b.classList.add(o.ok ? 'good' : 'bad');
+  if (firstTry[i] === null) firstTry[i] = !!o.ok;
+  if (o.ok) done[i] = true;
+  const fb = $('fb'); fb.className = 'fb show ' + (o.ok ? 'good' : 'bad');
+  fb.innerHTML = '<strong>' + (o.ok ? 'Välgrundat val. ' : 'Pröva igen. ') + '</strong>' + o.f + (o.ok && s.why ? '<p style="margin:8px 0 0"><em>Princip:</em> ' + s.why + '</p>' : '');
+  dots();
+}
+function dots(){
+  const d = $('dots'); d.innerHTML = '';
+  S.forEach((_, k) => { const e = document.createElement('span'); e.className = 'dot' + (done[k] ? ' ok' : '') + (k === i ? ' cur' : ''); e.title = 'Scenario ' + (k+1); d.appendChild(e); });
+}
+$('prev').onclick = () => { if (i > 0) { i--; render(); $('scen').focus(); } };
+$('next').onclick = () => { if (i < S.length - 1) { i++; render(); $('scen').focus(); } else summary(); };
+function summary(){
+  const ft = firstTry.filter(x => x === true).length;
+  $('sum').hidden = false;
+  $('sumtext').innerHTML = `Du har löst ${done.filter(Boolean).length} av ${S.length} scenarier, varav ${ft} på första försöket. ` +
+    'Resultatet sparas inte och visas bara för dig.';
+  $('sum').scrollIntoView({behavior:'smooth'}); $('sumh').focus();
+}
+render();
+
+
+const fn=document.getElementById('fn'),res=document.getElementById('res');
+function check(){const n=fn.value.trim();const base=n.replace(/\.[A-Za-z0-9]{2,5}$/,'');const rules=[
+ ['Har en filändelse',/\.[A-Za-z0-9]{2,5}$/.test(n),'Lägg till ändelse, till exempel .docx'],
+ ['Datum som ÅÅÅÅ-MM-DD',/(19|20)\d\d-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])/.test(base),'Skriv datum som 2026-02-14 om datum är relevant'],
+ ['Version med inledande nolla (v01, v02 …)',/(^|[_-])v\d{2,}([_-]|$)/i.test(base),'Använd v01, v02 … när filen ändras över tid'],
+ ['Inga mellanslag',!/\s/.test(n),'Byt mellanslag mot _ eller -'],
+ ['Inga otillåtna tecken (\\ / : * ? " < > |)',!/[\\\/:*?"<>|]/.test(n),'Ta bort tecknen, de är förbjudna i Windows och OneDrive'],
+ ['Inga vaga ord (ny, final, senaste, kopia)',!/(^|[_\-\s(])(ny|nya|final\d*|slutlig|senaste|kopia|copy|new)($|[_\-\s).\d])/i.test(base),'Ersätt med version och status, till exempel v03_Granskad'],
+ ['Inga automatiska tillägg som (1)',!/\(\d+\)/.test(n),'Ta bort (1), det är ett tecken på en okontrollerad dubblett'],
+ ['Undviker å, ä och ö',!/[åäöÅÄÖ]/.test(n),'Fungerar i OneDrive men kan ge problem i delade tekniska system'],
+ ['Kort nog (högst 60 tecken)',n.length>0&&n.length<=60,'Korta ned namnet']];
+ res.innerHTML='';let ok=0;rules.forEach(r=>{const li=document.createElement('li');li.className=r[1]?'ok':'no';li.innerHTML='<strong>'+r[0]+'</strong>'+(r[1]?'':' · '+r[2]);if(r[1])ok++;res.appendChild(li);});
+ const s=document.createElement('li');s.className=ok===rules.length?'ok':'no';s.innerHTML='<em>'+ok+' av '+rules.length+' regler uppfyllda.</em>';res.appendChild(s);}
+fn.addEventListener('input',check);check();
+
+</script><script src="../../js/main.js" defer></script></body></html>
+
+

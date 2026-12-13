@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inställningar · A323TG Digitala verktyg</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Hoppa till innehållet</a>
+<header class="site-top"><div class="wrap"><a class="brand" href="index.html">A323TG · Digitala verktyg</a></div></header>
+<main id="main">
+<div class="hero"><div class="wrap"><div class="eyebrow">Inställningar</div><h1>Inställningar (config.json)</h1></div></div>
+
+<div class="pagewrap bare">
+<div class="panel">
+<p>Sajten är statisk och kan inte skriva i filer på servern. Redigera fälten nedan, ladda sedan ner den färdiga <code>config.json</code> och ersätt filen i repot via GitHubs webbgränssnitt (Code &rarr; config.json &rarr; pennan &rarr; klistra in &rarr; Commit). Allt som kan ändras från år till år ska bara finnas i <code>config.json</code>.</p>
+<p>Tips: ladda upp en befintlig <code>config.json</code> här nedan för att redigera den i stället för att börja om.</p>
+<p><label for="cfgfile">Läs in befintlig config.json: </label><input type="file" id="cfgfile" accept="application/json,.json"></p>
+
+<form id="cfgform">
+<h2>Kurs</h2>
+<p><label>Kurskod <input type="text" id="f_kurs"></label></p>
+<p><label>Kursnamn <input type="text" id="f_kursnamn"></label></p>
+<p><label>Kursår <input type="text" id="f_kursar" placeholder="HT 2027"></label></p>
+<p><label>Högskolepoäng <input type="text" id="f_hp" placeholder="4.5"></label></p>
+<p><label>Bas-URL för sajten (lämna tom om sajten ligger där den laddas; annars t.ex. https://username.github.io/a323tg/) <input type="url" id="f_bas_url" placeholder="https://..."></label></p>
+<p><label>Länk till schema i KronoX <input type="url" id="f_schema" placeholder="https://..."></label></p>
+
+<h2>Länkar till Canvas</h2>
+<p><label>Canvas startsida <input type="url" id="f_canvas_start" placeholder="https://hb.instructure.com/..."></label></p>
+<p><label>Inlämning 1 i Canvas <input type="url" id="f_inlamning_1"></label></p>
+<p><label>Inlämning 2 i Canvas <input type="url" id="f_inlamning_2"></label></p>
+<p><label>Inlämning 3 i Canvas <input type="url" id="f_inlamning_3"></label></p>
+<p><label>Övningstentan (M21) i Canvas <input type="url" id="f_ovningstenta"></label></p>
+<p class="hint">Checkpoint A&ndash;D ligger kvar i Canvas (de styr progressionen). Länkarna nedan behövs bara om de ska synas på sajten.</p>
+<p><label>Checkpoint A <input type="url" id="f_checkpoint_a"></label></p>
+<p><label>Checkpoint B <input type="url" id="f_checkpoint_b"></label></p>
+<p><label>Checkpoint C <input type="url" id="f_checkpoint_c"></label></p>
+<p><label>Checkpoint D <input type="url" id="f_checkpoint_d"></label></p>
+
+<h2>HB Play / Kaltura-inbäddning per föreläsning</h2>
+<p class="hint">Klistra in hela embed-länken från HB Play (Kaltura), till exempel <code>https://api.kaltura.nordu.net/p/330/embedPlaykitJs/...?iframeembed=true&amp;entry_id=...</code>, och filmens titel. Sidan med föreläsningen bäddar då in videon automatiskt (med rundade hörn). Lämna tomt om länken saknas, då visas ingen videoruta.</p>
+<table id="hbtable"><thead><tr><th>Modul</th><th>Modulens titel</th><th>Embed-länk (https)</th><th>Filmens titel</th><th>Status</th></tr></thead><tbody></tbody></table>
+
+<p><button type="button" class="btn" id="download">Ladda ner config.json</button>
+<button type="button" class="btn secondary" id="copyall">Kopiera till urklipp</button></p>
+<p id="status" role="status" aria-live="polite"></p>
+<pre id="preview"></pre>
+</form>
+</div>
+</div></main>
+<footer class="site-foot"><div class="pagewrap"><a href="index.html">Tillbaka till sajten</a></div></footer>
+<script>
+(function () {
+  "use strict";
+  var config = null;
+  var modulesData = null;
+  var KEYMAP = {
+    f_kurs: ["kurs", "kod"], f_kursnamn: ["kurs", "namn"], f_kursar: ["kurs", "ar"], f_hp: ["kurs", "hp"], f_bas_url: ["kurs", "bas_url"], f_schema: ["kurs", "kronox"],
+    f_canvas_start: ["canvas", "start"], f_inlamning_1: ["canvas", "inlamning_1"], f_inlamning_2: ["canvas", "inlamning_2"],
+    f_inlamning_3: ["canvas", "inlamning_3"], f_ovningstenta: ["canvas", "ovningstenta"],
+    f_checkpoint_a: ["canvas", "checkpoint_a"], f_checkpoint_b: ["canvas", "checkpoint_b"], f_checkpoint_c: ["canvas", "checkpoint_c"],
+    f_checkpoint_d: ["canvas", "checkpoint_d"]
+  };
+  function get(obj, path) { return path.reduce(function (o, k) { return o && o[k] !== undefined ? o[k] : ""; }, obj); }
+  function set(obj, path, val) { var o = obj; for (var i = 0; i < path.length - 1; i++) { o[path[i]] = o[path[i]] || {}; o = o[path[i]]; } o[path[path.length - 1]] = val; }
+  function isHttps(v) { return v === "" || /^https:\/\//i.test(v); }
+  function validateField(input) {
+    var ok = isHttps(input.value.trim());
+    input.classList.toggle("invalid", !ok);
+    return ok;
+  }
+  function fillForm() {
+    Object.keys(KEYMAP).forEach(function (id) {
+      var el = document.getElementById(id);
+      el.value = get(config, KEYMAP[id]);
+      validateField(el);
+    });
+    var tbody = document.querySelector("#hbtable tbody");
+    tbody.innerHTML = "";
+    modulesData.moduler.forEach(function (m) {
+      var tr = document.createElement("tr");
+      var td1 = document.createElement("td"); td1.textContent = "Modul " + m.num;
+      var td2 = document.createElement("td"); td2.textContent = m.titel;
+      var td3 = document.createElement("td");
+      var inp = document.createElement("input");
+      inp.type = "url"; inp.id = "f_hb_url_" + m.num; inp.placeholder = "https://api.kaltura.nordu.net/p/.../embedPlaykitJs/...";
+      var entry = (config.hb_play && config.hb_play["modul-" + m.num]) || {};
+      inp.value = typeof entry === "object" ? (entry.url || "") : (entry || "");
+      td3.appendChild(inp);
+      var td4 = document.createElement("td");
+      var inpT = document.createElement("input");
+      inpT.type = "text"; inpT.id = "f_hb_titel_" + m.num; inpT.placeholder = "t.ex. Föreläsning 1: Digital kompetens i praktiken";
+      inpT.value = typeof entry === "object" ? (entry.titel || "") : "";
+      td4.appendChild(inpT);
+      var td5 = document.createElement("td"); td5.className = "status";
+      td5.textContent = inp.value ? "länk finns" : "saknas";
+      td5.classList.add(inp.value ? "ok" : "missing");
+      inp.addEventListener("input", function () {
+        validateField(inp);
+        td5.textContent = inp.value ? (isHttps(inp.value.trim()) ? "länk finns" : "ogiltig (https krävs)") : "saknas";
+        td5.className = "status " + (inp.value ? (isHttps(inp.value.trim()) ? "ok" : "missing") : "missing");
+      });
+      tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3); tr.appendChild(td4); tr.appendChild(td5);
+      tbody.appendChild(tr);
+    });
+  }
+  function readForm() {
+    Object.keys(KEYMAP).forEach(function (id) {
+      set(config, KEYMAP[id], document.getElementById(id).value.trim());
+    });
+    config.hb_play = config.hb_play || {};
+    modulesData.moduler.forEach(function (m) {
+      config.hb_play["modul-" + m.num] = {
+        url: document.getElementById("f_hb_url_" + m.num).value.trim(),
+        titel: document.getElementById("f_hb_titel_" + m.num).value.trim()
+      };
+    });
+  }
+  function allValid() {
+    var ok = true;
+    document.querySelectorAll("#cfgform input").forEach(function (inp) { if (!validateField(inp)) ok = false; });
+    return ok;
+  }
+  function status(msg) { document.getElementById("status").textContent = msg; }
+  Promise.all([
+    fetch("config.json").then(function (r) { return r.json(); }),
+    fetch("data/modules.json").then(function (r) { return r.json(); })
+  ]).then(function (res) {
+    config = res[0]; modulesData = res[1];
+    fillForm();
+    document.getElementById("cfgfile").addEventListener("change", function (ev) {
+      var f = ev.target.files[0];
+      if (!f) return;
+      var rd = new FileReader();
+      rd.onload = function () { try { config = JSON.parse(rd.result); fillForm(); status("Läste in " + f.name); } catch (e) { status("Kunde inte läsa filen: " + e.message); } };
+      rd.readAsText(f);
+    });
+    document.getElementById("cfgform").addEventListener("input", function () { readForm(); updatePreview(); });
+    function updatePreview() {
+      readForm();
+      document.getElementById("preview").textContent = JSON.stringify(config, null, 2);
+    }
+    document.getElementById("download").addEventListener("click", function () {
+      readForm();
+      if (!allValid()) { status("Rätta ogiltiga länkar (https krävs) först."); return; }
+      var blob = new Blob([JSON.stringify(config, null, 2) + "\n"], { type: "application/json" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "config.json";
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
+      status("config.json nedladdad. Ersätt filen i repot via GitHubs webbgränssnitt.");
+    });
+    document.getElementById("copyall").addEventListener("click", function () {
+      readForm();
+      var text = JSON.stringify(config, null, 2);
+      var done = function () { status("Kopierad till urklipp."); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+      else fallback();
+      function fallback() {
+        var ta = document.createElement("textarea");
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); done(); } catch (e) { status("Kunde inte kopiera automatiskt, markera texten i rutan nedan."); }
+        document.body.removeChild(ta);
+      }
+    });
+    updatePreview();
+  }).catch(function (e) { status("Kunde inte läsa config.json eller data/modules.json: " + e.message); });
+})();
+</script>
+</body>
+</html>
+
+

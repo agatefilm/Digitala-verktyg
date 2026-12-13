@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modul 15 · AI, maskininlärning och generativ AI · Träning och inferens: hur en modell lär sig | A323TG Digitala verktyg</title>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Hoppa till innehållet</a>
+<header class="site-top"><div class="wrap"><a class="brand" href="../../index.html">A323TG · Digitala verktyg</a><nav class="pagenav" aria-label="Sidor i modulen"><a href="01_modulstart.html">1</a><a href="02_begreppskartan.html">2</a><a class="cur" href="03_traning_och_inferens.html">3</a><a href="04_ai_i_ingenjorsarbete.html">4</a><a href="05_begransningar_och_ansvar.html">5</a><a href="06_ai_sorteraren.html">6</a><a href="07_forelasning.html">7</a><a href="08_aktivitet_valj_losning.html">8</a><a href="09_sammanfattning.html">9</a></nav></div></header>
+<main id="main">
+<div class="hero"><div class="wrap"><div class="eyebrow">MODUL 15 · SIDA 3 AV 9</div><h1>Träning och inferens: hur en modell lär sig</h1><p class="lead">En maskininlärningsmodell används i två faser. Först tränas den på data. Sedan används den, ofta miljontals gånger, på ny data. Det är i den första fasen som modellens styrkor och svagheter bestäms.</p></div></div>
+
+<div class="pagewrap bare">
+<div class="panel">
+
+<figure><svg viewBox="0 0 640 170" width="100%" role="img" aria-label="Flödesbild i två delar. Träning: data med kända svar går in i en träningsprocess som justerar modellens parametrar. Inferens: ny data går in i den färdiga modellen som ger en förutsägelse.">
+<text x="10" y="20" font-size="14" font-weight="bold" fill="#476D88">TRÄNING (en gång, kräver mycket data och beräkning)</text>
+<rect x="10" y="32" width="150" height="50" rx="8" fill="#d1dae1" stroke="#476D88"/><text x="85" y="62" font-size="13" text-anchor="middle">Data med kända svar</text>
+<rect x="245" y="32" width="150" height="50" rx="8" fill="#fefcf6" stroke="#836344"/><text x="320" y="55" font-size="13" text-anchor="middle">Justera parametrar</text><text x="320" y="72" font-size="12" text-anchor="middle">tills felet blir litet</text>
+<rect x="480" y="32" width="150" height="50" rx="8" fill="#e6ebde" stroke="#9FB07C"/><text x="555" y="62" font-size="13" text-anchor="middle">Tränad modell</text>
+<path d="M162 57 L240 57" stroke="#152938" stroke-width="2" marker-end="url(#a)"/><path d="M397 57 L475 57" stroke="#152938" stroke-width="2" marker-end="url(#a)"/>
+<text x="10" y="112" font-size="14" font-weight="bold" fill="#476D88">INFERENS (varje gång modellen används)</text>
+<rect x="10" y="122" width="150" height="40" rx="8" fill="#d1dae1" stroke="#476D88"/><text x="85" y="147" font-size="13" text-anchor="middle">Ny data</text>
+<rect x="245" y="122" width="150" height="40" rx="8" fill="#e6ebde" stroke="#9FB07C"/><text x="320" y="147" font-size="13" text-anchor="middle">Tränad modell</text>
+<rect x="480" y="122" width="150" height="40" rx="8" fill="#f7eed8" stroke="#dfbb62"/><text x="555" y="147" font-size="13" text-anchor="middle">Förutsägelse</text>
+<path d="M162 142 L240 142" stroke="#152938" stroke-width="2" marker-end="url(#a)"/><path d="M397 142 L475 142" stroke="#152938" stroke-width="2" marker-end="url(#a)"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#152938"/></marker></defs>
+</svg><figcaption>Träning justerar modellens parametrar utifrån exempel. Inferens använder den färdiga modellen på ny data. Egen figur.</figcaption></figure>
+</div>
+<div class="panel">
+<h2>Fyra steg från data till användning</h2>
+<div class="grid"><div class="card c-mint"><strong class="titel">1. Data</strong><p>Exempel som modellen ska lära sig från, till exempel två års mätvärden från ventilationen och vilka dagar en tekniker hittade fel.</p></div><div class="card"><strong class="titel">2. Modell</strong><p>En matematisk struktur med justerbara parametrar. Den kan vara liten (några tal) eller enorm (miljarder parametrar).</p></div><div class="card c-brons"><strong class="titel">3. Träning</strong><p>Modellen gissar, gissningen jämförs med facit och parametrarna justeras lite. Det upprepas tills felet är litet. Modellen testas sedan på data den inte sett.</p></div><div class="card c-rosig"><strong class="titel">4. Inferens</strong><p>Den tränade modellen får ny data och ger en förutsägelse: ”trolig givarfel”, ”värmebehov 142 kWh”, eller nästa ord i en text.</p></div></div>
+</div>
+<div class="panel">
+<h2>Tre sätt att lära</h2>
+<div><table><caption>Huvudtyper av maskininlärning</caption><thead><tr><th scope="col">Typ</th><th scope="col">Vad modellen får</th><th scope="col">Ingenjörsexempel</th></tr></thead><tbody><tr><th scope="row">Övervakad inlärning</th><td>Data med rätt svar (etiketter)</td><td>Foton av betong märkta ”spricka” eller ”ingen spricka”</td></tr><tr><th scope="row">Oövervakad inlärning</th><td>Data utan svar. Modellen hittar grupper eller avvikelser själv</td><td>Gruppera rum med liknande energimönster</td></tr><tr><th scope="row">Förstärkningsinlärning</th><td>Belöning eller straff efter handlingar</td><td>Styrning som lär sig hålla temperaturen med minst energi</td></tr></tbody></table></div>
+<p>Stora språkmodeller tränas först på enorma mängder text, där uppgiften är att förutsäga nästa ord. Sedan finjusteras de, bland annat med mänsklig återkoppling, så att de svarar på frågor och följer instruktioner. Det tittar du närmare på i Modul 16.</p>
+<div><h3>Tumregel</h3><div><strong>En modell kan bara vara så bra som den data den tränats på.</strong> Har träningsdatan bara vinterdagar, vet modellen ingenting om sommaren. Har den nästan inga exempel på fel, blir den dålig på att hitta fel.</div></div>
+<div><h3>Vanligt missförstånd</h3><div>”Modellen lär sig hela tiden när jag använder den.” De flesta modeller lär sig inte under inferens. Parametrarna är frysta tills någon tränar om modellen. En chattbot kan däremot ta hänsyn till det du skrivit tidigare i samma konversation, och vissa tjänster sparar konversationer för framtida träning. Det är en fråga om tjänstens villkor, inte om hur modellen fungerar.</div></div>
+</div>
+<div class="panel">
+<div><h2>Snabb kontroll: ordna stegen</h2><p>Sätt i rätt ordning: (a) modellen ger en prognos för morgondagen, (b) historiska mätvärden samlas in och märks, (c) modellen testas på data från en annan månad, (d) parametrarna justeras tills felet är litet. <details><summary>Visa svar</summary><p>b, d, c, a. Testet på data som modellen inte sett (c) kommer före användningen, annars vet du inte om den fungerar utanför träningsdatan.</p></details></p></div>
+</div>
+
+</div>
+</main>
+<div class="pager"><a class="secondary" href="02_begreppskartan.html">Föregående sida</a><a href="04_ai_i_ingenjorsarbete.html">Nästa sida</a></div>
+<footer class="site-foot"><a href="../../index.html">A323TG Digitala verktyg</a> · <a href="#" data-canvas="start">kurswebbsida</a> · uppdaterad 13 december 2026</footer>
+<script src="../../js/main.js" defer></script></body>
+</html>
+
+
