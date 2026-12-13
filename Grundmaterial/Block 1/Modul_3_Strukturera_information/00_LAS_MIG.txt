@@ -1,0 +1,27 @@
+MODUL 3 - STRUKTURERA INFORMATION
+A323TG Digitala verktyg · Block A · Producerad 2026-12-08
+
+Modul: Strukturera information
+Block: A - Informationshantering och digitalt samarbete
+DigComp 3.0: 1.3 Hantera information (kärna, jfr CS1.3.07 namnkonventioner och mapphierarkier, CS1.3.08 och CS1.3.18 strukturera och dokumentera för andra), 5.2 Identifiera behov och digitala tekniska lösningar (kravinsamling före lösning).
+Kursmål (kursplan A323TG): 1.2 (informationsstruktur) och 2.1 (ändamålsenlig digital projektstruktur, förbereder Inlämning 1)
+Studenthandling: Studenten skapar ett mappträd efter funktion och status, förbättrar tolv filnamn enligt en namnkonvention och formulerar fem strukturkrav via kravintervju med Projektledaren.
+Planerad studenttid: cirka 65 minuter
+
+Canvas-sidor (klistra in via HTML-vyn i Canvas):
+01 Modulstart, 4 min
+02 Varför struktur?, 7 min
+03 Mappar och hierarki, 7 min
+04 Filnamn och versioner, 8 min
+05 Aktivitet: rädda kaosmappen, 12-15 min
+06 Föreläsning, 12-14 min
+07 AI-aktivitet: intervjua Projektledaren, 10-15 min
+08 Sammanfattning och självtest, 4 min + quiz 5 min
+
+REDAKTÖRSNOTERINGAR
+- Sida 05: ladda upp Stodfiler/M3_Kaosmappen_KorrosionLabb.zip, Ovningar/M3_Filnamnsverkstaden.html och Stodfiler/M3_Checklista_filnamn_och_versioner.pdf och byt länkarna.
+- Sida 07: Agent/A323TG_M03_Projektledaren.html är en oförändrad kopia av den befintliga agenten. Observera att agent-config.completionSignal innehåller rester av HTML-klasser från en redigerare (___1qwroh2 m.fl.). Det påverkar troligen inte dialogen men kan rensas vid nästa revision.
+- Agentsidan och agentfilen anger olika avslutningsfras: sidan beskriver ”Uppgiften slutförd” i texten och konfigurationen ”Övningen är klar.”. Bör samordnas i agenten (ändrades inte, enligt beställningen).
+- Facit på sida 05 använder ett annat case (korrosionslabb) än agenten (Byggnad B) så att Canvas inte ger bort agentövningens lösning.
+- Kursdesignens ”alternativ frågelista utan AI” finns redan i agentfilen under ”Om Copilot inte fungerar”. Ingen separat AI-fri sida har skapats enligt huvudinstruktionen.
+- Sida 06: lägg in HB Play-iframe, PDF-länk och talmanus.

@@ -1,0 +1,27 @@
+MODUL 5 - DIGITALT SAMARBETE OCH ÖVERLÄMNING
+A323TG Digitala verktyg · Block A · Producerad 2026-12-08
+
+Modul: Digitalt samarbete och överlämning
+Block: A - Informationshantering och digitalt samarbete
+DigComp 3.0: 2.4 Samarbeta via digital teknik, 2.2 Dela via digital teknik, 2.5 Nätetikett (kommunikationsregler i gruppen), 1.3 Hantera data, information och digitalt innehåll (README, arkiv), 4.2 Skydda personuppgifter (gallring), 5.2 Identifiera behov och tekniska lösningar.
+Kursmål (kursplan A323TG): 2.1 och 2.2 (projektstruktur, delning och åtkomst, leder till Inlämning 1), 2.3 (dokument i samarbete), 3.1 (värdera verktyg och arbetssätt)
+Studenthandling: Studenten designar ett samarbetsflöde med sex motiverade beslut och skriver ett README-utkast, gör Checkpoint A och förbereder Inlämning 1.
+Planerad studenttid: cirka 75-85 minuter inklusive Checkpoint A
+
+Canvas-sidor (klistra in via HTML-vyn i Canvas):
+01 Modulstart, 4 min
+02 Samarbeta utan bilagekaos, 7 min
+03 Roller, ansvar och behörigheter, 8 min
+04 Överlämning: README, dokumentation och arkiv, 8 min
+05 Föreläsning, 13-15 min
+06 Aktivitet: designa ett samarbetsflöde (med Samarbetsdesignern), 15-20 min
+07 Inför Inlämning 1, 5 min
+08 Checkpoint A, 15-20 min
+09 Sammanfattning av Block A och självtest, 5 min + modulquiz 5 min
+
+REDAKTÖRSNOTERINGAR
+- Checkpoint A: importera Quiz/Checkpoint_A_QTI.zip. Frågegruppen väljer 15 av 50 frågor. Sätt godkänt till 70 % (10,5 av 15 poäng) som modulkrav och lås Inlämning 1 bakom kravet. Kontrollera frågegruppen efter import, Canvas importerar ibland grupper utan urvalsantal.
+- Checkpoint A i kursdesignen anger 12 frågor av minst 20. Här används 15 av 50 enligt beställningen. Justera vid behov i Canvas.
+- Faktauppgiften om filer i Teams-chatt (sparas i avsändarens OneDrive) och kanal (teamets SharePoint-yta) följer Microsofts dokumentation. Hur länge en borttagen användares OneDrive sparas styrs av HB:s administratörer; sidan anger därför ingen siffra.
+- Sida 05: lägg in HB Play-iframe och PDF-länk. Talmanus finns i Forelasning/.
+- Övningen M5_Samarbetsdesignern.html laddas upp under Filer och länkas från sidan 06. Den sparar inget och skickar inget.

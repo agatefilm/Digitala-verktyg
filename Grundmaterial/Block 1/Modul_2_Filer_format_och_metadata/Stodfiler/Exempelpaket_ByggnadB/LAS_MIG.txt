@@ -1,0 +1,20 @@
+LÄS MIG: Exempelpaket Byggnad B (Modul 2, A323TG Digitala verktyg)
+
+Alla filer innehåller FIKTIVA data framtagna för undervisning. Samma mätning finns i flera format.
+
+Utforska så här:
+1. Öppna de två CSV-filerna i en textredigerare (Anteckningar, TextEdit eller VS Code). Jämför avgränsare och decimaltecken.
+2. Öppna samma CSV-filer i Excel. Vilken hamnar rätt med dina inställningar?
+3. Öppna XLSX-filen. Bladet Analys har formler. Finns de kvar i CSV?
+4. Zooma in på diagrammet i SVG, PNG och lågkvalitets-JPEG. Var syns skillnaden först?
+5. Öppna egenskaperna för fotot (högerklick, Egenskaper/Information). Hittar du kamera, tid och position? Positionen är fiktiv.
+6. Jämför DOCX och PDF. Vilken går att redigera? Titta på dokumentegenskaperna i DOCX (Arkiv, Information).
+7. Gör en kopia av DOCX-filen, byt ändelse till .zip och öppna den. Var ligger bilden?
+
+Filer:
+- ByggnadB_Matlogg_Rum214_..._sv.csv   CSV med semikolon och decimalkomma (UTF-8 med BOM)
+- ByggnadB_Matlogg_Rum214_..._int.csv  CSV med kommatecken och decimalpunkt (UTF-8)
+- ByggnadB_Energianalys_Rum214_v01.xlsx  Arbetsformat med formler och diagram
+- ByggnadB_Diagram_Temperatur_Rum214.svg/.png/_lagkvalitet.jpg  Samma diagram i vektor, förlustfritt raster och förstörande raster
+- ByggnadB_Foto_Aggregat_2026-01-12.jpg  Syntetiskt foto med inbäddad EXIF och fiktiv GPS-position
+- ByggnadB_Delrapport_Rum214_v01.docx/.pdf  Samma dokument som arbetsformat och leveransformat

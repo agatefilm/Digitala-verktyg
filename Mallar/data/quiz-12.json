@@ -1,0 +1,84 @@
+{
+ "modul": 12,
+ "titel": "Formler och cellreferenser",
+ "fragor": [
+  {
+   "nr": 1,
+   "fraga": "Elpriset står i B4. C7 innehåller =B7*B4 och kopieras ned till C12. Kostnaderna på rad 8–12 blir 0. Vad är orsaken?",
+   "alternativ": {
+    "A": "C-kolumnen är formaterad som text",
+    "B": "B4 är relativ och flyttar till B5, B6 och vidare, som är tomma",
+    "C": "Elpriset är för lågt för att ge ett synligt resultat",
+    "D": "Excel kan inte multiplicera decimaltal i kopierade formler"
+   },
+   "ratt": "B",
+   "feedbackRatt": "Rätt. Priset ska låsas: =B7*$B$4.",
+   "feedbackFel": "Fundera på vad som händer med varje referens när formeln kopieras nedåt. Se Modul 12 sida 3."
+  },
+  {
+   "nr": 2,
+   "fraga": "Formeln =$B6*C$5 i C6 kopieras till E9. Hur ser formeln ut i E9?",
+   "alternativ": {
+    "A": "$B9*C$8",
+    "B": "$B6*E$5",
+    "C": "$B9*E$5",
+    "D": "$B$9*E$5"
+   },
+   "ratt": "C",
+   "feedbackRatt": "Rätt. Kolumn B och rad 5 är låsta. Resten flyttar med.",
+   "feedbackFel": "Gå igenom referenserna en i taget: vad är låst med $? Se Modul 12 sida 3."
+  },
+  {
+   "nr": 3,
+   "fraga": "Du klistrar in =AVERAGE(B6:B36) från ett AI-svar i din svenska Excel och får #NAMN?. Vad gör du?",
+   "alternativ": {
+    "A": "Byter till absoluta referenser",
+    "B": "Skriver om formeln till =MEDEL(B6:B36)",
+    "C": "Lägger till ett mellanslag efter likhetstecknet",
+    "D": "Kontrollerar att området bara innehåller tal"
+   },
+   "ratt": "B",
+   "feedbackRatt": "Rätt. Svensk Excel känner inte igen engelska funktionsnamn i inklistrad text.",
+   "feedbackFel": "#NAMN? betyder att Excel inte känner igen ett namn. Se Modul 12 sida 2."
+  },
+  {
+   "nr": 4,
+   "fraga": "Förvaltaren frågar hur många dygn i januari det finns ett uppmätt minimivärde för B214. En cell är tom. Vilken funktion svarar på frågan?",
+   "alternativ": {
+    "A": "ANTAL",
+    "B": "ANTALV",
+    "C": "MAX",
+    "D": "SUMMA"
+   },
+   "ratt": "A",
+   "feedbackRatt": "Rätt. ANTAL räknar celler med tal, alltså faktiska mätvärden.",
+   "feedbackFel": "Vilken funktion räknar tal och hoppar över tomma celler? Se Modul 12 sida 4."
+  },
+  {
+   "nr": 5,
+   "fraga": "Januarielen för ett kontor summeras till 4 610 kWh. Ett kontor använder några kWh per dygn. Vad är rätt slutsats?",
+   "alternativ": {
+    "A": "Det ska avrundas till 4 600 kWh i rapporten",
+    "B": "Rimligt, eftersom januari är en kall månad med mycket belysning och uppvärmning",
+    "C": "Det visar att kontoret behöver ny belysning",
+    "D": "Orimligt, så du kontrollerar område och enhet"
+   },
+   "ratt": "D",
+   "feedbackRatt": "Rätt. Ett överslag ger runt 150–200 kWh per månad. Något i formeln eller datan är fel.",
+   "feedbackFel": "Gör ett överslag: kWh per dygn gånger antal dygn. Se Modul 12 sida 4."
+  },
+  {
+   "nr": 6,
+   "fraga": "En student ber en AI-chatt skriva formeln till blad 4 och får en som fungerar. Vad saknas för att målet med övningen ska vara uppnått?",
+   "alternativ": {
+    "A": "Att studenten kan förklara varje $",
+    "B": "Att formeln skrivs med engelska funktionsnamn",
+    "C": "Att formeln också fungerar i Google Kalkylark och i äldre versioner av Excel",
+    "D": "Att AI-chatten bekräftar att formeln är rätt"
+   },
+   "ratt": "A",
+   "feedbackRatt": "Rätt. Målet är att kunna bygga och förklara formler, eftersom det är det som behövs för att hitta fel.",
+   "feedbackFel": "Fundera på vad Excelhandledaren ber dig göra innan dialogen avslutas. Se Modul 12 sida 7."
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+MODUL 8 - INFORMATIONSSÖKNING
+A323TG Digitala verktyg · Block B · Producerad 2026-12-08
+
+Modul: Informationssökning
+Block: B - Skapa, värdera och kommunicera digitalt innehåll
+DigComp 3.0: 1.1 Söka, filtrera och hämta information (CS1.1.06 välja söktjänst efter behov, CS1.1.08 översätta informationsbehov till sökfrågor, CS1.1.02 AI-drivna och traditionella söktjänster), 2.1 Interagera via digital teknik (CS2.1.10 utveckla och förfina prompter), 5.2 Identifiera behov och digitala tekniska lösningar.
+Kursmål (kursplan A323TG): 2.5 (söka information på ett transparent sätt) och 2.6 (använda AI-baserade verktyg och kritiskt granska resultatet)
+Studenthandling: Studenten bygger en begreppstabell och en söksträng, testar den i Primo och Google Scholar och dokumenterar en justering.
+Planerad studenttid: cirka 65-70 minuter (varav cirka 5-10 minuter verklig sökning)
+Koppling: förbereder källsökningen i Inlämning 2 (minst två egna källor).
+
+Canvas-sidor:
+01 Modulstart, 4 min
+02 Från fråga till sökord, 7 min
+03 Sökmiljöer, 7 min
+04 Boolesk sökning, 7 min
+05 Interaktiv övning: Söksträngsbyggaren, 8-10 min
+06 Föreläsning, 12-14 min
+07 AI-aktivitet: Sökcoachen och riktig sökning, 20-25 min
+08 Sammanfattning och självtest, 4 min + quiz 5 min
+
+REDAKTÖRSNOTERINGAR
+- Agent: Agent/A323TG_M08_Sokcoachen.html, byggd från A323TG_AI-agent_mall_HB.html med mallens design, struktur och maskinläsbara instruktion (engelska, som i M03 Projektledaren). Kursdesignen kallar agenten "Research assistant"; namnet Sökcoachen väljs för att inte förväxla med bibliotekets Primo Research Assistant. Agenten ger inga källor, titlar eller träffantal och avslutar med frasen "Övningen är klar. Testa nu din söksträng i Primo."
+- Testa agenten i Copilot med: stark student, osäker student, student som ber om färdiga källor, student som ber agenten skriva inlämningstext.
+- AI-fritt alternativ: Stodfiler/M8_Arbetsblad_sokstrategi.docx/.pdf (kursdesignen anger "HTML-agent och alternativ arbetsblad").
+- Faktauppgifter kontrollerade 2026-12-08 mot HB:s bibliotekssidor: Primo täcker böcker, artiklar, rapporter och avhandlingar; biblioteket listar Primo Research Assistant och Scopus AI och beskriver dem som utforskande stöd som inte ersätter traditionell sökning.
+- Uppgifterna om Google Scholar (OR, citattecken, minus, ingen trunkering med *) och Primo (AND/OR/NOT med versaler, * för trunkering) bör stämmas av med biblioteket.
+- Kursdesignen anger samordning med biblioteket och ev. biblioteksvideo om Primo. Lägg gärna till länk till bibliotekets Primo-guide på sida 03.
+- Sida 06: kursdesignen anger egen film "Från ämne till sökstrategi", cirka 6 minuter.

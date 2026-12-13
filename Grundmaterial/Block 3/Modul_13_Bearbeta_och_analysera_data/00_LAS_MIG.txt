@@ -1,0 +1,33 @@
+MODUL 13 - BEARBETA OCH ANALYSERA DATA
+A323TG Digitala verktyg · Block C · Producerad 2026-12-08
+
+Modul: Bearbeta och analysera data
+Block: C - Data, analys och visualisering
+DigComp 3.0: 1.3 Hantera data, information och digitalt innehåll (CS1.3.09 vanliga datatyper och format, CS1.3.11 organisera och formatera data och använda grundläggande formler i kalkylprogram, CS1.3.18 strukturera och dokumentera data för andras skull), 3.4 Datalogiskt tänkande och programmering (CS3.4.11 översätta information till logiska operationer), 5.1 Lösa tekniska problem (CS5.1.06 felsöka med olika strategier, med eller utan digitalt stöd).
+Kursmål (kursplan A323TG): 2.4 (kalkylprogram)
+Studenthandling: Studenten gör om tre påståenden till analysfrågor, besvarar dem med villkorsfunktioner i kvartalsdata och felsöker tre formler med tysta fel.
+Planerad studenttid: cirka 65–70 minuter
+Koppling: tränar analysdelen av Inlämning 3 (analysfrågor, villkorsfunktioner, kontrollsumma).
+
+Canvas-sidor:
+01 Modulstart, 4 min
+02 Från fråga till beräkning, 6 min
+03 Villkorsfunktioner, 8 min
+04 Sortera och filtrera, 6 min
+05 Felsökning, 7 min
+06 Interaktiv övning: Formelfelsökaren, 8–10 min
+07 Föreläsning, 10–11 min
+08 Miniworkshop: tre analysfrågor och tre formler, 15–20 min
+09 Sammanfattning och självtest, 4 min + quiz 5 min
+
+REDAKTÖRSNOTERINGAR
+- Övning: Ovningar/M13_Formelfelsokaren.html (testad i Chrome utan fel).
+- Stödfiler: M13_Energidata_Q1.xlsx (540 rader, sex rum, januari–mars), M13_Facit_Energidata_Q1.xlsx, M13_Felsokningschecklista. Facit synligt efter genomförd aktivitet (modulpost med "markera som klar").
+- Facitvärden: 11 av 62 vardagar under 18 °C i B214; vardag 20,4 °C mot helg 18,6 °C; B101 februari 531,3 kWh (37 %); 85 rum-dygn med CO₂ över 1 000 ppm.
+- Pivottabeller nämns som utblick men tränas inte (för att hålla tiden).
+- Kursdesignen anger 5 quizfrågor; quizet har 6.
+- Kursdesignen (v3.1) anger kortare moduler (cirka 20–30 minuter, färre sidor). Modulen är utbyggd till samma omfång och struktur som Block A och B. Stryk gärna sidor om tiden ska kortas.
+- Platshållare att byta i Canvas: [LÄNK …], [PDF-LÄNK], [TALMANUS-LÄNK], [QUIZLÄNK]. Ladda upp stödfiler och övningar till Canvas-filer och byt länkarna.
+- Svenska funktionsnamn (SUMMA, MEDEL, ANTAL.OMF m.fl.) är kontrollerade. Svenska namn på felvärden och menyval bör stämmas av i HB:s Excel-version.
+- All data om Byggnad B är fiktiv och genererad för kursen.
+- Föreläsningen: PowerPoint i HB-mallen med talmanuset i anteckningsfältet. Talmanus med ljudtaggar för ElevenLabs v4 i Forelasning/.

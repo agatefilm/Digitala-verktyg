@@ -1,0 +1,28 @@
+MODUL 2 - FILER, FORMAT OCH METADATA
+A323TG Digitala verktyg · Block A · Producerad 2026-12-08
+
+Modul: Filer, format och metadata
+Block: A - Informationshantering och digitalt samarbete
+DigComp 3.0: 1.3 Hantera information (kärna, jfr CS1.3.02 och CS1.3.09), 3.1 Utveckla digitalt innehåll, 5.2 Identifiera behov och digitala tekniska lösningar. Sekundärt 4.2 Skydda personuppgifter och integritet (metadata).
+Kursmål (kursplan A323TG): 1.2 (digitala filer och grundläggande datahantering) och 3.1 (värdera lämplighet hos verktyg och arbetssätt)
+Studenthandling: Studenten väljer och motiverar arbets-, leverans- och arkivformat för sex filer i ett ingenjörscase och identifierar en metadatarisk.
+Planerad studenttid: cirka 60-65 minuter
+
+Canvas-sidor (klistra in via HTML-vyn i Canvas):
+01 Modulstart, 4 min
+02 Vad är en fil egentligen?, 7 min
+03 Metadata, 6 min
+04 Välj format efter användning, 8 min
+05 Bilder, upplösning och komprimering, 7 min
+06 Interaktiv övning: Formatlabbet, 8-10 min
+07 Föreläsning, 12-14 min
+08 Aktivitet: formatcase för Byggnad B, 10-12 min
+09 Sammanfattning och självtest, 4 min + quiz 5 min
+
+REDAKTÖRSNOTERINGAR
+- Sida 06: ladda upp Ovningar/M2_Formatlabbet.html i Canvas Filer och byt knappens href. Filen kräver JavaScript och fungerar därför som fristående fil, inte inklistrad i en Canvas-sida.
+- Sida 07: lägg in HB Play-iframe, PDF-länk och länk till talmanus. PowerPoint och talmanus finns i Forelasning/.
+- Sida 08: ladda upp Stodfiler/M2_Exempelpaket_ByggnadB.zip och länka i materialrutan. Paketet uppfyller kursdesignens krav på exempelpaket (DOCX, PDF, CSV, JPG, PNG, SVG, ZIP). Testa att det öppnas på både Windows och macOS.
+- Sida 09: länka quizet. Quiz/M2_Quiz_QTI.zip kan importeras i Canvas (QTI 1.2). Kontrollera frågor och återkoppling efter import.
+- Inga externa bilder används. Wikimedia Commons gick inte att nå från produktionsmiljön; sidorna använder egna HTML-visualiseringar enligt mallens alternativ B.
+- Menyvägar för filändelser (Windows: Visa > Filnamnstillägg, macOS: Finder > Inställningar > Avancerat) bör kontrolleras mot aktuell version före publicering.

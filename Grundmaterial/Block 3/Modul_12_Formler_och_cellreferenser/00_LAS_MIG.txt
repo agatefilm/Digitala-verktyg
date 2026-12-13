@@ -1,0 +1,33 @@
+MODUL 12 - FORMLER OCH CELLREFERENSER
+A323TG Digitala verktyg · Block C · Producerad 2026-12-08
+
+Modul: Formler och cellreferenser
+Block: C - Data, analys och visualisering
+DigComp 3.0: 1.3 Hantera data, information och digitalt innehåll (CS1.3.09 vanliga datatyper och format, CS1.3.11 organisera och formatera data och använda grundläggande formler i kalkylprogram, CS1.3.18 strukturera och dokumentera data för andras skull), 3.4 Datalogiskt tänkande och programmering (CS3.4.11 översätta information till logiska operationer), 5.1 Lösa tekniska problem (CS5.1.06 felsöka med olika strategier, med eller utan digitalt stöd).
+Kursmål (kursplan A323TG): 2.4 (kalkylprogram) och 2.6 (AI-baserade verktyg)
+Studenthandling: Studenten bygger formler med relativa, absoluta och blandade referenser i en övningsfil i fem steg, med stöd av Excelhandledaren, och förklarar varje $ med egna ord.
+Planerad studenttid: cirka 65–70 minuter
+Koppling: ger formelgrunden för Modul 13 och Inlämning 3.
+
+Canvas-sidor:
+01 Modulstart, 4 min
+02 Formler och funktioner, 7 min
+03 Relativa och absoluta referenser, 8 min
+04 Grundfunktioner och rimlighet, 7 min
+05 Interaktiv övning: Referenslabbet, 8–10 min
+06 Föreläsning, 11–12 min
+07 AI-handledning: Excelhandledaren och övningsfilen, 20–25 min
+08 Sammanfattning och självtest, 4 min + quiz 5 min
+
+REDAKTÖRSNOTERINGAR
+- Agent: Agent/A323TG_M12_Excelhandledaren.html, byggd från A323TG_AI-agent_mall_HB.html med mallens design och maskinläsbara instruktion (engelska, som M03 och M08). Den ger en ledtråd i taget, skriver inte färdiga formler och avslutar med "Övningen är klar. Skriv din förklaring bredvid formeln i Excel."
+- Testa agenten i Copilot med: nybörjare, stark student, student som ber om färdig formel, student som klistrar in engelsk formel.
+- Agenten innehåller inget facit (källkoden är läsbar för studenter). Facit: Stodfiler/M12_Facit_Formler.xlsx, i en modulpost som låses upp efter "markera som klar" på sida 07.
+- AI-fritt alternativ: Stodfiler/M12_Ledtrappa_formler (kursdesignen anger HTML-agent och alternativt ledtrappningsblad).
+- Sida 01 har platshållaren [TID OCH PLATS] för en frivillig stödlektion.
+- Kursdesignen anger 5 quizfrågor; quizet har 6.
+- Kursdesignen (v3.1) anger kortare moduler (cirka 20–30 minuter, färre sidor). Modulen är utbyggd till samma omfång och struktur som Block A och B. Stryk gärna sidor om tiden ska kortas.
+- Platshållare att byta i Canvas: [LÄNK …], [PDF-LÄNK], [TALMANUS-LÄNK], [QUIZLÄNK]. Ladda upp stödfiler och övningar till Canvas-filer och byt länkarna.
+- Svenska funktionsnamn (SUMMA, MEDEL, ANTAL.OMF m.fl.) är kontrollerade. Svenska namn på felvärden och menyval bör stämmas av i HB:s Excel-version.
+- All data om Byggnad B är fiktiv och genererad för kursen.
+- Föreläsningen: PowerPoint i HB-mallen med talmanuset i anteckningsfältet. Talmanus med ljudtaggar för ElevenLabs v4 i Forelasning/.

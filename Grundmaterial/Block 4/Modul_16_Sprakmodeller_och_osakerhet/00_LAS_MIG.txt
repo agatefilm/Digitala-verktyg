@@ -1,0 +1,26 @@
+MODUL 16 - SPRÅKMODELLER OCH OSÄKERHET
+A323TG Digitala verktyg · Block D · Producerad 2026-12-08
+
+DigComp 3.0: 1.2, 2.1 och 3.4
+Kursmål (kursplan A323TG): 1.3, 1.4 och 2.6
+Planerad studenttid: Cirka 65–70 minuter
+
+Canvas-sidor:
+01 Språkmodeller och osäkerhet
+02 Tokens och sannolikhet
+03 Kontext: vad modellen ser när den svarar
+04 Hallucination och verifiering
+05 Interaktiv övning: Tokenlabbet
+06 AI-intervju: LLM inifrån
+07 Föreläsning: hur en språkmodell genererar text
+08 Efteranalys: modell, metafor eller fakta?
+09 Sammanfattning och självtest
+
+REDAKTÖRSNOTERINGAR
+- Övning: Ovningar/M16_Tokenlabbet.html.
+- Agent: Agent/A323TG_M16_LLM_inifran.html (AI-intervju). Alternativ utan AI: Stodfiler/M16_Intervjuutskrift_LLM_inifran.
+- Platshållare att byta i Canvas: [LÄNK …], [PDF-LÄNK], [TALMANUS-LÄNK], [QUIZLÄNK]. Ladda upp övningar, agenter och stödfiler till Canvas-filer och byt länkarna.
+- Föreläsning: PowerPoint i HB-mallen med talmanus i anteckningsfältet, och talmanus med ljudtaggar för ElevenLabs v4 i Forelasning/.
+- Quiz: 6 frågor per modul som xlsx och QTI 1.2 (Canvas). Rätt svar är fördelat på A–D och inte systematiskt längst (se bladet Kontroll).
+- Alla case, personer och data (Byggnad B, Kim, Sam) är fiktiva.
+- DigComp 3.0 används didaktiskt. Kursmål enligt kursplanens numrering.

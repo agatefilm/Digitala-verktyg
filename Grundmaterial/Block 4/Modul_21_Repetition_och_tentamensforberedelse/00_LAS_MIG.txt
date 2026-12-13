@@ -1,0 +1,28 @@
+MODUL 21 - REPETITION OCH TENTAMENSFÖRBEREDELSE
+A323TG Digitala verktyg · Block Repetition · Producerad 2026-12-08
+
+DigComp 3.0: alla fem områden, särskilt 5.4
+Kursmål (kursplan A323TG): 1.1–1.4, 3.1 och 3.2
+Planerad studenttid: Cirka 60–90 minuter plus egen repetition
+
+Canvas-sidor:
+01 Repetition och tentamensförberedelse
+02 Kursen på en karta
+03 Vanliga missuppfattningar
+04 Övning: Missuppfattningsjakten
+05 Övningstentan
+06 AI-examinatorn
+07 Tentamen: praktisk information
+08 Så bedöms svaren
+09 Avslutning: inför tentamen
+
+REDAKTÖRSNOTERINGAR
+- Ingen föreläsning och därför ingen PPT. Kursdesignen anger ingen föreläsning för repetitionsmodulen.
+- Övning: Ovningar/M21_Missuppfattningsjakten.html.
+- Agent: Agent/A323TG_M21_AI_examinator.html (frivillig, sätter inget betyg, ingen prognos).
+- Övningstenta: Quiz/Ovningstenta_QTI.zip (QTI 1.2) och Ovningstenta_200_fragor.xlsx. Fem frågegrupper (40/30/40/50/40) som slumpar 8/6/8/10/8. Kursdesignen nämner ett diagnostiskt quiz med cirka 30 frågor och resultat per område: övningstentan ersätter det, och varje fråga börjar med [Område N]. Canvas visar inte resultat per frågegrupp automatiskt.
+- Import av QTI med flera frågegrupper i samma test är inte provad i HB:s Canvas. Kontrollera urvalsantalen efter import.
+- Sida 07: fyll i [DATUM], [TID], [LOKAL], [HJÄLPMEDEL], [BETYGSGRÄNSER] och länken till HB:s tentamensregler. Antagande: digital salstentamen i Inspera.
+- Platshållare att byta i Canvas: [LÄNK …], [PDF-LÄNK], [TALMANUS-LÄNK], [QUIZLÄNK]. Ladda upp övningar, agenter och stödfiler till Canvas-filer och byt länkarna.
+- Alla case, personer och data (Byggnad B, Kim, Sam) är fiktiva.
+- DigComp 3.0 används didaktiskt. Kursmål enligt kursplanens numrering.

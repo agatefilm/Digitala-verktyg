@@ -1,0 +1,28 @@
+MODUL 19 - INFORMATIONSSÄKERHET OCH PHISHING
+A323TG Digitala verktyg · Block E · Producerad 2026-12-08
+
+DigComp 3.0: 4.1, 4.2 och 5.1
+Kursmål (kursplan A323TG): 1.4, 2.2 och 3.1
+Planerad studenttid: Cirka 75–85 minuter
+
+Canvas-sidor:
+01 Informationssäkerhet och phishing
+02 Vad skyddas? Tre skyddsmål
+03 Konton och flerfaktorsautentisering
+04 Phishing: känn igen bedrägeriförsöket
+05 Interaktiv övning: Phishingdetektiven
+06 AI-dialog: Incidenten
+07 Föreläsning: känn igen phishing och agera efter ett klick
+08 Aktivitet: din egen säkerhetskoll
+09 Sammanfattning och självtest
+
+REDAKTÖRSNOTERINGAR
+- Övning: Ovningar/M19_Phishingdetektiven.html (klicka i mejlet, sortera meddelanden, scenarier).
+- Agent: Agent/A323TG_M19_Incidenten.html. Alternativ utan AI: Stodfiler/M19_Scenariokort_Incidenten.
+- Byt [KONTAKT IT-SUPPORT] mot HB:s aktuella kontaktväg och förankra åtgärdslistan med HB:s IT-säkerhetsfunktion. Kontaktvägen är inte verifierad.
+- Alla domäner i phishingmejlet är påhittade.
+- Platshållare att byta i Canvas: [LÄNK …], [PDF-LÄNK], [TALMANUS-LÄNK], [QUIZLÄNK]. Ladda upp övningar, agenter och stödfiler till Canvas-filer och byt länkarna.
+- Föreläsning: PowerPoint i HB-mallen med talmanus i anteckningsfältet, och talmanus med ljudtaggar för ElevenLabs v4 i Forelasning/.
+- Quiz: 6 frågor per modul som xlsx och QTI 1.2 (Canvas). Rätt svar är fördelat på A–D och inte systematiskt längst (se bladet Kontroll).
+- Alla case, personer och data (Byggnad B, Kim, Sam) är fiktiva.
+- DigComp 3.0 används didaktiskt. Kursmål enligt kursplanens numrering.

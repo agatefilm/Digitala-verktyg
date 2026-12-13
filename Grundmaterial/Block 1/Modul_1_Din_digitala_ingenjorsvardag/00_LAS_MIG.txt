@@ -1,0 +1,20 @@
+MODUL 1 - DIN DIGITALA INGENJÖRSVARDAG
+A323TG Digitala verktyg · Block A · Producerad 2026-12-08
+
+Modul: Din digitala ingenjörsvardag
+Block: A - Informationshantering och digitalt samarbete
+DigComp 3.0: 1.1 och 5.4 enligt befintlig modulstart (5.4 Identifiera kompetensbehov). Föreläsningen introducerar alla fem områden.
+Kursmål (kursplan A323TG): 1.1, 2.5 och 3.1 enligt befintlig modulstart
+Studenthandling: Självskattning och tre egna utvecklingsmål (befintlig aktivitet på sida 08).
+Planerad studenttid: cirka 50-60 minuter enligt befintlig modulstart
+
+Canvas-sidor (klistra in via HTML-vyn i Canvas):
+Canvas/: befintliga sidor 00-09 och HB Play-sidan, kopierade OFÖRÄNDRADE från projektets Canvas-mapp.
+
+REDAKTÖRSNOTERINGAR
+- Modul 1 fanns redan och har inte skrivits om. Nytt i Block 1.1: Forelasning/ (PowerPoint med 12 bilder och ElevenLabs v4-talmanus) samt Quiz/ (6 frågor).
+- FÖRSLAG 1: Sida 07 skriver ”DigComp 2.2” i ingressen men ”DigComp 3.0” i texten. Byt till 3.0.
+- FÖRSLAG 2: Sida 07 har en PDF-knapp med role="link" i stället för ett riktigt a-element. Det strider mot mallens tillgänglighetsregel.
+- FÖRSLAG 3: Sida 01 nämner ”Digital coach” i arbetsgången, men ingen sida med det namnet finns i sidlistan. Länka eller ta bort.
+- Föreläsningen följer de fyra sambanden på sida 07: programvana kontra kompetens, förklara/kontrollera/återskapa, DigComp 3.0 och kursens examination.
+- Blocknamnen i föreläsningen följer kursdesignen v3.1 (A Informationshantering och digitalt samarbete ... E Säker och ansvarsfull digitalisering).

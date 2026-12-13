@@ -1,0 +1,29 @@
+MODUL 7 - BILDER, TABELLER OCH TILLGÄNGLIGHET
+A323TG Digitala verktyg · Block B · Producerad 2026-12-08
+
+Modul: Bilder, tabeller och tillgänglighet
+Block: B - Skapa, värdera och kommunicera digitalt innehåll
+DigComp 3.0: 3.1 Utveckla digitalt innehåll (CS3.1.02 vikten av tillgängligt och inkluderande innehåll, CS3.1.11 bedöma målgruppens tillgänglighetsbehov), 3.2 Integrera och omarbeta (CS3.2.07 omvandla visuella representationer korrekt), 5.2 Identifiera behov och tekniska lösningar (CS5.2.03 tillgänglighet och hjälpmedel), 4.3 Främja välbefinnande och inkludering.
+Kursmål (kursplan A323TG): 2.3 (tillgängligt tekniskt dokument med figurer och tabeller) och 3.1 (värdera utifrån användare och tillgänglighet)
+Studenthandling: Studenten kör tillgänglighetskontrollen på en rapport med avsiktliga fel, åtgärdar minst fem brister och skriver en alt-text som förmedlar figurens poäng.
+Planerad studenttid: cirka 60-65 minuter
+Koppling: checklistan för dokumentkvalitet återanvänds i Inlämning 2.
+
+Canvas-sidor:
+01 Modulstart, 4 min
+02 Figurer och tabeller, 7 min
+03 Bildkvalitet, 6 min
+04 Tillgänglighet i tekniska dokument, 8 min
+05 Interaktiv övning: Tillgänglighetslabbet, 8-10 min
+06 Föreläsning (fem vanliga fel), 12-14 min
+07 Aktivitet: granska och åtgärda, 15-20 min
+08 Sammanfattning och självtest, 4 min + quiz 5 min
+
+REDAKTÖRSNOTERINGAR
+- Övningsfilen har sju avsiktliga brister (dokumenterade i facitrutan på sida 07): 1 saknad alt-text, 2 ljusgrå text #BFBFBF (1,8:1), 3 tabell utan markerad rubrikrad och utan tabelltext, 4 värden markerade enbart med röd text, 5 länktexten "här", 6 lågupplöst blekt diagram utan nummer/figurtext med hänvisningen "Bilden nedan", 7 Rubrik 3 direkt under Rubrik 1 (avsnittet Temperatur nätter och helger). Dokumenttitel saknas i egenskaperna.
+- Testa vilka av bristerna tillgänglighetskontrollen i aktuell Word-version flaggar och justera frågan på sida 07 vid behov. Normalt flaggas alt-text, tabellrubrik och kontrast; länktext och titel beroende på version.
+- Kontrastvärden är beräknade med WCAG-formeln för relativ luminans (Rosig #A86465 = 4,49:1, Mint #6EAEB9 = 2,49:1, Blåmussla #476D88 = 5,51:1, Norrsken #152938 = 14,93:1 mot vitt). WCAG 2.2 (W3C 2023): 4,5:1 vanlig text, 3:1 stor text (SC 1.4.3) och 3:1 grafiska objekt (SC 1.4.11).
+- Sida 04 nämner lagen om tillgänglighet till digital offentlig service (DOS-lagen) utan paragrafhänvisning. Kontrollera om HB vill länka till egen sida om digital tillgänglighet.
+- Sida 06: kursdesignen anger egen film "Fem vanliga fel i tekniska rapporter", cirka 6 minuter. PowerPoint och talmanus följer samma fem fel och kan användas som manus.
+- Funktionsnamn (Infoga beskrivning, Korsreferens, Granska > Kontrollera tillgänglighet, Markera som dekorativ) bör kontrolleras mot aktuell svensk version.
+- Inga externa bilder. Diagram genererade från de fiktiva mätdata i Modul 2:s exempelpaket.

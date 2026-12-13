@@ -1,0 +1,29 @@
+MODUL 20 - ETIK, HÅLLBARHET OCH DIGITALT ANSVAR
+A323TG Digitala verktyg · Block E · Producerad 2026-12-08
+
+DigComp 3.0: 2.3, 4.3 och 4.4
+Kursmål (kursplan A323TG): 1.4, 3.1 och 3.2
+Planerad studenttid: Cirka 70–80 minuter inklusive Checkpoint E
+
+Canvas-sidor:
+01 Etik, hållbarhet och digitalt ansvar
+02 Vem påverkas?
+03 Bias och ansvar
+04 Hållbarhet: digitaliseringens fotavtryck
+05 Övning: Konsekvenskartan
+06 Etikrådet
+07 Föreläsning: ansvarsfull digitalisering
+08 Checkpoint E
+09 Sammanfattning: Block E
+
+REDAKTÖRSNOTERINGAR
+- Övning: Ovningar/M20_Konsekvenskartan.html.
+- Agent: Agent/A323TG_M20_Etikradet.html (Kim presenterar AI-kameror i Byggnad B). Alternativ utan AI: Stodfiler/M20_Etisk_analysmall (två fiktiva case).
+- Checkpoint E: Quiz/Checkpoint_E_50_fragor.xlsx och Checkpoint_E_QTI.zip. 15 av 50, 70 %. Kursdesignen anger 12 av minst 20.
+- Siffror: IEA Energy and AI (2025), datacenter cirka 415 TWh 2024 (cirka 1,5 %), cirka 945 TWh 2030, kontrollerat via referat hos S&P Global. Global E-waste Monitor 2024: 62 miljoner ton 2022, under en fjärdedel dokumenterat återvunnet.
+- AI-förordningen: rekrytering och urval är högrisk enligt bilaga III punkt 4 (EU:s AI Act Service Desk). Tillämpningsdatum anges inte, eftersom förändringsförslag har förekommit.
+- Platshållare att byta i Canvas: [LÄNK …], [PDF-LÄNK], [TALMANUS-LÄNK], [QUIZLÄNK]. Ladda upp övningar, agenter och stödfiler till Canvas-filer och byt länkarna.
+- Föreläsning: PowerPoint i HB-mallen med talmanus i anteckningsfältet, och talmanus med ljudtaggar för ElevenLabs v4 i Forelasning/.
+- Quiz: 6 frågor per modul som xlsx och QTI 1.2 (Canvas). Rätt svar är fördelat på A–D och inte systematiskt längst (se bladet Kontroll).
+- Alla case, personer och data (Byggnad B, Kim, Sam) är fiktiva.
+- DigComp 3.0 används didaktiskt. Kursmål enligt kursplanens numrering.
