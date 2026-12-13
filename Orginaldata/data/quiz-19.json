@@ -1,0 +1,84 @@
+{
+ "modul": 19,
+ "titel": "Informationssäkerhet och phishing",
+ "fragor": [
+  {
+   "nr": 1,
+   "fraga": "Ransomware krypterar en projektmapp som synkas till molnet. Vilket skyddsmål hotas främst, och vilket skydd hjälper mest?",
+   "alternativ": {
+    "A": "Tillgänglighet. Backup som inte synkas automatiskt",
+    "B": "Riktighet. Att använda fler mappar för projektets olika delar",
+    "C": "Konfidentialitet. Ett längre och mer komplext lösenord på datorn",
+    "D": "Konfidentialitet. Kryptering av filerna"
+   },
+   "ratt": "A",
+   "feedbackRatt": "Rätt. Filerna går inte att använda, och en fristående backup återställer dem.",
+   "feedbackFel": "Fråga: läcker informationen, blir den fel eller försvinner den? Se Modul 19 sida 2."
+  },
+  {
+   "nr": 2,
+   "fraga": "Du får tre MFA-förfrågningar i mobilen sent på kvällen utan att ha försökt logga in. Vad är bäst att göra?",
+   "alternativ": {
+    "A": "Neka, byt lösenord och rapportera",
+    "B": "Godkänna en av dem så att förfrågningarna slutar komma",
+    "C": "Ignorera dem och vänta till nästa dag med att kontrollera",
+    "D": "Stänga av MFA eftersom det verkar vara fel på tjänsten"
+   },
+   "ratt": "A",
+   "feedbackRatt": "Rätt. Någon har ditt lösenord och försöker trötta ut dig.",
+   "feedbackFel": "Se Modul 19 sida 3 om MFA-trötthet."
+  },
+  {
+   "nr": 3,
+   "fraga": "Ett välskrivet mejl från ”Ekonomi” ber dig uppdatera bankuppgifter via en länk före fredag. Vilket är det bästa sättet att kontrollera mejlet?",
+   "alternativ": {
+    "A": "Svara på mejlet och fråga om det verkligen är äkta",
+    "B": "Kontakta ekonomi via en kontaktväg du själv tar fram",
+    "C": "Kontrollera att mejlet saknar stavfel och har rätt logotyp",
+    "D": "Klicka på länken och se om sidan ser officiell ut"
+   },
+   "ratt": "B",
+   "feedbackRatt": "Rätt. Gå runt meddelandet. Stavning och logotyp går att förfalska.",
+   "feedbackFel": "Se Modul 19 sida 4."
+  },
+  {
+   "nr": 4,
+   "fraga": "Sam har loggat in på en falsk sida och godkänt MFA-förfrågan. Vilket påstående stämmer bäst?",
+   "alternativ": {
+    "A": "Eftersom MFA användes är kontot fortfarande skyddat",
+    "B": "Det räcker att byta lösenord nästa gång Sam loggar in",
+    "C": "Det räcker att radera mejlet så att ingen annan klickar",
+    "D": "Lösenordsbyte räcker inte, angriparen kan ha en aktiv session"
+   },
+   "ratt": "D",
+   "feedbackRatt": "Rätt. Sessioner ska loggas ut, kontot granskas och IT-supporten kontaktas.",
+   "feedbackFel": "Se Modul 19 sida 6 och agenten Incidenten."
+  },
+  {
+   "nr": 5,
+   "fraga": "Varför är det riskabelt att använda samma lösenord på flera tjänster?",
+   "alternativ": {
+    "A": "Det gör lösenordet lättare för datorn att knäcka",
+    "B": "Det bryter mot alla tjänsters villkor",
+    "C": "Om en tjänst läcker kan lösenordet testas på andra",
+    "D": "Tjänsterna kan se varandras lösenord"
+   },
+   "ratt": "C",
+   "feedbackRatt": "Rätt. Unika lösenord gör att en läcka stannar där den hände.",
+   "feedbackFel": "Se Modul 19 sida 3."
+  },
+  {
+   "nr": 6,
+   "fraga": "Du har klickat på en länk i ett misstänkt mejl och skrivit in ditt lösenord. Vilken ordning är bäst?",
+   "alternativ": {
+    "A": "Radera mejlet, vänta och se, kontakta IT om något händer",
+    "B": "Byt lösenord, kontakta IT, granska sedan kontot med IT",
+    "C": "Varna alla kontakter från ditt konto, byt sedan lösenord",
+    "D": "Kontakta avsändaren och fråga om mejlet var äkta"
+   },
+   "ratt": "B",
+   "feedbackRatt": "Rätt. Begränsa, rapportera, återställ.",
+   "feedbackFel": "Se Modul 19 sida 6."
+  }
+ ]
+}

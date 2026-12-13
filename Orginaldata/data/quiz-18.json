@@ -1,0 +1,84 @@
+{
+ "modul": 18,
+ "titel": "AI som lärandeverktyg",
+ "fragor": [
+  {
+   "nr": 1,
+   "fraga": "En student förbereder sig inför tentamen genom att läsa om sina sammanfattningar tre gånger kvällen före. Vilken förändring ger troligen mest bestående kunskap?",
+   "alternativ": {
+    "A": "Läsa sammanfattningarna fem gånger i stället för tre",
+    "B": "Tre kortare pass under två veckor med självtest",
+    "C": "Låta AI skriva en ännu kortare sammanfattning att läsa",
+    "D": "Stryka under de viktigaste orden i sammanfattningarna"
+   },
+   "ratt": "B",
+   "feedbackRatt": "Rätt. Återkallning och spacing ger mer bestående kunskap än omläsning.",
+   "feedbackFel": "Jämför passiva och aktiva strategier. Se Modul 18 sida 2."
+  },
+  {
+   "nr": 2,
+   "fraga": "Vilket uppdrag till en AI-tjänst stödjer bäst lärande inför tentamen?",
+   "alternativ": {
+    "A": "”Ställ fem frågor om källkritik, en i taget, och vänta på mitt svar.”",
+    "B": "”Förklara allt jag behöver kunna, så att jag slipper läsa modulen.”",
+    "C": "”Skriv en sammanfattning av allt om källkritik som jag kan läsa.”",
+    "D": "”Vad är svaren på quizfrågorna i Modul 9?”"
+   },
+   "ratt": "A",
+   "feedbackRatt": "Rätt. AI som quizpartner kräver att du plockar fram kunskapen själv.",
+   "feedbackFel": "Låt AI fråga, inte svara. Se Modul 18 sida 3."
+  },
+  {
+   "nr": 3,
+   "fraga": "Varför känns omläsning ofta effektiv trots att den ger mindre bestående kunskap?",
+   "alternativ": {
+    "A": "Igenkänning förväxlas med att kunna plocka fram",
+    "B": "Hjärnan lagrar text bättre när den läses flera gånger i rad utan avbrott",
+    "C": "Den ger samma effekt som återkallning",
+    "D": "Omläsning är effektiv om den görs snabbt"
+   },
+   "ratt": "A",
+   "feedbackRatt": "Rätt. Igenkänning är lättare än återkallning, vilket ger en illusion av att kunna.",
+   "feedbackFel": "Se Modul 18 sida 2."
+  },
+  {
+   "nr": 4,
+   "fraga": "En student ber AI förklara Modul 12 och förklaringen säger emot kursmaterialet om hur $ fungerar. Vad bör studenten göra?",
+   "alternativ": {
+    "A": "Gå på AI-förklaringen, eftersom den är nyare än kursmaterialet",
+    "B": "Gå på kursmaterialet och testa i Excel",
+    "C": "Be AI:n själv avgöra vilken förklaring som är rätt",
+    "D": "Strunta i båda och gissa på tentan"
+   },
+   "ratt": "B",
+   "feedbackRatt": "Rätt. Kontrollera mot kursmaterialet och pröva själv. AI-förklaringar kan innehålla fel.",
+   "feedbackFel": "Se Modul 18 sida 3 och 5."
+  },
+  {
+   "nr": 5,
+   "fraga": "Vad innebär självförklaring som studiestrategi?",
+   "alternativ": {
+    "A": "Att läsa lärarens förklaringar högt",
+    "B": "Att skriva av definitionerna ordagrant",
+    "C": "Att förklara varför och hur något fungerar med egna ord",
+    "D": "Att be AI förklara texten"
+   },
+   "ratt": "C",
+   "feedbackRatt": "Rätt. Egna förklaringar binder ihop det nya med det du redan kan.",
+   "feedbackFel": "Se Modul 18 sida 2."
+  },
+  {
+   "nr": 6,
+   "fraga": "Studieteknikscoachen avslutar med en plan. Varför är det viktigt att studenten själv formulerar planen?",
+   "alternativ": {
+    "A": "För att agenten saknar funktioner för att skriva planer",
+    "B": "För att planen ska lämnas in och bedömas av läraren",
+    "C": "För att AI-planer alltid är felaktiga",
+    "D": "Planen blir realistisk och studenten äger den"
+   },
+   "ratt": "D",
+   "feedbackRatt": "Rätt. Planen ska passa studentens tid och mål. Agenten stödjer, studenten bestämmer.",
+   "feedbackFel": "Se Modul 18 sida 4 och 5."
+  }
+ ]
+}
