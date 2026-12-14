@@ -5,27 +5,27 @@
     "ar": "HT 2027",
     "hp": "4,5 hp",
     "bas_url": "",
-    "kronox": ""
+    "kronox": "https://schema.hb.se/setup/jsp/Schema.jsp?sprak=SV&sokMedAND=false&intervallAntal=6&startDatum=idag&intervallTyp=m&resurser=s.MHJO"
   },
   "canvas": {
-    "start": "",
-    "inlamning_1": "",
-    "inlamning_2": "",
-    "inlamning_3": "",
-    "ovningstenta": "",
-    "checkpoint_a": "",
-    "checkpoint_b": "",
-    "checkpoint_c": "",
-    "checkpoint_d": ""
+    "start": "https://hb.instructure.com/courses/10705",
+    "inlamning_1": "https://hb.instructure.com/courses/10705/assignments/55744/edit?quiz_lti=true",
+    "inlamning_2": "https://hb.instructure.com/courses/10705/assignments/55745/edit?quiz_lti=true",
+    "inlamning_3": "https://hb.instructure.com/courses/10705/assignments/55744/edit?quiz_lti=true",
+    "ovningstenta": "https://hb.instructure.com/courses/10705/quizzes/9839",
+    "checkpoint_a": "https://hb.instructure.com/courses/10705/quizzes/9834",
+    "checkpoint_b": "https://hb.instructure.com/courses/10705/quizzes/9838",
+    "checkpoint_c": "https://hb.instructure.com/courses/10705/quizzes/9842",
+    "checkpoint_d": "https://hb.instructure.com/courses/10705/quizzes/9828"
   },
   "hb_play": {
     "modul-1": {
-      "url": "",
-      "titel": ""
+      "url": "https://api.kaltura.nordu.net/p/330/embedPlaykitJs/uiconf_id/23454528?iframeembed=true&amp;entry_id=0_d4swox5f&amp;config%5Bprovider%5D=%7B%22widgetId%22%3A%220_2kbte3s4%22%7D&amp;config%5Bplayback%5D=%7B%22startTime%22%3A0%7D",
+      "titel": "Föreläsnig 1: Digital kompetens i praktiken"
     },
     "modul-2": {
-      "url": "",
-      "titel": ""
+      "url": "https://api.kaltura.nordu.net/p/330/embedPlaykitJs/uiconf_id/23454528?iframeembed=true&amp;entry_id=0_e2zeihpz&amp;config%5Bprovider%5D=%7B%22widgetId%22%3A%220_kkdgffzn%22%7D&amp;config%5Bplayback%5D=%7B%22startTime%22%3A0%7D",
+      "titel": "Modul 3 - Strukturera information"
     },
     "modul-3": {
       "url": "",
