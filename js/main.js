@@ -85,6 +85,106 @@
     return n;
   }
 
+  /* ---------- Progressionkod: 21 quiz-tillstånd som EN 6-teckens kod (js/progress-code.js) ---------- */
+  function progressCodec() { return window.A323TG_PROGRESS || null; }
+  function isStartPage() {
+    if (!/index\.html$/.test(location.pathname)) return false;
+    var pageDir = location.pathname.replace(/[^/]*$/, "");
+    var rootDir = new URL(BASE, location.href).pathname;
+    return pageDir === rootDir;
+  }
+  function quizTotalFor(num) { return num === 21 ? 16 : 6; }
+  function statesFromStore() {
+    var s = [];
+    for (var i = 1; i <= 21; i++) {
+      var q = store.quiz[i];
+      s.push(!q ? 0 : (quizPassed(q) ? 1 : 2));
+    }
+    return s;
+  }
+  function applyStates(states) {
+    for (var i = 0; i < 21; i++) {
+      var num = i + 1;
+      var t = quizTotalFor(num);
+      if (states[i] === 0) delete store.quiz[num];
+      else if (states[i] === 1) store.quiz[num] = { score: t, total: t, ts: Date.now(), ok: true };
+      else store.quiz[num] = { score: 0, total: t, ts: Date.now(), ok: false };
+    }
+    store.lastTs = Date.now();
+    saveStore();
+  }
+  function refreshProgressUI() {
+    topChip();
+    indexExtras();
+    blockExtras();
+  }
+  /* Om URL:en har en hash #KOD (6 tecken) på startsidan: avkoda och använd tillståndet */
+  function applyHashCode() {
+    var PC = progressCodec();
+    if (!PC || !isStartPage()) return;
+    var h = location.hash || "";
+    if (!/^#[A-Za-z0-9\-_]{6}$/.test(h)) return;
+    var st = PC.decode(h.slice(1));
+    if (!st) return;
+    applyStates(st);
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+    refreshProgressUI();
+  }
+  /* Textruta i headern på startsidan: visar aktuell kod, Enter/ändring applicerar en ny kod */
+  function codeBox() {
+    var PC = progressCodec();
+    if (!PC || !isStartPage()) return null;
+    var box = document.createElement("span");
+    box.className = "codebox";
+    var lab = document.createElement("span");
+    lab.className = "codelabel";
+    lab.textContent = "Kod";
+    box.appendChild(lab);
+    var inp = document.createElement("input");
+    inp.className = "codeinput";
+    inp.type = "text";
+    inp.value = PC.encode(statesFromStore());
+    inp.setAttribute("spellcheck", "false");
+    inp.setAttribute("autocomplete", "off");
+    inp.setAttribute("aria-label", "Progressionkod, 6 tecken. Skriv in en kod och tryck Enter för att återställa framsteg.");
+    inp.title = "Din progression som 6 tecken. Kopiera koden till en annan enhet, eller skriv in en kod här för att återställa framsteg.";
+    function flash(ok) {
+      box.classList.remove("ok", "err");
+      void box.offsetWidth;
+      box.classList.add(ok ? "ok" : "err");
+      setTimeout(function () { box.classList.remove("ok", "err"); }, 1200);
+    }
+    function apply() {
+      var st = PC.decode(inp.value);
+      if (st) {
+        applyStates(st);
+        refreshProgressUI(); /* bygger om chipen, denna ruta visar då den nya koden */
+      } else {
+        inp.value = PC.encode(statesFromStore());
+        flash(false);
+      }
+    }
+    inp.addEventListener("change", apply);
+    inp.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { e.preventDefault(); apply(); }
+      e.stopPropagation();
+    });
+    box.appendChild(inp);
+    var cp = document.createElement("button");
+    cp.type = "button";
+    cp.className = "codecopy";
+    cp.textContent = "Kopiera";
+    cp.title = "Kopiera progressionkoden (t.ex. till en annan enhet)";
+    cp.addEventListener("click", function () {
+      var v = inp.value;
+      var done = function () { cp.textContent = "Kopierad ✓"; setTimeout(function () { cp.textContent = "Kopiera"; }, 1200); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(v).then(done, done);
+      else { inp.focus(); inp.select(); try { document.execCommand("copy"); } catch (e2) {} done(); }
+    });
+    box.appendChild(cp);
+    return box;
+  }
+
   /* ---------- Quiz: CTA längst ner på modulens sammanfattningssida ---------- */
   function initQuizCTA() {
     var file = location.pathname.split("/").pop();
@@ -271,6 +371,11 @@
     } else if (modulesData) {
       chip.appendChild(document.createTextNode("Alla 21 quiz klara ✓"));
     }
+    var cb = codeBox();
+    if (cb) {
+      chip.appendChild(document.createTextNode(" · "));
+      chip.appendChild(cb);
+    }
     header.appendChild(chip);
   }
   function indexExtras() {
@@ -288,6 +393,8 @@
       var klarI = mods2.filter(function (m) { return quizPassed(store.quiz[m.num]); }).length;
       var body = s.children[1];
       if (!body) continue;
+      var oldProg = body.querySelectorAll(".secprog");
+      for (var oi = 0; oi < oldProg.length; oi++) oldProg[oi].remove();
       var d = document.createElement("div");
       d.className = "secprog";
       var pct2 = Math.round(klarI / mods2.length * 100);
@@ -311,6 +418,8 @@
           liEl.appendChild(ql);
         }
         if (mod.num <= 21 && ql) {
+          liEl.classList.remove("done", "fel");
+          ql.classList.remove("done", "fel");
           var qr = store.quiz[mod.num];
           if (quizPassed(qr)) {
             liEl.classList.add("done");
@@ -340,6 +449,8 @@
       var mod = null;
       modulesData.moduler.forEach(function (m) { if (href.indexOf("/" + m.slug + "/") !== -1) mod = m; });
       if (!mod) continue;
+      card.classList.remove("klar", "fel");
+      ql.classList.remove("done", "fel");
       var qr = store.quiz[mod.num];
       if (quizPassed(qr)) {
         card.classList.add("klar");
@@ -349,6 +460,8 @@
         card.classList.add("fel");
         ql.classList.add("fel");
         ql.textContent = "Quiz ✗";
+      } else {
+        ql.textContent = "Quiz";
       }
     }
   }
@@ -371,13 +484,14 @@
     store = loadStore();
     cleanup();
     recordVisit();
+    applyHashCode();
     topChip();
     initQuizCTA();
     initAgentDownloads();
     footerLinks();
-    document.addEventListener("a323tg:quizdone", function () { store = loadStore(); topChip(); });
-    window.addEventListener("pageshow", function () { store = loadStore(); topChip(); });
-    window.addEventListener("focus", function () { store = loadStore(); topChip(); });
+    document.addEventListener("a323tg:quizdone", function () { store = loadStore(); refreshProgressUI(); });
+    window.addEventListener("pageshow", function () { store = loadStore(); refreshProgressUI(); });
+    window.addEventListener("focus", function () { store = loadStore(); refreshProgressUI(); });
     Promise.all([loadJSON(BASE + "config.json"), loadJSON(BASE + "data/modules.json")]).then(function (res) {
       var tasks = [];
       if (!res[0]) tasks.push(loadScriptOnce(BASE + "data/config.js").then(function () { res[0] = window.A323TG_CONFIG || null; }));

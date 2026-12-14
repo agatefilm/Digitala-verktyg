@@ -236,8 +236,18 @@ ul.checks li.no:before{content:"✗";color:var(--rosig)}
   .homehero{padding:30px 24px}
   .hero{padding:34px 0 38px}
   .filelist{columns:1}
-  /* Header (sticky toppbar med varumärke + statuschip) döljs i mobiläge */
+  /* Header döljs i mobiläge, utom på startsidan (body.start) där progressionkoden ska synas */
   .site-top{display:none}
+  body.start .site-top{display:block}
+  body.start .site-top .wrap{min-height:0;padding:5px 12px;gap:8px}
+  body.start .site-top .brand{font-size:.72rem}
+  body.start .profilechip{white-space:normal;font-size:11px;padding:3px 9px;gap:6px;border-radius:12px}
+  body.start .chipbar{width:56px;height:6px}
+  body.start .profilechip .btn.small{font-size:11px;padding:3px 8px}
+  body.start .codebox{gap:4px}
+  body.start .codelabel{display:none}
+  body.start .codeinput{width:96px;font-size:16px;padding:3px 5px}
+  body.start .codecopy{font-size:11px;padding:3px 7px}
   .pagewrap{padding:6px 16px 22px;margin:16px auto 10px}
   .homehero{flex-direction:column;text-align:center;gap:18px;padding:30px 20px}
   .homehero .logo{flex:none}
@@ -355,6 +365,16 @@ ul.checks li.no:before{content:"✗";color:var(--risk)}
 .profilechip{margin-left:auto;display:inline-flex;align-items:center;gap:8px;font-size:.82rem;color:#fff;flex-wrap:wrap}
 .profilechip input{padding:5px 9px;border-radius:8px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff}
 .profilechip input::placeholder{color:rgba(255,255,255,.65)}
+/* Progressionkod: textruta + kopiera-knapp i headerns statuschip (startsidan) */
+.codebox{display:inline-flex;align-items:center;gap:5px}
+.codelabel{font-size:.72rem;opacity:.85}
+.codeinput{width:96px;padding:4px 7px;border-radius:7px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.16);color:#fff;font-family:Consolas,Menlo,monospace;font-size:.8rem;letter-spacing:.14em;text-align:center;text-transform:uppercase}
+.codeinput:focus{outline:2px solid var(--morgonsol);background:rgba(255,255,255,.28)}
+.codecopy{font:inherit;font-size:.72rem;padding:4px 9px;border-radius:7px;border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;cursor:pointer}
+.codecopy:hover{background:rgba(255,255,255,.22)}
+.codebox.ok .codeinput{border-color:var(--knoppa);background:#fff;color:var(--norrsken);font-weight:bold}
+.codebox.err .codeinput{border-color:var(--risk);background:var(--fel-bakgrund);color:var(--risk);animation:codeshake .3s}
+@keyframes codeshake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
 a.visited::after{content:" \2713";color:var(--kontroll);font-weight:bold}
 a.klarlink{color:var(--kontroll);font-weight:bold}
 .pagenav a.visited{background:var(--ok-bakgrund);border-color:var(--kontroll);color:var(--kontroll);font-weight:bold}
