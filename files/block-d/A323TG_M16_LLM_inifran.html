@@ -85,6 +85,11 @@ footer{background:var(--norrsken);color:rgba(255,255,255,.78);padding:24px 0;fon
 @media(max-width:760px){.grid,.knowledge-grid{grid-template-columns:1fr}.knowledge{grid-column:auto}.hero{padding:42px 0}.meta{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{.topbar,footer{background:#fff;color:#000}.hero{background:#fff;color:#000;padding:25px 0}.hero:before,.hero:after{display:none}.lead{color:#333}.card{box-shadow:none;break-inside:avoid}.badge{color:#000;border-color:#555}}
+/* Tillbakarad till kurswebbplatsen */
+.backbar{background:#F7E2AA;color:#152938;font-size:.9rem;font-family:Arial,Helvetica,sans-serif}
+.backbar .wrap{padding:8px 0}
+.backbar a{color:#152938;font-weight:700;text-decoration:none}
+.backbar a:hover,.backbar a:focus-visible{text-decoration:underline}
 </style>
 
 <!-- ================================================================
@@ -156,6 +161,7 @@ footer{background:var(--norrsken);color:rgba(255,255,255,.78);padding:24px 0;fon
 </script>
 </head>
 <body>
+<div class="backbar"><div class="wrap"><a href="../../block-d/modul-16-sprakmodeller-och-osakerhet/06_ai_intervju_llm_inifran.html">&larr; Tillbaka till kursen</a></div></div>
 <a class="screenreader" href="#innehall">Hoppa till innehållet</a>
 <div class="topbar"><div class="wrap topbar-inner"><div class="wordmark">Högskolan i Borås</div><div class="course">A323TG Digitala verktyg · Modul 16 · Språkmodeller och osäkerhet</div></div></div>
 <header class="hero"><div class="wrap"><div class="eyebrow">AI-intervju · Språkmodeller · DigComp 1.2 och 2.1</div><h1>LLM inifrån</h1><p class="lead">Intervjua en språkmodell om hur språkmodeller fungerar. Den förklarar tokens, sannolikhet, kontext och hallucination, och säger till när den använder en metafor eller påstår något om sig själv som den inte säkert kan veta.</p><div class="badges"><span class="badge">⏱ 12–15 minuter</span><span class="badge">DigComp 1.2 Värdera information</span><span class="badge">Kursmål 1.3, 1.4 och 2.6</span><span class="badge">Ingen inlämning av chattlogg</span></div></div></header>
@@ -274,7 +280,7 @@ window.__A323TG_AGENT_TEMPLATE__ = Object.freeze({
   getConfig(){return JSON.parse(document.getElementById(this.configElementId).textContent);}
 });
 </script>
-<script src="../../js/main.js?v=20261228" defer></script></body>
+<script src="../../js/main.js?v=20261230" defer></script></body>
 </html>
 
 

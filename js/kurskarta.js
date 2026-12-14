@@ -1,12 +1,15 @@
-/* A323TG Digitala verktyg - kurskarta.html: renderar kursflödet från data/modules.json och markerar progression från a323tg:v2. */
+/* Kursmall: kurskarta.html renderar kursflödet från data/modules.json och markerar progression (samma nyckel som js/main.js).
+   Blockets färg tas från "farg" i modules.json, annars från profilpaletten i tur och ordning. */
 (function () {
   "use strict";
-  var KEY = "a323tg:v2";
   var NINETY = 90 * 24 * 3600 * 1000;
   var scriptSrc = ((document.currentScript && document.currentScript.src) || "").split("?")[0].split("#")[0];
   var BASE = /js\/kurskarta\.js$/.test(scriptSrc) ? scriptSrc.replace(/js\/kurskarta\.js$/, "") : scriptSrc.replace(/[^/]*$/, "");
-  var VER = "20261228";
-  var BLOCKCOLOR = { "block-a": "#6EAEB9", "block-b": "#476D88", "block-c": "#DFBB62", "block-d": "#A86465", "repetition": "#9FB07C" };
+  var ROOTPATH = (function () { try { return new URL(BASE, location.href).pathname; } catch (e) { return "/"; } })();
+  var KEY = "kurs:" + ROOTPATH + ":v2";
+  var VER = "20261230";
+  var PALETTE = ["#6EAEB9", "#476D88", "#DFBB62", "#A86465", "#9FB07C", "#CF8255", "#836344", "#D9A899"];
+  function passed(q) { return !!q && (q.ok === true || (q.ok !== false && q.score === q.total)); }
 
   function loadStore() {
     try {
@@ -22,7 +25,7 @@
         return new Promise(function (resolve) {
           var s = document.createElement("script");
           s.src = BASE + "data/modules.js?v=" + VER;
-          s.onload = function () { resolve(window.A323TG_MODULES || null); };
+          s.onload = function () { resolve(window.KURS_MODULES || null); };
           s.onerror = function () { resolve(null); };
           document.head.appendChild(s);
         });
@@ -36,10 +39,11 @@
     var flow = document.getElementById("karta-flow");
     if (!status || !flow || !data || !data.moduler || !data.block) return;
     var quiz = loadStore().quiz || {};
-    var mods = data.moduler.filter(function (m) { return m.num <= 21; });
-    var done = mods.filter(function (m) { return !!quiz[m.num]; }).length;
+    var mods = data.moduler.filter(function (m) { return m.fragor !== 0; }).slice().sort(function (a, b) { return a.num - b.num; });
+    if (!mods.length) return;
+    var done = mods.filter(function (m) { return passed(quiz[m.num]); }).length;
     var next = null;
-    mods.forEach(function (m) { if (!quiz[m.num] && !next) next = m; });
+    mods.forEach(function (m) { if (!passed(quiz[m.num]) && !next) next = m; });
 
     /* Statusruta överst */
     status.innerHTML = "";
@@ -69,15 +73,15 @@
 
     /* Flöde av block */
     flow.innerHTML = "";
-    data.block.forEach(function (b) {
+    data.block.forEach(function (b, bi) {
       var bmods = mods.filter(function (m) { return m.block === b.id; });
       if (!bmods.length) return;
-      var bdone = bmods.filter(function (m) { return !!quiz[m.num]; }).length;
+      var bdone = bmods.filter(function (m) { return passed(quiz[m.num]); }).length;
       var allDone = bdone === bmods.length;
       var isNextBlock = next && next.block === b.id;
       var card = document.createElement("section");
       card.className = "kblock" + (allDone ? " doneall" : "") + (isNextBlock && !allDone ? " nextblock" : "");
-      card.style.borderTopColor = BLOCKCOLOR[b.id] || "#476D88";
+      card.style.borderTopColor = b.farg || PALETTE[bi % PALETTE.length];
       var head = document.createElement("div");
       head.className = "kblock-head";
       var left = document.createElement("div");
@@ -98,7 +102,7 @@
       var wrap = document.createElement("div");
       wrap.className = "kmods";
       bmods.forEach(function (m) {
-        var doneM = !!quiz[m.num];
+        var doneM = passed(quiz[m.num]);
         var isNext = next && next.num === m.num;
         var chip = document.createElement("a");
         chip.className = "kmod" + (doneM ? " done" : "") + (isNext ? " next" : "");
@@ -115,7 +119,7 @@
   function update() {
     loadModules().then(render);
   }
-  document.addEventListener("a323tg:quizdone", update);
+  document.addEventListener("kurs:quizdone", update);
   window.addEventListener("pageshow", update);
   window.addEventListener("focus", update);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", update);

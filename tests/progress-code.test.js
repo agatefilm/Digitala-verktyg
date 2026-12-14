@@ -43,6 +43,16 @@ assert.strictEqual(PC.decode("______"), null, "N = 64^6-1 >= 3^21 avvisas");
 assert.strictEqual(PC.decode(null), null, "null avvisas");
 assert.strictEqual(PC.decode(123), null, "icke-sträng avvisas");
 
+/* Andra antal moduler (kursmall) */
+assert.strictEqual(PC.lengthFor(21), 6, "21 moduler ger 6 tecken");
+assert.strictEqual(PC.lengthFor(5), 2, "5 moduler ger 2 tecken");
+assert.strictEqual(PC.lengthFor(30), 8, "30 moduler ger 8 tecken");
+var fem = [1, 0, 2, 1, 1];
+assert.deepStrictEqual(PC.decode(PC.encode(fem), 5), fem, "roundtrip 5 moduler");
+var trettio = []; for (var t = 0; t < 30; t++) trettio.push(t % 3);
+assert.deepStrictEqual(PC.decode(PC.encode(trettio), 30), trettio, "roundtrip 30 moduler");
+assert.strictEqual(PC.decode(PC.encode(fem), 21), null, "fel antal moduler ger fel längd");
+
 /* Gränsvärde: största giltiga N = 3^21 - 1 = alla tillstånd 2 */
 assert.strictEqual(PC.decode("JvfFKy").length, 21, "decode ger 21 tillstånd");
 

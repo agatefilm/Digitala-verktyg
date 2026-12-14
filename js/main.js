@@ -1,11 +1,14 @@
-/* A323TG Digitala verktyg - interaktivt lager: config, lokal progression, quiz, videor, Canvas-länkar, agentnedladdning. */
+/* Kursmall: interaktivt lager för en statisk kurswebbplats.
+   Läser config.json (kursinfo, Canvas-länkar, video, progression) och data/modules.json (block och moduler).
+   Inget i filen är kursspecifikt: antal moduler, antal frågor, godkändgräns och lagringsnyckel kommer från data. */
 (function () {
   "use strict";
   var scriptSrc = ((document.currentScript && document.currentScript.src) || "").split("?")[0].split("#")[0];
   var BASE = /js\/main\.js$/.test(scriptSrc) ? scriptSrc.replace(/js\/main\.js$/, "") : scriptSrc.replace(/[^/]*$/, "");
-  var VER = "20261228";
-  var KEY = "a323tg:v2";
-  var OLDKEY = "a323tg:v1";
+  var VER = "20261230";
+  /* Lagringsnyckeln bygger på sajtens rotmapp, så två kurser på samma domän (t.ex. två GitHub Pages-repon) aldrig delar progression. */
+  var ROOTPATH = (function () { try { return new URL(BASE, location.href).pathname; } catch (e) { return "/"; } })();
+  var KEY = "kurs:" + ROOTPATH + ":v2";
   var NINETY_DAYS = 90 * 24 * 3600 * 1000;
   var config = {};
   var modulesData = null;
@@ -28,17 +31,28 @@
     try {
       var raw = localStorage.getItem(KEY);
       if (raw) return Object.assign(emptyStore(), JSON.parse(raw));
-      var old = JSON.parse(localStorage.getItem(OLDKEY) || "null");
-      if (old && old.users && old.current && old.users[old.current]) {
-        var u = old.users[old.current];
-        var s = emptyStore();
-        s.visited = u.visited || {}; s.quiz = u.quiz || {}; s.lastPage = u.lastPage || null; s.lastTs = u.lastTs || 0;
-        return s;
-      }
     } catch (e) {}
     return emptyStore();
   }
   function saveStore() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+  /* Flytta progression från en äldre nyckel (config.progression.tidigare_nyckel) en gång */
+  function migrateOldKey() {
+    var old = config.progression && config.progression.tidigare_nyckel;
+    if (!old || old === KEY) return false;
+    try {
+      if (localStorage.getItem(KEY + ":migrerad")) return false;
+      localStorage.setItem(KEY + ":migrerad", "1");
+      var raw = localStorage.getItem(old);
+      if (!raw) return false;
+      var o = JSON.parse(raw);
+      if (!o || !o.quiz) return false;
+      Object.keys(o.quiz).forEach(function (k) { if (!store.quiz[k]) store.quiz[k] = o.quiz[k]; });
+      Object.keys(o.visited || {}).forEach(function (k) { if (!store.visited[k]) store.visited[k] = o.visited[k]; });
+      store.lastTs = Math.max(store.lastTs || 0, o.lastTs || 0);
+      saveStore();
+      return true;
+    } catch (e) { return false; }
+  }
   function cleanup() {
     var now = Date.now();
     if (store.lastTs && now - store.lastTs > NINETY_DAYS) {
@@ -54,26 +68,30 @@
     store.lastTs = Date.now();
     saveStore();
   }
-  function markVisitedLinks() {
-    var links = document.querySelectorAll("a[href]");
-    for (var i = 0; i < links.length; i++) {
-      var a = links[i], h = a.getAttribute("href");
-      if (!h || h.charAt(0) === "#" || /^(https?:|mailto:)/i.test(h)) continue;
-      var url;
-      try { url = new URL(h, location.href); } catch (e) { continue; }
-      if (store.visited[url.pathname]) a.classList.add("visited");
-    }
-  }
   function moduleNumberFromTitle() {
     var m = /^Modul (\d+)/.exec(document.title || "");
     return m ? parseInt(m[1], 10) : null;
   }
-  function moduleDir(mod) {
-    return "/" + mod.block + "/" + mod.slug + "/";
-  }
   function moduleStart(mod) {
     return BASE + mod.block + "/" + mod.slug + "/01_modulstart.html";
   }
+  /* Moduler som har ett modulquiz (fragor saknas = 6, fragor 0 = inget quiz), sorterade på nummer */
+  function quizMods() {
+    if (!modulesData || !modulesData.moduler) return [];
+    return modulesData.moduler.filter(function (m) { return m.fragor !== 0; }).slice().sort(function (a, b) { return a.num - b.num; });
+  }
+  function modByNum(num) {
+    var r = null;
+    quizMods().forEach(function (m) { if (m.num === num) r = m; });
+    return r;
+  }
+  function quizTotalFor(num) { var m = modByNum(num); return (m && m.fragor) || 6; }
+  function quizWord(num) { var m = modByNum(num); return (m && m.fragor_etikett) || "frågor"; }
+  function passPercent() {
+    var p = config.progression && Number(config.progression.quiz_godkand_procent);
+    return p > 0 && p <= 100 ? p : 100;
+  }
+  function passText() { return passPercent() >= 100 ? "alla rätt" : "minst " + passPercent() + " % rätt"; }
   function quizPassed(q) {
     if (!q) return false;
     if (q.ok === true) return true;
@@ -81,36 +99,32 @@
     return q.score === q.total;
   }
   function quizDoneCount() {
-    var n = 0;
-    Object.keys(store.quiz).forEach(function (k) { if (quizPassed(store.quiz[k])) n++; });
+    var mods = quizMods(), n = 0;
+    if (!mods.length) { Object.keys(store.quiz).forEach(function (k) { if (quizPassed(store.quiz[k])) n++; }); return n; }
+    mods.forEach(function (m) { if (quizPassed(store.quiz[m.num])) n++; });
     return n;
   }
 
-  /* ---------- Progressionkod: 21 quiz-tillstånd som EN 6-teckens kod (js/progress-code.js) ---------- */
-  function progressCodec() { return window.A323TG_PROGRESS || null; }
+  /* ---------- Progressionskod: alla quiz-tillstånd som en kort kod (js/progress-code.js) ---------- */
+  function progressCodec() { return window.KURS_PROGRESS || null; }
   function isStartPage() {
-    if (!/index\.html$/.test(location.pathname)) return false;
+    if (!/(^|\/)(index\.html)?$/.test(location.pathname)) return false;
     var pageDir = location.pathname.replace(/[^/]*$/, "");
-    var rootDir = new URL(BASE, location.href).pathname;
-    return pageDir === rootDir;
+    return pageDir === ROOTPATH;
   }
-  function quizTotalFor(num) { return num === 21 ? 16 : 6; }
   function statesFromStore() {
-    var s = [];
-    for (var i = 1; i <= 21; i++) {
-      var q = store.quiz[i];
-      s.push(!q ? 0 : (quizPassed(q) ? 1 : 2));
-    }
-    return s;
+    return quizMods().map(function (m) {
+      var q = store.quiz[m.num];
+      return !q ? 0 : (quizPassed(q) ? 1 : 2);
+    });
   }
   function applyStates(states) {
-    for (var i = 0; i < 21; i++) {
-      var num = i + 1;
-      var t = quizTotalFor(num);
-      if (states[i] === 0) delete store.quiz[num];
-      else if (states[i] === 1) store.quiz[num] = { score: t, total: t, ts: Date.now(), ok: true };
-      else store.quiz[num] = { score: 0, total: t, ts: Date.now(), ok: false };
-    }
+    quizMods().forEach(function (m, i) {
+      var t = quizTotalFor(m.num);
+      if (states[i] === 0) delete store.quiz[m.num];
+      else if (states[i] === 1) store.quiz[m.num] = { score: t, total: t, ts: Date.now(), ok: true };
+      else store.quiz[m.num] = { score: 0, total: t, ts: Date.now(), ok: false };
+    });
     store.lastTs = Date.now();
     saveStore();
   }
@@ -119,13 +133,13 @@
     indexExtras();
     blockExtras();
   }
-  /* Om URL:en har en hash #KOD (6 tecken) på startsidan: avkoda och använd tillståndet */
+  /* Om URL:en på startsidan har en hash #KOD: avkoda och använd tillståndet */
   function applyHashCode() {
     var PC = progressCodec();
-    if (!PC || !isStartPage()) return;
-    var h = location.hash || "";
-    if (!/^#[A-Za-z0-9\-_]{6}$/.test(h)) return;
-    var st = PC.decode(h.slice(1));
+    if (!PC || !isStartPage() || !quizMods().length) return;
+    var h = (location.hash || "").slice(1);
+    if (!/^[A-Za-z0-9\-_]+$/.test(h)) return;
+    var st = PC.decode(h, quizMods().length);
     if (!st) return;
     applyStates(st);
     try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
@@ -134,7 +148,7 @@
   /* Textruta i headern på startsidan: visar aktuell kod, Enter/ändring applicerar en ny kod */
   function codeBox() {
     var PC = progressCodec();
-    if (!PC || !isStartPage()) return null;
+    if (!PC || !isStartPage() || !modulesData || !quizMods().length) return null;
     var box = document.createElement("span");
     box.className = "codebox";
     var lab = document.createElement("span");
@@ -147,8 +161,8 @@
     inp.value = PC.encode(statesFromStore());
     inp.setAttribute("spellcheck", "false");
     inp.setAttribute("autocomplete", "off");
-    inp.setAttribute("aria-label", "Progressionkod, 6 tecken. Skriv in en kod och tryck Enter för att återställa framsteg.");
-    inp.title = "Din progression som 6 tecken. Kopiera koden till en annan enhet, eller skriv in en kod här för att återställa framsteg.";
+    inp.setAttribute("aria-label", "Progressionskod. Skriv in en kod och tryck Enter för att återställa framsteg.");
+    inp.title = "Din progression som en kort kod. Kopiera koden till en annan enhet, eller skriv in en kod här för att återställa framsteg.";
     function flash(ok) {
       box.classList.remove("ok", "err");
       void box.offsetWidth;
@@ -156,7 +170,7 @@
       setTimeout(function () { box.classList.remove("ok", "err"); }, 1200);
     }
     function apply() {
-      var st = PC.decode(inp.value);
+      var st = PC.decode(inp.value, quizMods().length);
       if (st) {
         applyStates(st);
         refreshProgressUI(); /* bygger om chipen, denna ruta visar då den nya koden */
@@ -175,7 +189,7 @@
     cp.type = "button";
     cp.className = "codecopy";
     cp.textContent = "Kopiera";
-    cp.title = "Kopiera progressionkoden (t.ex. till en annan enhet)";
+    cp.title = "Kopiera progressionskoden (t.ex. till en annan enhet)";
     cp.addEventListener("click", function () {
       var v = inp.value;
       var done = function () { cp.textContent = "Kopierad ✓"; setTimeout(function () { cp.textContent = "Kopiera"; }, 1200); };
@@ -186,13 +200,15 @@
     return box;
   }
 
+
   /* ---------- Quiz: CTA längst ner på modulens sammanfattningssida ---------- */
   function initQuizCTA() {
     var file = location.pathname.split("/").pop();
     if (file === "quiz.html") return;
-    if (/checkpoint|inlamning/i.test(file)) return; /* quiz-CTA bara pa sammanfattningssidan, inte pa checkpoint/inlamning */
+    if (/checkpoint|inlamning/i.test(file)) return; /* bara på sammanfattningssidan, inte på checkpoint/inlämning */
+    if (document.querySelector(".quizcta")) return;
     var num = moduleNumberFromTitle();
-    if (!num || num > 21) return;
+    if (!num || !modByNum(num)) return;
     var isSummary = /sammanfattning/i.test(file);
     if (!isSummary) {
       var nav = document.querySelector("nav.pagenav");
@@ -209,14 +225,14 @@
     var a = document.createElement("a");
     a.href = "quiz.html";
     a.className = "btn big full";
-    a.textContent = (saved ? "Gör om modulquizet" : "Starta modulquizet") + (num === 21 ? " · 16 påståenden" : " · 6 frågor");
+    a.textContent = (saved ? "Gör om modulquizet" : "Starta modulquizet") + " · " + quizTotalFor(num) + " " + quizWord(num);
     wrap.appendChild(a);
     content.appendChild(wrap);
     var hint = document.createElement("p");
     hint.className = "hint quizcta-hint";
     hint.textContent = saved
-      ? "Självrättande quiz, en fråga i taget med direkt återkoppling. Senaste sparade resultat: " + saved.score + " av " + saved.total + " rätt, " + (quizPassed(saved) ? "modulen är markerad som klar på startsidan (✓)." : "underkänd på startsidan (✗), gör om quizet tills du får alla rätt.")
-      : "Självrättande quiz, en fråga i taget med direkt återkoppling. Resultatet sparas bara lokalt i denna webbläsare och modulen markeras som klar (✓) på startsidan först när du får alla rätt.";
+      ? "Självrättande quiz, en fråga i taget med direkt återkoppling. Senaste sparade resultat: " + saved.score + " av " + saved.total + " rätt, " + (quizPassed(saved) ? "modulen är markerad som klar på startsidan (✓)." : "inte godkänt ännu (✗). Gör om quizet tills du har " + passText() + ".")
+      : "Självrättande quiz, en fråga i taget med direkt återkoppling. Resultatet sparas bara lokalt i denna webbläsare och modulen markeras som klar (✓) på startsidan när du har " + passText() + ".";
     content.appendChild(hint);
   }
 
@@ -245,11 +261,11 @@
       f.src = url;
       f.setAttribute("allowfullscreen", "");
       f.setAttribute("allow", "fullscreen; autoplay; encrypted-media; picture-in-picture");
-      f.title = titel || ("Föreläsning Modul " + num + " (HB Play)");
+      f.title = titel || ("Föreläsning Modul " + num);
       if (ph) ph.parentNode.replaceChild(f, ph); else slot.appendChild(f);
       var cap = document.createElement("p");
       cap.className = "video-cap";
-      cap.textContent = (titel || "Föreläsning Modul " + num) + " via HB Play.";
+      cap.textContent = (titel || "Föreläsning Modul " + num) + ".";
       slot.appendChild(cap);
     } else if (titel && ph) {
       var st = ph.querySelector(".video-titel");
@@ -257,7 +273,7 @@
     }
   }
 
-  /* ---------- Canvas-länkar från config ---------- */
+  /* ---------- Canvas-länkar och schema från config ---------- */
   function initCanvasLinks() {
     var els = document.querySelectorAll("[data-canvas]");
     for (var i = 0; i < els.length; i++) {
@@ -274,24 +290,47 @@
         el.classList.add("canvaslink-pending");
       }
     }
-    var sb = document.querySelector("[data-kronox]");
-    if (sb) {
-      var su = (config.kurs && config.kurs.kronox) || config.kronox || "";
+    var sbs = document.querySelectorAll("[data-kronox]");
+    for (var j = 0; j < sbs.length; j++) {
+      var sb = sbs[j];
+      var su = (config.kurs && config.kurs.kronox) || "";
       if (/^https:\/\//i.test(su)) { sb.setAttribute("href", su); sb.setAttribute("target", "_blank"); sb.setAttribute("rel", "noopener"); }
       else if (config.canvas && /^https:\/\//i.test(config.canvas.start || "")) sb.setAttribute("href", config.canvas.start);
       else sb.setAttribute("href", "#");
     }
   }
 
-  /* ---------- Agentfiler: "Visa i webbläsaren" (sekundär, öppnas) + "Ladda ner" (primär, download) enligt mall ---------- */
+  /* ---------- Kurstexter från config: <span data-kurs="namn|kod|ar|hp|uppdaterad|checkpoint_procent|quiz_godkand_procent"> ---------- */
+  function initKursText() {
+    var els = document.querySelectorAll("[data-kurs]");
+    for (var i = 0; i < els.length; i++) {
+      var k = els[i].getAttribute("data-kurs");
+      var v = (config.kurs && config.kurs[k]) || (config.progression && config.progression[k]);
+      if (v === undefined || v === null || v === "") continue;
+      els[i].textContent = String(v);
+    }
+  }
+
+  /* ---------- Agentfiler: "Visa i webbläsaren" + "Ladda ner" ---------- */
+  /* En länk räknas som agent om den har data-agent, eller pekar på en .html-fil i files/ som varken är en
+     interaktiv övning (M<nr>_*.html, bäddas in) eller en filförteckning (index-*.html). */
+  function isAgentLink(a, h) {
+    if (a.hasAttribute("data-agent")) return true;
+    if (!/(^|\/)files\/.+\.html$/i.test(h)) return false;
+    var file = h.split("/").pop();
+    if (/^M\d+_/i.test(file) || /^index/i.test(file)) return false;
+    return true;
+  }
   function initAgentDownloads() {
-    var links = document.querySelectorAll('a[href*="files/"]');
+    var links = document.querySelectorAll('a[href*="files/"], a[data-agent]');
     for (var i = 0; i < links.length; i++) {
-      var a = links[i], h = a.getAttribute("href");
+      var a = links[i], h = a.getAttribute("href") || "";
+      if (a.classList.contains("agentdl") || a.classList.contains("agentview")) continue;
       if (a.parentNode && a.parentNode.querySelector("a.agentdl")) continue;
+      if (a.closest && a.closest(".site-foot, .site-top, .filelist")) { if (/\.(docx|pdf|xlsx|zip|csv|pptx)$/i.test(h)) a.setAttribute("download", h.split("/").pop()); continue; }
       var file = h.split("/").pop();
-      if (/A323TG_.*\.html$/i.test(h)) {
-        var name = a.textContent.replace(/^Ladda ner\s*/i, "").replace(/\s*\(HTML-fil\)\s*$/i, "").replace(/^agentfilen\s*/i, "").trim();
+      if (isAgentLink(a, h)) {
+        var name = a.getAttribute("data-agent") || a.textContent.replace(/^Ladda ner\s*/i, "").replace(/^Visa\s*/i, "").replace(/\s*i webbläsaren\s*$/i, "").replace(/\s*\(HTML-fil\)\s*$/i, "").replace(/^agentfilen\s*/i, "").trim();
         a.removeAttribute("download");
         a.className = "btn secondary full agentview";
         a.setAttribute("target", "_blank");
@@ -303,17 +342,17 @@
         dl.setAttribute("download", file);
         dl.textContent = "Ladda ner " + name + " (HTML-fil)";
         var p = a.parentNode;
-        if (p && p.tagName === "DIV" && p.parentNode) {
+        if (p && p.tagName === "DIV" && p.parentNode && !p.classList.contains("btnstack")) {
           var wrap = document.createElement("div");
           wrap.className = "btnstack";
           p.parentNode.insertBefore(wrap, p);
           wrap.appendChild(a);
           wrap.appendChild(dl);
-          p.remove();
+          if (!p.children.length && !p.textContent.trim()) p.remove();
         } else {
           a.insertAdjacentElement("afterend", dl);
         }
-      } else if (/\.(docx|pdf|xlsx|zip|csv)$/i.test(file)) {
+      } else if (/\.(docx|pdf|xlsx|zip|csv|pptx)$/i.test(file)) {
         a.setAttribute("download", file);
       }
     }
@@ -355,7 +394,7 @@
       } else {
         var close = css.indexOf("}", open);
         if (close === -1) { out.push(css.slice(i)); break; }
-        if (sel) out.push(sel.split(",").map(function (s) { return prefix + s.trim(); }).join(",") + "{" + css.slice(open + 1, close) + "}");
+        if (sel) out.push(sel.split(",").map(function (s) { s = s.trim(); if (/^(:root|html|body|main)$/i.test(s)) return prefix.trim(); return prefix + s.replace(/^(:root|html|body|main)\s+/i, ""); }).join(",") + "{" + css.slice(open + 1, close) + "}");
         i = close + 1;
       }
     }
@@ -401,65 +440,77 @@
     }
   }
 
-  /* ---------- Startsidans progression ---------- */
+  /* ---------- Statuschip i headern ---------- */
   function topChip() {
     var header = document.querySelector(".site-top .wrap");
     if (!header) return;
     var oldChip = header.querySelector(".profilechip");
     if (oldChip) oldChip.remove();
+    var total = quizMods().length;
+    if (modulesData && !total) return; /* kursen har inga modulquiz */
     var chip = document.createElement("span");
     chip.className = "profilechip";
     var mainPart = document.createElement("span");
     mainPart.className = "chipmain";
     var done = quizDoneCount();
-    mainPart.appendChild(document.createTextNode("Moduler klara: " + done + "/21 "));
-    var bar = document.createElement("span");
-    bar.className = "chipbar";
-    bar.setAttribute("role", "progressbar");
-    bar.setAttribute("aria-valuenow", String(done));
-    bar.setAttribute("aria-valuemin", "0");
-    bar.setAttribute("aria-valuemax", "21");
-    bar.setAttribute("aria-label", "Moduler klara");
-    var fill = document.createElement("span");
-    fill.style.width = Math.round(done / 21 * 100) + "%";
-    bar.appendChild(fill);
-    mainPart.appendChild(bar);
-    mainPart.appendChild(document.createTextNode(" · "));
-    var nextMod = null;
-    if (modulesData) {
-      modulesData.moduler.forEach(function (mod) {
-        if (mod.num <= 21 && !quizPassed(store.quiz[mod.num]) && !nextMod) nextMod = mod;
-      });
+    mainPart.appendChild(document.createTextNode("Moduler klara: " + done + (total ? "/" + total : "") + " "));
+    if (total) {
+      var bar = document.createElement("span");
+      bar.className = "chipbar";
+      bar.setAttribute("role", "progressbar");
+      bar.setAttribute("aria-valuenow", String(done));
+      bar.setAttribute("aria-valuemin", "0");
+      bar.setAttribute("aria-valuemax", String(total));
+      bar.setAttribute("aria-label", "Moduler klara");
+      var fill = document.createElement("span");
+      fill.style.width = Math.round(done / total * 100) + "%";
+      bar.appendChild(fill);
+      mainPart.appendChild(bar);
+      mainPart.appendChild(document.createTextNode(" · "));
+      var nextMod = null;
+      quizMods().forEach(function (mod) { if (!quizPassed(store.quiz[mod.num]) && !nextMod) nextMod = mod; });
+      if (nextMod) {
+        var a = document.createElement("a");
+        a.href = moduleStart(nextMod);
+        a.textContent = "Fortsätt · Modul " + nextMod.num;
+        a.className = "btn small";
+        mainPart.appendChild(a);
+      } else {
+        mainPart.appendChild(document.createTextNode("Alla " + total + " quiz klara ✓"));
+      }
+      mainPart.appendChild(document.createTextNode(" · "));
     }
-    if (nextMod) {
-      var a = document.createElement("a");
-      a.href = moduleStart(nextMod);
-      a.textContent = "Fortsätt · Modul " + nextMod.num;
-      a.className = "btn small";
-      mainPart.appendChild(a);
-    } else if (modulesData) {
-      mainPart.appendChild(document.createTextNode("Alla 21 quiz klara ✓"));
-    }
-    mainPart.appendChild(document.createTextNode(" · "));
     chip.appendChild(mainPart);
     var cb = codeBox();
     if (cb) chip.appendChild(cb);
     header.appendChild(chip);
   }
+  /* Blocksektion på startsidan: <section class="blocksec" data-block="block-id"> (äldre: aria-labelledby="hb-a" ... "hb-r") */
+  function sectionBlockId(s) {
+    var b = s.getAttribute("data-block");
+    if (b) return b;
+    var lbl = s.getAttribute("aria-labelledby") || "";
+    if (lbl === "hb-r") return "repetition";
+    return /^hb-[a-z]$/.test(lbl) ? "block-" + lbl.charAt(3) : null;
+  }
+  function setQuizState(ql, row, qr, okCls) {
+    row.classList.remove("done", "fel", "klar");
+    ql.classList.remove("done", "fel");
+    if (quizPassed(qr)) { row.classList.add(okCls); ql.classList.add("done"); ql.textContent = "Quiz ✓"; }
+    else if (qr) { row.classList.add("fel"); ql.classList.add("fel"); ql.textContent = "Quiz ✗"; }
+    else ql.textContent = "Quiz";
+  }
   function indexExtras() {
-    if (!/index\.html$/.test(location.pathname) || !modulesData) return;
-    var pageDir = location.pathname.replace(/[^/]*$/, "");
-    var rootDir = new URL(BASE, location.href).pathname;
-    if (pageDir !== rootDir) return;
-    var secs = document.querySelectorAll('section[aria-labelledby^="hb-"]');
+    if (!modulesData || !isStartPage()) return;
+    var secs = document.querySelectorAll("section.blocksec, section[aria-labelledby^='hb-']");
     for (var si = 0; si < secs.length; si++) {
       var s = secs[si];
-      var lbl = s.getAttribute("aria-labelledby");
-      var bid = lbl === "hb-r" ? "repetition" : "block-" + lbl.charAt(3);
-      var mods2 = modulesData.moduler.filter(function (m) { return m.block === bid; });
+      var bid = sectionBlockId(s);
+      if (!bid) continue;
+      var mods2 = quizMods().filter(function (m) { return m.block === bid; });
       if (!mods2.length) continue;
       var klarI = mods2.filter(function (m) { return quizPassed(store.quiz[m.num]); }).length;
-      var body = s.children[1];
+      var body = s.querySelector(".body") || s.children[1];
       if (!body) continue;
       var oldProg = body.querySelectorAll(".secprog");
       for (var oi = 0; oi < oldProg.length; oi++) oldProg[oi].remove();
@@ -476,38 +527,25 @@
         mods2.forEach(function (mm) { if (href.indexOf("/" + mm.slug + "/") !== -1) mod = mm; });
         if (!mod) continue;
         var liEl = lis[li].parentNode;
-        var ql = liEl.querySelector("a.quizlink[href$='quiz.html']");
-        if (mod.num <= 21 && !ql) {
-          liEl.appendChild(document.createTextNode(" · "));
+        if (!liEl.classList.contains("modrow")) continue;
+        var ql = liEl.querySelector("a.quizlink");
+        if (!ql) {
           ql = document.createElement("a");
           ql.className = "quizlink";
           ql.href = bid + "/" + mod.slug + "/quiz.html";
-          ql.textContent = "Quiz";
           liEl.appendChild(ql);
         }
-        if (mod.num <= 21 && ql) {
-          liEl.classList.remove("done", "fel");
-          ql.classList.remove("done", "fel");
-          var qr = store.quiz[mod.num];
-          if (quizPassed(qr)) {
-            liEl.classList.add("done");
-            ql.classList.add("done");
-            ql.textContent = "Quiz ✓";
-          } else if (qr) {
-            liEl.classList.add("fel");
-            ql.classList.add("fel");
-            ql.textContent = "Quiz ✗";
-          } else {
-            ql.textContent = "Quiz";
-          }
-        }
+        setQuizState(ql, liEl, store.quiz[mod.num], "done");
       }
     }
   }
-  /* ---------- Blocköversikter (block-a..d och repetition): klar/fel per modul ---------- */
+  /* ---------- Blocköversikter: klar/fel per modulkort ---------- */
   function blockExtras() {
-    if (!modulesData) return;
-    if (!/\/(block-[a-d]|repetition)\/index\.html$/.test(location.pathname)) return;
+    if (!modulesData || !modulesData.block) return;
+    var m = /\/([^/]+)\/index\.html$/.exec(location.pathname);
+    if (!m) return;
+    var isBlock = modulesData.block.some(function (b) { return b.id === m[1]; });
+    if (!isBlock) return;
     var cards = document.querySelectorAll(".card");
     for (var i = 0; i < cards.length; i++) {
       var card = cards[i];
@@ -515,66 +553,58 @@
       if (!ql) continue;
       var href = ql.getAttribute("href");
       var mod = null;
-      modulesData.moduler.forEach(function (m) { if (href.indexOf("/" + m.slug + "/") !== -1) mod = m; });
+      quizMods().forEach(function (mm) { if (href.indexOf("/" + mm.slug + "/") !== -1) mod = mm; });
       if (!mod) continue;
-      card.classList.remove("klar", "fel");
-      ql.classList.remove("done", "fel");
-      var qr = store.quiz[mod.num];
-      if (quizPassed(qr)) {
-        card.classList.add("klar");
-        ql.classList.add("done");
-        ql.textContent = "Quiz ✓";
-      } else if (qr) {
-        card.classList.add("fel");
-        ql.classList.add("fel");
-        ql.textContent = "Quiz ✗";
-      } else {
-        ql.textContent = "Quiz";
-      }
+      setQuizState(ql, card, store.quiz[mod.num], "klar");
     }
   }
   function footerLinks() {
     var foot = document.querySelector(".site-foot");
-    if (!foot) return;
-    foot.appendChild(document.createTextNode(" · "));
+    if (!foot || foot.querySelector(".footadmin")) return;
+    var span = document.createElement("span");
+    span.className = "footadmin";
+    span.appendChild(document.createTextNode(" · "));
     var s = document.createElement("a");
     s.href = BASE + "settings.html";
     s.textContent = "Inställningar";
-    foot.appendChild(s);
-    foot.appendChild(document.createTextNode(" · "));
+    span.appendChild(s);
+    span.appendChild(document.createTextNode(" · "));
     var c = document.createElement("a");
     c.href = BASE + "canvas_lankar.html";
     c.textContent = "Canvas-länkar";
-    foot.appendChild(c);
+    span.appendChild(c);
+    foot.appendChild(span);
   }
 
   function init() {
     store = loadStore();
     cleanup();
     recordVisit();
-    applyHashCode();
     topChip();
-    initQuizCTA();
     initAgentDownloads();
     initHeroBadges();
     initEmbeddedOvingar();
     footerLinks();
-    document.addEventListener("a323tg:quizdone", function () { store = loadStore(); refreshProgressUI(); });
-    window.addEventListener("pageshow", function () { store = loadStore(); refreshProgressUI(); });
-    window.addEventListener("focus", function () { store = loadStore(); refreshProgressUI(); });
+    function reload() { store = loadStore(); refreshProgressUI(); }
+    document.addEventListener("kurs:quizdone", reload);
+    window.addEventListener("pageshow", reload);
+    window.addEventListener("focus", reload);
     Promise.all([loadJSON(BASE + "config.json?v=" + VER), loadJSON(BASE + "data/modules.json?v=" + VER)]).then(function (res) {
       var tasks = [];
-      if (!res[0]) tasks.push(loadScriptOnce(BASE + "data/config.js?v=" + VER).then(function () { res[0] = window.A323TG_CONFIG || null; }));
-      if (!res[1]) tasks.push(loadScriptOnce(BASE + "data/modules.js?v=" + VER).then(function () { res[1] = window.A323TG_MODULES || null; }));
+      if (!res[0]) tasks.push(loadScriptOnce(BASE + "data/config.js?v=" + VER).then(function () { res[0] = window.KURS_CONFIG || null; }));
+      if (!res[1]) tasks.push(loadScriptOnce(BASE + "data/modules.js?v=" + VER).then(function () { res[1] = window.KURS_MODULES || null; }));
       return Promise.all(tasks).then(function () { return res; });
     }).then(function (res) {
       config = res[0] || {};
       modulesData = res[1];
+      if (window.KURS_PROGRESS && quizMods().length) window.KURS_PROGRESS.setCount(quizMods().length);
+      migrateOldKey();
       initCanvasLinks();
+      initKursText();
       initVideo();
-      indexExtras();
-      blockExtras();
-      topChip();
+      initQuizCTA();
+      applyHashCode();
+      refreshProgressUI();
     });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

@@ -10,8 +10,8 @@ Uppdaterad 13 december 2026.
 - `kurskarta.html` – interaktiv kurskarta: hela kursflödet block för block med moduler, lokal progression (✓ per klarat quiz), progressbar per block och "Fortsätt med Modul X"-knapp (`js/kurskarta.js`, läser `data/modules.json` + `a323tg:v2`).
 - `block-a/` … `block-d/`, `repetition/` – en översiktssida per block. Block D innehåller Modul 15–20 (före detta Block E är ihopslaget hit; `block-e/` är borttagen).
 - `block-X/modul-N-.../` – en mapp per modul med alla kunskapssidor.
-- `files/` – central mapp under root för allt nedladdningsbart material (övningar, stödfiler, AI-agenter, exempelpaket). Varje modul har en förteckning på `files/<block>/index-modul-N.html`, där `<block>` är block-mappen (block-a, block-b, block-c, block-d eller repetition); inlämning 3 har `block-c/inlamning-3/index.html`. Förteckningarna länkas från blocköversikten. Quiz-filer (xlsx/QTI) är borttagna från sajten eftersom quizen körs direkt på `quiz.html`.
-- Inlämningarna ligger ihop med respektive checkpoint-sida i slutmodulen (`modul-5/08_checkpoint_a.html`, `modul-10/05_checkpoint_b.html`, `modul-14/08_checkpoint_c.html`); själva inlämningen sker i Canvas (länk från `config.json`).
+- `files/` – central mapp under root för allt nedladdningsbart material (övningar, stödfiler, AI-agenter, exempelpaket). Varje modul har en förteckning på `files/<block>/index-modul-N.html`, där `<block>` är block-mappen (block-a, block-b, block-c, block-d eller repetition). Förteckningarna länkas från blocköversikten. Quiz-filer (xlsx/QTI) är borttagna från sajten eftersom quizen körs direkt på `quiz.html`.
+- Inlämningarna ligger ihop med respektive checkpoint-sida i slutmodulen (`modul-5/09_checkpoint_a.html`, `modul-10/06_checkpoint_b.html`, `modul-14/09_checkpoint_c.html`); själva inlämningen sker i Canvas (länk från `config.json`).
 - `css/style.css` – all stil (HB:s färger).
 - `js/main.js` – allt interaktivt: lokal progression (statusbar i sidhuvudet + per-block progressbar på startsidan), quiz-CTA på modulsidor, videoplatshållare, Canvas-länkar, delade agentknappar (Visa öppnar agentfilen, Ladda ner tvingar nedladdning via blob-fil).
 - `js/quiz.js` – renderar modulquizen på respektive `quiz.html` (en fråga i taget, direkt återkoppling, sparar lokalt).
@@ -38,11 +38,11 @@ Uppdaterad 13 december 2026.
 
 ## Inbäddning av föreläsningsvideor (HB Play / Kaltura)
 
-I HB Play: dela videon och kopiera embed-länken (börjar med `https://api.kaltura.nandu.net/...` eller motsvarande). Klistra in hela länken plus filmens titel i settings.html för rätt modul. Föreläsningssidan bäddar då in videon i en ruta med rundade hörn. Saknas länken visas ingen videoruta.
+I HB Play: dela videon och kopiera embed-länken (börjar med `https://api.kaltura.nordu.net/...` eller motsvarande). Klistra in hela länken plus filmens titel i settings.html för rätt modul. Föreläsningssidan bäddar då in videon i en ruta med rundade hörn. Saknas länken visas ingen videoruta.
 
 ## Canvas-länkar och villkor
 
-Öppna `canvas_lankar.html`: där listas varje moduls sid-URL, HTML-snutt och klartext med Kopiera-knapp, "Kopiera alla" och nedladdning av `canvas_lankar.txt`. Sidan påminner också om att ställa in i Canvas: Checkpoint A låser upp Inlämning 1, Checkpoint B låser upp Inlämning 2, Checkpoint C låser upp Inlämning 3, Checkpoint D (samma på sida 8 i Modul 18 och Modul 20) låser upp övningstentan.
+Öppna `canvas_lankar.html`: där listas varje moduls sid-URL, HTML-snutt och klartext med Kopiera-knapp, "Kopiera alla" och nedladdning av `canvas_lankar.txt`. Sidan påminner också om att ställa in i Canvas: Checkpoint A låser upp Inlämning 1, Checkpoint B låser upp Inlämning 2, Checkpoint C låser upp Inlämning 3, Checkpoint D (samma på sista sidan i Modul 18 och Modul 20) låser upp övningstentan.
 
 ## Lokal progression (utan inloggning)
 
@@ -55,7 +55,7 @@ I HB Play: dela videon och kopiera embed-länken (börjar med `https://api.kaltu
 
 ## Quiz
 
-Varje modul (1–21) har en egen quiz-sida `quiz.html` i modulmappen, nåbar via en CTA-ruta längst ner på modulens sammanfattningssida och via "· Quiz"-länken på startsidan. Quizet visar en fråga i taget med direkt återkoppling (rätt/fel + förklaring), räknar poäng och sparar resultatet lokalt; modulen markeras då med ✓ på startsidan och progressbaren i sidhuvudet uppdateras direkt. Frågorna ligger i `data/quiz-all.js` (byggd från `data/quiz-N.json`), så sidan fungerar även utan serverfetch. Modul 21:s quiz är Missuppfattningsjakten (16 sant/falskt-påståenden från hela kursen), nu direkt på quiz-sidan istället för en separat agentfil. Checkpoint A–D och övningstentan (M21) ligger kvar i Canvas och låser upp inlämningarna där; sajten länkar dit via `config.json` (Checkpoint D finns både på sida 8 i Modul 18 och sida 8 i Modul 20, samma länk).
+Varje modul (1–21) har en egen quiz-sida `quiz.html` i modulmappen, nåbar via en CTA-ruta längst ner på modulens sammanfattningssida och via "· Quiz"-länken på startsidan. Quizet visar en fråga i taget med direkt återkoppling (rätt/fel + förklaring), räknar poäng och sparar resultatet lokalt; modulen markeras då med ✓ på startsidan och progressbaren i sidhuvudet uppdateras direkt. Frågorna ligger i `data/quiz-all.js` (byggd från `data/quiz-N.json`), så sidan fungerar även utan serverfetch. Modul 21:s quiz är Missuppfattningsjakten (16 sant/falskt-påståenden från hela kursen), nu direkt på quiz-sidan istället för en separat agentfil. Checkpoint A–D och övningstentan (M21) ligger kvar i Canvas och låser upp inlämningarna där; sajten länkar dit via `config.json` (Checkpoint D finns på sista sidan i både Modul 18 och Modul 20, samma länk).
 
 ## AI-agenter
 
@@ -63,7 +63,7 @@ AI-agenterna (`A323TG_M*.html`) öppnas i webbläsaren från respektive modulsid
 
 ## Val och avvägningar
 
-- Block D och E är ihopslagna till Block D (Modul 15–20); `block-e/` är borttagen. Checkpoint D och E är ihopslagna till ett enda Checkpoint D (sida 8 i både Modul 18 och Modul 20, filen `08_checkpoint_d.html`); båda länkar till `checkpoint_d` i config.json.
+- Block D och E är ihopslagna till Block D (Modul 15–20); `block-e/` är borttagen. Checkpoint D och E är ihopslagna till ett enda Checkpoint D (sista sidan i både Modul 18 och Modul 20, filen `09_checkpoint_d.html`); båda länkar till `checkpoint_d` i config.json.
 - Länkar till inlämningar går direkt till Canvas (`data-canvas`), inte till de lokala HTML-sidorna (sidorna finns kvar för kontext).
 - Inlämning 1 saknades i grundmaterialet och har utformats utifrån Modul 5:s förberedelsesida (digital projekt- och filstruktur i HB:s OneDrive, öppnas efter Checkpoint A).
 - Checkpoint/övningstenta är kvar i Canvas; deras xlsx/QTI-filer är borttagna från sajten.
@@ -136,3 +136,14 @@ Designen (css/style.css) är nu hämtad från designmallarna i `../Mallar/` (HB:
 2026-12-14: Settings HB Play: en stor textarea per modul; src OCH title plockas ut automatiskt (extractEmbed/extractEmbedTitle), samma i Mallar. VER=20261228, ?v=20261228 i alla html.
 2026-12-14: Interaktiva ovningar inbakade direkt pa modulsidorna (build-time, scopead CSS under .ovning + reset sa sajten rubrikstil inte lacker in); ursprungliga M*.html borttagna fran files/ och repo (agentfiler A323TG_* kvar). Ingen js/css-andring, ingen VER-bump.
 
+2026-12-14: Rättningsrunda efter granskning (backup i ../_Backup/Webbsida_2026-12-14_fore_rattning).
+- Trasig HTML: Referenslabbet (M12) hade sidmallen inklistrad i sin JS, 19 föreläsningssidor hade "/div>"-text, fyra övningar hade trasiga emojis. Rubrikhopp och saknade p-taggar rättade. "cirka cirka" bort.
+- config.json: nya nycklar `kurs.uppdaterad` (visas i sidfoten via data-kurs="uppdaterad"), `progression` (quiz_godkand_procent, checkpoint_procent, tidigare_nyckel), `canvas_etiketter` och `canvas_villkor` (styr settings.html och canvas_lankar.html). Canvas-URL:er oförändrade.
+- data/modules.json: `farg` per block, `fragor` per modul (0 = inget quiz), `fragor_etikett` (t.ex. "påståenden").
+- JS: antal moduler, frågor, godkäntgräns och progressionsnyckel läses från config/modules. Nyckeln är "kurs:<sökväg>:v2" så varje sajt får egen lagring; gamla a323tg:v2 migreras en gång. Globaler heter KURS_CONFIG, KURS_MODULES, KURS_QUIZ, KURS_PROGRESS. Kurskartan räknar bara godkända quiz. Quizets återkoppling syns nu (klassen .show saknades).
+- quiz.html: `data-next` och `data-next-label` styr knappen efter godkänt quiz (nästa modul, eller nästa sida i checkpointmoduler).
+- Agentfiler: tillbakalänk till kursen.
+- Efter ändring i config.json, modules.json eller quiz-N.json: kör `node verktyg/bygg-data.js` så att data/*.js (fallback för file://) byggs om.
+- VER=20261229.
+
+2026-12-14: Tillägg efter förslag. Ny sida M20 03b_upphovsratt_och_licenser.html (sida 4 av 10; övriga M20-sidor omnumrerade i pagenav/eyebrow, filnamnen oförändrade). Ny begrepp.html (100 begrepp, sök + filter per modul, #mN), länkad från startsidan (Om kursen), M21 sida 2 och alla sammanfattningssidor (M10: sida 5). Ny js/interaktiv.js med självskattning (M1 sida 4 sparar "start", M21 sida 2 jämför) och studieplanerare (M18 sida 5, .ics-export). CSS tillagd i style.css. VER=20261230.
