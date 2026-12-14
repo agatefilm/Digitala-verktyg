@@ -52,7 +52,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
 .hero:before,.hero:after{content:"";position:absolute;border-radius:50%;pointer-events:none}
 .hero:before{width:260px;height:260px;right:-75px;top:-115px;background:var(--mint);opacity:.85}
 .hero:after{width:130px;height:130px;right:160px;bottom:-85px;background:var(--rosig);opacity:.9}
-.hero .wrap{position:relative;z-index:1}
 .eyebrow{font-family:var(--typsnitt-knapp);color:var(--morgonsol);font-weight:bold;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem}
 .hero h1{font-size:clamp(1.9rem,4.5vw,2.9rem);line-height:1.15;margin:.35rem 0 .6rem;max-width:760px}
 .hero .lead{max-width:720px;color:rgba(255,255,255,.92);font-size:1.08rem;margin:0}
@@ -233,6 +232,17 @@ ul.checks li.no:before{content:"✗";color:var(--rosig)}
 .site-foot a{color:var(--blamussla)}
 
 /* ---------- Responsivt ---------- */
+/* Mellanläge: komprimera headern tidigare, innan innehållet inte längre får plats */
+@media (max-width:1000px){
+  .site-top .wrap{min-height:44px;padding:4px 0;gap:8px}
+  .site-top .brand{font-size:.78rem}
+  .profilechip{font-size:.75rem;padding:3px 10px;gap:6px}
+  .chipmain{gap:6px}
+  .chipbar{width:90px;height:7px}
+  .profilechip .btn.small{font-size:.75rem;padding:3px 9px}
+  .codeinput{width:84px;font-size:.75rem;padding:3px 5px;letter-spacing:.1em}
+  .codecopy{font-size:.68rem;padding:3px 7px}
+}
 @media (max-width:700px){
   .homehero{padding:30px 24px}
   .hero{padding:34px 0 38px}
@@ -240,7 +250,7 @@ ul.checks li.no:before{content:"✗";color:var(--rosig)}
   /* Header döljs i mobiläge, utom på startsidan (body.start) där progressionkoden ska synas */
   .site-top{display:none}
   body.start .site-top{display:block}
-  body.start .site-top .wrap{min-height:0;padding:5px 12px;justify-content:flex-end}
+  body.start .site-top .wrap{min-height:0;padding:5px 12px;justify-content:center}
   body.start .site-top .brand{display:none}
   body.start .profilechip{border:none;background:none;padding:0;gap:0;white-space:nowrap}
   body.start .profilechip .chipmain{display:none}
