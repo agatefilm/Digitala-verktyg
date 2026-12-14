@@ -40,7 +40,7 @@
     card.appendChild(el("h2", null, "Modulquiz · " + DATA.titel));
     card.appendChild(el("p", null, fragor.length + " frågor, en i taget. Välj ett alternativ så får du direkt återkoppling. Klarar du alla rätt sparas resultatet lokalt och modulen markeras som klar på startsidan (✓ Klar)."));
     var saved = store.quiz[NUM];
-    if (saved) card.appendChild(el("p", "quizsaved", "Senaste sparade resultat: " + saved.score + " av " + saved.total + " rätt (" + new Date(saved.ts).toLocaleDateString("sv-SE") + ")."));
+    if (saved) card.appendChild(el("p", "quizsaved", "Senaste sparade resultat: " + saved.score + " av " + saved.total + " rätt (" + new Date(saved.ts).toLocaleDateString("sv-SE") + ")" + (saved.ok === false ? " · underkänd (✗)" : saved.ok === true ? " · godkänd (✓)" : saved.score === saved.total ? " · godkänd (✓)" : " · underkänd (✗)") + "."));
     var b = el("button", "btn", saved ? "Gör om quizet" : "Starta quizet");
     b.type = "button";
     b.addEventListener("click", function () { started = true; idx = 0; score = 0; renderQ(); });
@@ -94,12 +94,10 @@
   function renderResult() {
     app.innerHTML = "";
     var passed = score === fragor.length;
-    if (passed) {
-      store.quiz[NUM] = { score: score, total: fragor.length, ts: Date.now() };
-      store.lastTs = Date.now();
-      save();
-      try { document.dispatchEvent(new CustomEvent("a323tg:quizdone", { detail: { num: NUM } })); } catch (e) {}
-    }
+    store.quiz[NUM] = { score: score, total: fragor.length, ts: Date.now(), ok: passed };
+    store.lastTs = Date.now();
+    save();
+    try { document.dispatchEvent(new CustomEvent("a323tg:quizdone", { detail: { num: NUM } })); } catch (e) {}
     var card = el("div", "qcard qresult");
     card.appendChild(el("div", "big", score + " / " + fragor.length));
     card.appendChild(el("p", null, passed ? "Perfekt! Alla rätt." : "Du fick " + score + " av " + fragor.length + " rätt."));

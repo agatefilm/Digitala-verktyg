@@ -73,9 +73,15 @@
   function moduleStart(mod) {
     return BASE + mod.block + "/" + mod.slug + "/01_modulstart.html";
   }
+  function quizPassed(q) {
+    if (!q) return false;
+    if (q.ok === true) return true;
+    if (q.ok === false) return false;
+    return q.score === q.total;
+  }
   function quizDoneCount() {
     var n = 0;
-    Object.keys(store.quiz).forEach(function (k) { n++; });
+    Object.keys(store.quiz).forEach(function (k) { if (quizPassed(store.quiz[k])) n++; });
     return n;
   }
 
@@ -107,8 +113,8 @@
     var hint = document.createElement("p");
     hint.className = "hint quizcta-hint";
     hint.textContent = saved
-      ? "Självrättande quiz, en fråga i taget med direkt återkoppling. Senaste sparade resultat: " + saved.score + " av " + saved.total + " rätt, modulen är markerad som klar på startsidan."
-      : "Självrättande quiz, en fråga i taget med direkt återkoppling. Resultatet sparas bara lokalt i denna webbläsare och modulen markeras som klar på startsidan.";
+      ? "Självrättande quiz, en fråga i taget med direkt återkoppling. Senaste sparade resultat: " + saved.score + " av " + saved.total + " rätt, " + (quizPassed(saved) ? "modulen är markerad som klar på startsidan (✓)." : "underkänd på startsidan (✗), gör om quizet tills du får alla rätt.")
+      : "Självrättande quiz, en fråga i taget med direkt återkoppling. Resultatet sparas bara lokalt i denna webbläsare och modulen markeras som klar (✓) på startsidan först när du får alla rätt.";
     content.appendChild(hint);
   }
 
@@ -253,7 +259,7 @@
     var nextMod = null;
     if (modulesData) {
       modulesData.moduler.forEach(function (mod) {
-        if (mod.num <= 21 && !store.quiz[mod.num] && !nextMod) nextMod = mod;
+        if (mod.num <= 21 && !quizPassed(store.quiz[mod.num]) && !nextMod) nextMod = mod;
       });
     }
     if (nextMod) {
@@ -279,7 +285,7 @@
       var bid = lbl === "hb-r" ? "repetition" : "block-" + lbl.charAt(3);
       var mods2 = modulesData.moduler.filter(function (m) { return m.block === bid; });
       if (!mods2.length) continue;
-      var klarI = mods2.filter(function (m) { return !!store.quiz[m.num]; }).length;
+      var klarI = mods2.filter(function (m) { return quizPassed(store.quiz[m.num]); }).length;
       var body = s.children[1];
       if (!body) continue;
       var d = document.createElement("div");
@@ -295,15 +301,54 @@
         mods2.forEach(function (mm) { if (href.indexOf("/" + mm.slug + "/") !== -1) mod = mm; });
         if (!mod) continue;
         var liEl = lis[li].parentNode;
-        if (mod.num <= 21 && !liEl.querySelector(".quizlink")) {
+        var ql = liEl.querySelector("a.quizlink[href$='quiz.html']");
+        if (mod.num <= 21 && !ql) {
           liEl.appendChild(document.createTextNode(" · "));
-          var q = document.createElement("a");
-          q.className = "quizlink";
-          q.href = bid + "/" + mod.slug + "/quiz.html";
-          q.textContent = "Quiz";
-          liEl.appendChild(q);
+          ql = document.createElement("a");
+          ql.className = "quizlink";
+          ql.href = bid + "/" + mod.slug + "/quiz.html";
+          ql.textContent = "Quiz";
+          liEl.appendChild(ql);
         }
-        if (store.quiz[mod.num]) liEl.appendChild(document.createTextNode(" ✓"));
+        if (mod.num <= 21 && ql) {
+          var qr = store.quiz[mod.num];
+          if (quizPassed(qr)) {
+            liEl.classList.add("done");
+            ql.classList.add("done");
+            ql.textContent = "Quiz ✓";
+          } else if (qr) {
+            liEl.classList.add("fel");
+            ql.classList.add("fel");
+            ql.textContent = "Quiz ✗";
+          } else {
+            ql.textContent = "Quiz";
+          }
+        }
+      }
+    }
+  }
+  /* ---------- Blocköversikter (block-a..d och repetition): klar/fel per modul ---------- */
+  function blockExtras() {
+    if (!modulesData) return;
+    if (!/\/(block-[a-d]|repetition)\/index\.html$/.test(location.pathname)) return;
+    var cards = document.querySelectorAll(".card");
+    for (var i = 0; i < cards.length; i++) {
+      var card = cards[i];
+      var ql = card.querySelector("a.quizlink[href$='quiz.html']");
+      if (!ql) continue;
+      var href = ql.getAttribute("href");
+      var mod = null;
+      modulesData.moduler.forEach(function (m) { if (href.indexOf("/" + m.slug + "/") !== -1) mod = m; });
+      if (!mod) continue;
+      var qr = store.quiz[mod.num];
+      if (quizPassed(qr)) {
+        card.classList.add("klar");
+        ql.classList.add("done");
+        ql.textContent = "Quiz ✓";
+      } else if (qr) {
+        card.classList.add("fel");
+        ql.classList.add("fel");
+        ql.textContent = "Quiz ✗";
       }
     }
   }
@@ -344,6 +389,7 @@
       initCanvasLinks();
       initVideo();
       indexExtras();
+      blockExtras();
       topChip();
     });
   }
