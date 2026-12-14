@@ -236,6 +236,29 @@ ul.checks li.no:before{content:"✗";color:var(--rosig)}
   .homehero{padding:30px 24px}
   .hero{padding:34px 0 38px}
   .filelist{columns:1}
+  /* Header (sticky toppbar med varumärke + statuschip) döljs i mobiläge */
+  .site-top{display:none}
+  .pagewrap{padding:6px 16px 22px;margin:16px auto 10px}
+  .homehero{flex-direction:column;text-align:center;gap:18px;padding:30px 20px}
+  .homehero .logo{flex:none}
+  .hero h1{font-size:1.7rem}
+  .hero .lead{font-size:1rem}
+  .grid{gap:10px}
+  .card{flex:1 1 100%;padding:14px 16px}
+  .modrow{flex-wrap:wrap;gap:6px}
+  .blocksec>header{padding:12px 14px}
+  .blocksec>.body{padding:14px 16px}
+  .notebox{padding:12px 14px;margin:16px 0}
+  .qcard{padding:16px}
+  .quizhero{padding:18px;margin:14px 0}
+  .pager{flex-direction:column}
+  .pager a{text-align:center}
+  .ctas{grid-template-columns:1fr}
+  details{padding:12px 14px}
+  .kblock{padding:14px 16px}
+  .kmod{padding:7px 11px;font-size:.85rem}
+  table.data{min-width:480px}
+  .btnrow .btn{display:block;width:100%;text-align:center;margin:0 0 8px}
 }
 @media (prefers-reduced-motion:reduce){
   *{scroll-behavior:auto !important;transition:none !important;animation:none !important}
