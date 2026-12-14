@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Canvas-länkar · A323TG Digitala verktyg</title>
-<link rel="stylesheet" href="css/style.css?v=20261219">
+<link rel="stylesheet" href="css/style.css?v=20261220">
 </head>
 <body>
 <a class="skip" href="#main">Hoppa till innehållet</a>
@@ -68,8 +68,8 @@
     tbody.appendChild(tr);
   }
   Promise.all([
-    fetch("config.json?v=20261219", { cache: "no-cache" }).then(function (r) { return r.json(); }),
-    fetch("data/modules.json?v=20261219", { cache: "no-cache" }).then(function (r) { return r.json(); })
+    fetch("config.json?v=20261220", { cache: "no-cache" }).then(function (r) { return r.json(); }),
+    fetch("data/modules.json?v=20261220", { cache: "no-cache" }).then(function (r) { return r.json(); })
   ]).then(function (res) {
     config = res[0]; modulesData = res[1];
     var base = baseURL();
