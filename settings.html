@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Inställningar · A323TG Digitala verktyg</title>
-<link rel="stylesheet" href="css/style.css?v=20261227">
+<link rel="stylesheet" href="css/style.css?v=20261228">
 </head>
 <body>
 <a class="skip" href="#main">Hoppa till innehållet</a>
@@ -42,8 +42,8 @@
 <p><label>Checkpoint D <input type="url" id="f_checkpoint_d"></label></p>
 
 <h2>HB Play / Kaltura-inbäddning per föreläsning</h2>
-<p class="hint">Klistra in hela inbäddningskoden från HB Play (Kaltura), alltså hela <code>&lt;iframe …&gt;</code>-taggen, eller bara embed-länken (<code>https://api.kaltura.nordu.net/p/330/embedPlaykitJs/...?iframeembed=true&amp;entry_id=...</code>). Src-attributet plockas ut automatiskt. Fyll i även filmens titel. Sidan med föreläsningen bäddar då in videon automatiskt (med rundade hörn). Lämna tomt om länken saknas, då visas ingen videoruta.</p>
-<table id="hbtable"><thead><tr><th>Modul</th><th>Modulens titel</th><th>Embed-länk (https)</th><th>Filmens titel</th><th>Status</th></tr></thead><tbody></tbody></table>
+<p class="hint">Klistra in hela inbäddningskoden från HB Play (Kaltura) i rutan per modul, alltså hela <code>&lt;iframe …&gt;</code>-taggen (eller bara embed-länken <code>https://api.kaltura.nordu.net/...?iframeembed=true&amp;entry_id=...</code>). Både <code>src</code> (videons url) och <code>title</code> (filmens titel) plockas då ut automatiskt. Sidan med föreläsningen bäddar in videon i hela rutan med rundade hörn. Lämna tomt om länken saknas, då visas ingen videoruta.</p>
+<table id="hbtable"><thead><tr><th>Modul</th><th>Modulens titel</th><th>Inbäddningskod (hela iframe-taggen eller länk)</th><th>Filmens titel (från title)</th><th>Status</th></tr></thead><tbody></tbody></table>
 
 <p><button type="button" class="btn" id="download">Ladda ner config.json</button>
 <button type="button" class="btn secondary" id="copyall">Kopiera till urklipp</button></p>
@@ -74,6 +74,10 @@
     if (m) v = m[1] || m[2] || "";
     return v.replace(/&amp;/g, "&");
   }
+  function extractEmbedTitle(v) {
+    var m = /<iframe[^>]*\stitle\s*=\s*"([^"]*)"|<iframe[^>]*\stitle\s*=\s*'([^']*)'/i.exec(v || "");
+    return m ? (m[1] || m[2] || "") : "";
+  }
   function validateField(input) {
     var ok = isHttps(extractEmbed(input.value));
     input.classList.toggle("invalid", !ok);
@@ -92,8 +96,9 @@
       var td1 = document.createElement("td"); td1.textContent = "Modul " + m.num;
       var td2 = document.createElement("td"); td2.textContent = m.titel;
       var td3 = document.createElement("td");
-      var inp = document.createElement("input");
-      inp.type = "text"; inp.id = "f_hb_url_" + m.num; inp.placeholder = "https://… eller hela <iframe src=\"…\">-koden";
+      var inp = document.createElement("textarea");
+      inp.id = "f_hb_embed_" + m.num; inp.rows = 2; inp.style.width = "100%";
+      inp.placeholder = '<iframe src="https://api.kaltura.nordu.net/..." title="…"></iframe> eller bara länken';
       var entry = (config.hb_play && config.hb_play["modul-" + m.num]) || {};
       inp.value = typeof entry === "object" ? (entry.url || "") : (entry || "");
       td3.appendChild(inp);
@@ -108,6 +113,8 @@
       inp.addEventListener("input", function () {
         validateField(inp);
         var u = extractEmbed(inp.value);
+        var t = extractEmbedTitle(inp.value);
+        if (t) inpT.value = t;
         td5.textContent = inp.value ? (isHttps(u) ? "länk finns" : "ogiltig (https krävs)") : "saknas";
         td5.className = "status " + (inp.value ? (isHttps(u) ? "ok" : "missing") : "missing");
       });
@@ -122,7 +129,7 @@
     config.hb_play = config.hb_play || {};
     modulesData.moduler.forEach(function (m) {
       config.hb_play["modul-" + m.num] = {
-        url: extractEmbed(document.getElementById("f_hb_url_" + m.num).value),
+        url: extractEmbed(document.getElementById("f_hb_embed_" + m.num).value),
         titel: document.getElementById("f_hb_titel_" + m.num).value.trim()
       };
     });
@@ -134,8 +141,8 @@
   }
   function status(msg) { document.getElementById("status").textContent = msg; }
   Promise.all([
-    fetch("config.json?v=20261227", { cache: "no-cache" }).then(function (r) { return r.json(); }),
-    fetch("data/modules.json?v=20261227", { cache: "no-cache" }).then(function (r) { return r.json(); })
+    fetch("config.json?v=20261228", { cache: "no-cache" }).then(function (r) { return r.json(); }),
+    fetch("data/modules.json?v=20261228", { cache: "no-cache" }).then(function (r) { return r.json(); })
   ]).then(function (res) {
     config = res[0]; modulesData = res[1];
     fillForm();

@@ -130,3 +130,7 @@ Designen (css/style.css) är nu hämtad från designmallarna i `../Mallar/` (HB:
 2026-12-14: Tog bort gamla .agentdl-regler (margin-left:8px och mobil-padding) som gjorde Ladda ner-knappen skev. VER=20261225, ?v=20261225 i alla html.
 
 2026-12-14: HB Play: hela <iframe>-inbaddningskoden kan klistras in i settings (src plockas ut automatiskt, &amp; dekodas); samma utvinning i initVideo. config.json modul-1 fick fungerande widgetId 0_u4mwq952 och rak & i url; titelstatt. VER=20261226, ?v=20261226 i alla html.
+
+2026-12-14: Video: iframe fyller hela video-slot med rundade kanter (ingen mörk ruta runt); placeholder behaller mörk bakgrund. Samma CSS i Mallar/mall.css och iframe-src-utvinning i Mallar settings+main.js. VER=20261227, ?v=20261227 i alla html.
+
+2026-12-14: Settings HB Play: en stor textarea per modul; src OCH title plockas ut automatiskt (extractEmbed/extractEmbedTitle), samma i Mallar. VER=20261228, ?v=20261228 i alla html.
