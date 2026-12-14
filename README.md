@@ -115,3 +115,4 @@ Designen (css/style.css) är nu hämtad från designmallarna i `../Mallar/` (HB:
 2026-12-14  KronoX-länken lästes från fel sökväg i config (config.kronox istället för config.kurs.kronox) i main.js, nu fixat. Alla fetch av config.json/modules.json cache-bustas nu med ?v=20261217 och cache:no-cache (main.js, kurskarta.js, settings.html, canvas_lankar.html). Alla html-sidor har fått ?v=20261217 på css/js-referenser.
 2026-12-14  Nya canvas-nycklar checkpoints/inlamningar (oversiktssidor i Canvas) i config.json; startsidans knappar data-canvas=checkpoints/inlamningar; fält i settings och rader i canvas_lankar. VER bumpad till 20261218 (alla fetches + alla html ?v=).
 2026-12-14  Quiz-CTA visas inte langre pa checkpoint/inlamningssidor (09_checkpoint_*/06_checkpoint_b); bara pa sammanfattningssidan. VER bumpad till 20261219.
+2026-12-14  Tom panel pa checkpoint-sidorna (modul 5/10/14) ifylld med rubrik "Inlamning 1/2/3" + intro pekande pa Canvas-knappen langst ner.
