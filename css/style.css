@@ -349,7 +349,8 @@ ul.checks li.no:before{content:"✗";color:var(--risk)}
 .btn.big{font-size:1.05rem;padding:14px 28px}
 
 /* Fullbredds-knapp (t.ex. PDF-nedladdning på föreläsningssidan) */
-.btn.full{display:block;width:100%;text-align:center;padding:16px 24px;font-size:1.05rem}
+.btn.full{display:block;width:100%;text-align:center;text-indent:.07em;padding:16px 24px;font-size:1.05rem}
+.agentdl{margin-top:10px}
 
 /* Filrad på filsidan (mall 13) */
 .filerow{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 16px;border:1px solid var(--kant);border-radius:12px;background:#fff;margin:0 0 10px;flex-wrap:wrap}
