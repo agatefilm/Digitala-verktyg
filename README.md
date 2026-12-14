@@ -118,3 +118,5 @@ Designen (css/style.css) är nu hämtad från designmallarna i `../Mallar/` (HB:
 2026-12-14  Tom panel pa checkpoint-sidorna (modul 5/10/14) ifylld med rubrik "Inlamning 1/2/3" + intro pekande pa Canvas-knappen langst ner.
 
 2026-12-14: Agentknappar enligt mall: "Visa <namn> i webbläsaren" (öppnas i ny flik) + "Ladda ner <namn> (HTML-fil)" för A323TG_*.html; övriga filer från files/ får download-attribut. VER=20261220, ?v=20261220 i alla html.
+
+2026-12-14: Modulstartsidor: metaraden (tid, DigComp, kursmål, inlämning) flyttas upp i hero:n som badges (pills) under lead-texten, enligt mall. initHeroBadges() i main.js. VER=20261221, ?v=20261221 i alla html.

@@ -3,7 +3,7 @@
   "use strict";
   var scriptSrc = ((document.currentScript && document.currentScript.src) || "").split("?")[0].split("#")[0];
   var BASE = /js\/main\.js$/.test(scriptSrc) ? scriptSrc.replace(/js\/main\.js$/, "") : scriptSrc.replace(/[^/]*$/, "");
-  var VER = "20261220";
+  var VER = "20261221";
   var KEY = "a323tg:v2";
   var OLDKEY = "a323tg:v1";
   var NINETY_DAYS = 90 * 24 * 3600 * 1000;
@@ -302,6 +302,27 @@
     }
   }
 
+  /* ---------- Modulstart: flytta metaraden (tid/DigComp/kursmål) upp i hero som badges ---------- */
+  function initHeroBadges() {
+    var heroWrap = document.querySelector(".hero .wrap");
+    if (!heroWrap) return;
+    var lead = heroWrap.querySelector(".lead");
+    if (!lead) return;
+    var divs = document.querySelectorAll("div");
+    for (var i = 0; i < divs.length; i++) {
+      var d = divs[i];
+      if (d.classList.contains("badges") || d.children.length === 0) continue;
+      var ok = true;
+      for (var j = 0; j < d.children.length; j++) {
+        if (d.children[j].tagName !== "SPAN") { ok = false; break; }
+      }
+      if (!ok || !/^Cirka/i.test(d.children[0].textContent || "")) continue;
+      d.className = "badges";
+      for (var k = 0; k < d.children.length; k++) d.children[k].className = "badge";
+      heroWrap.insertBefore(d, lead.nextSibling);
+    }
+  }
+
   /* ---------- Startsidans progression ---------- */
   function topChip() {
     var header = document.querySelector(".site-top .wrap");
@@ -457,6 +478,7 @@
     topChip();
     initQuizCTA();
     initAgentDownloads();
+    initHeroBadges();
     footerLinks();
     document.addEventListener("a323tg:quizdone", function () { store = loadStore(); refreshProgressUI(); });
     window.addEventListener("pageshow", function () { store = loadStore(); refreshProgressUI(); });
