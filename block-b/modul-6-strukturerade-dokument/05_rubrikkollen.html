@@ -19,8 +19,119 @@
 </div>
 <div class="panel">
 <h2>Så gör du</h2>
-<ol><li>Öppna Rubrikkollen med knappen nedan.</li><li>Välj formatmall för varje rad i rapportutdraget. Navigeringsfönstret till höger byggs upp medan du arbetar.</li><li>Klicka på Kontrollera. Läs återkopplingen och rätta tills strukturen stämmer.</li><li>Gör de sex beslutsscenarierna om manuell formatering, sidbrytningar och samarbete.</li></ol>
-<div><a href="../../files/block-b/M6_Rubrikkollen.html">Öppna Rubrikkollen (interaktiv HTML-fil)</a></div>
+<ol><li>Öppna Rubrikkollen direkt nedan på sidan.</li><li>Välj formatmall för varje rad i rapportutdraget. Navigeringsfönstret till höger byggs upp medan du arbetar.</li><li>Klicka på Kontrollera. Läs återkopplingen och rätta tills strukturen stämmer.</li><li>Gör de sex beslutsscenarierna om manuell formatering, sidbrytningar och samarbete.</li></ol>
+<div class="ovning">
+<style>
+.ovning{--norrsken:#152938;--brons:#836344;--blamussla:#476D88;--mint:#6EAEB9;--rosig:#A86465;--knoppa:#9FB07C;--honung:#DFBB62;--morgonsol:#F7E2AA;--bg:#fefcf6;--kant:#d0d4d7;--dampad:#5b6973}
+.ovning *{box-sizing:border-box}
+.ovning body{margin:0;background:var(--bg);color:var(--norrsken);font-family:Arial,Helvetica,sans-serif;line-height:1.6;font-size:17px}
+.ovning a{color:var(--blamussla)}
+.ovning :focus-visible{outline:3px solid var(--honung);outline-offset:3px}
+.ovning .skip{position:absolute;left:-999px}
+.ovning .skip:focus{left:12px;top:12px;background:#fff;padding:8px;z-index:9}
+.ovning .top{background:var(--norrsken);color:#fff;padding:10px 0;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase}
+.ovning .wrap{width:min(1000px,calc(100% - 28px));margin:auto}
+.ovning .hero{background:var(--norrsken);color:#fff;padding:34px 0 40px;position:relative;overflow:hidden}
+.ovning .hero:before{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:var(--mint);opacity:.85;right:-70px;top:-110px}
+.ovning .hero:after{content:"";position:absolute;width:120px;height:120px;border-radius:50%;background:var(--rosig);opacity:.9;right:150px;bottom:-80px}
+.ovning .eyebrow{color:var(--morgonsol);font-weight:bold;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem}
+.ovning h1{font-family:Georgia,serif;font-size:clamp(1.9rem,5vw,3rem);margin:.3rem 0 .6rem;max-width:760px;line-height:1.15}
+.ovning .lead{max-width:720px;color:rgba(255,255,255,.9);font-size:1.1rem;margin:0}
+.ovning .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.ovning .badge{border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:5px 11px;font-size:.82rem}
+.ovning .ovningmain{padding:26px 0 60px}
+.ovning .card{background:#fff;border:1px solid var(--kant);border-radius:16px;padding:22px;margin:0 0 20px;box-shadow:0 10px 28px rgba(21,41,56,.08)}
+.ovning .card h2{font-family:Georgia,serif;margin:0 0 10px;font-size:1.45rem}
+.ovning .card h3{margin:16px 0 6px;font-size:1.05rem}
+.ovning .progress{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 16px}
+.ovning .dot{width:30px;height:8px;border-radius:6px;background:var(--kant)}
+.ovning .dot.ok{background:var(--knoppa)}
+.ovning .dot.cur{background:var(--blamussla)}
+.ovning .scen{font-size:1.08rem;background:#d1dae1;border-left:6px solid var(--blamussla);border-radius:0 12px 12px 0;padding:14px 16px;margin:0 0 14px}
+.ovning .opts{display:grid;gap:10px}
+.ovning .opt{text-align:left;font:inherit;background:#fff;border:2px solid var(--kant);border-radius:12px;padding:12px 14px;cursor:pointer;color:var(--norrsken)}
+.ovning .opt:hover{border-color:var(--blamussla)}
+.ovning .opt[aria-pressed=true].good{border-color:var(--knoppa);background:#e6ebde}
+.ovning .opt[aria-pressed=true].bad{border-color:var(--rosig);background:#e9d8d8}
+.ovning .fb{margin-top:14px;border-radius:0 12px 12px 0;padding:12px 16px;display:none}
+.ovning .fb.show{display:block}
+.ovning .fb.good{background:#e6ebde;border-left:6px solid var(--knoppa)}
+.ovning .fb.bad{background:#e9d8d8;border-left:6px solid var(--rosig)}
+.ovning .fb.info{background:#f7eed8;border-left:6px solid #dfbb62}
+.ovning .nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.ovning .btn{font:inherit;font-weight:bold;background:var(--norrsken);color:#fff;border:0;border-radius:10px;padding:11px 18px;cursor:pointer}
+.ovning .btn.sec{background:#fff;color:var(--norrsken);border:2px solid var(--norrsken)}
+.ovning .btn:disabled{opacity:.45;cursor:not-allowed}
+.ovning select,.ovning input[type=text],.ovning textarea{font:inherit;border:2px solid var(--kant);border-radius:8px;padding:6px 8px;background:#fff;color:var(--norrsken);max-width:100%}
+.ovning textarea{width:100%;min-height:80px}
+.ovning label{font-weight:bold}
+.ovning .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:760px){.ovning .grid2{grid-template-columns:1fr}}
+.ovning .pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.85rem;font-weight:bold}
+.ovning .ok{color:#576144}
+.ovning .no{color:#754646}
+.ovning .mono{font-family:Consolas,Menlo,monospace;background:var(--norrsken);color:#fff;border-radius:10px;padding:12px 14px;overflow-wrap:anywhere}
+.ovning table{border-collapse:collapse;width:100%}
+.ovning th,.ovning td{border:1px solid var(--kant);padding:7px 9px;text-align:left;vertical-align:top}
+.ovning th{background:var(--norrsken);color:#fff}
+.ovning .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.ovning footer{color:var(--dampad);font-size:.85rem;padding:10px 0 30px}
+@media(prefers-reduced-motion:reduce){.ovning *{transition:none!important}}
+.ovning h2{font-family:var(--typsnitt-rubrik);font-size:1.45rem;color:var(--norrsken);border-bottom:0;padding-bottom:0;margin:0 0 10px}
+.ovning h3{font-size:1.05rem;color:var(--norrsken);margin:16px 0 6px}
+.ovning p{margin:0 0 12px}
+.ovning ul,.ovning ol{margin:0 0 12px;padding-left:24px}
+.ovning h1{font-family:var(--typsnitt-rubrik);font-size:1.8rem;line-height:1.18;margin:0 0 10px;color:var(--norrsken);border-bottom:0;padding-bottom:0}
+.ovning footer{display:none}
+
+</style>
+<section class="card" aria-labelledby="rk-h"><h2 id="rk-h">Del 1: Ge varje rad rätt formatmall</h2>
+<p>Rapportutdraget kommer från en manuellt formaterad rapport. Välj formatmall för varje rad. Navigeringsfönstret visar vad Word skulle se.</p>
+<div class="grid2"><div><table><thead><tr><th scope="col">Rad i dokumentet</th><th scope="col">Formatmall</th></tr></thead><tbody id="rk-rows"></tbody></table>
+<div class="nav"><button class="btn" id="rk-check">Kontrollera</button><button class="btn sec" id="rk-reset">Återställ</button></div></div>
+<div><h3>Navigeringsfönstret</h3><div id="rk-nav" style="background:#fefcf6;border:1px solid var(--kant);border-radius:12px;padding:12px;min-height:200px" aria-live="polite"></div>
+<h3>Innehållsförteckning (automatisk)</h3><div id="rk-toc" style="background:#fff;border:1px solid var(--kant);border-radius:12px;padding:12px;font-size:.95rem"></div></div></div>
+<div class="fb" id="rk-fb" role="status" aria-live="polite"></div></section><section class="card" aria-labelledby="sc-h"><h2 id="sc-h">Beslutsträning</h2>
+<div id="sc-box"><div class="progress" id="sc-prog" aria-hidden="true"></div><p id="sc-count" style="color:var(--dampad);margin:0 0 6px"></p>
+<div class="scen" id="sc-text" tabindex="-1"></div><div class="opts" id="sc-opts"></div><div class="fb" id="sc-fb" role="status" aria-live="polite"></div>
+<div class="nav"><button class="btn" id="sc-next" disabled>Nästa</button></div></div>
+<div id="sc-done" hidden tabindex="-1"><p id="sc-score" style="font-weight:bold"></p><p>Gå tillbaka till Canvas och fortsätt med aktiviteten där du rättar hela rapporten i Word.</p><button class="btn sec" id="sc-restart">Börja om</button></div></section>
+<script>
+
+window.SCEN=[{"q": "Du får en rapport där alla rubriker är fet text i 16 punkter med formatmallen Normal. Beställaren vill ha en innehållsförteckning. Vad gör du först?", "o": ["Skriver innehållsförteckningen för hand med sidnummer", "Ger rubrikerna formatmallarna Rubrik 1 och Rubrik 2", "Gör rubrikerna ännu större så att de syns tydligare", "Infogar en automatisk innehållsförteckning direkt"], "a": 1, "f": ["En handskriven förteckning blir fel vid första ändring och bygger inte på strukturen.", "Rätt. Den automatiska innehållsförteckningen hämtar rubrikformatmallarna. Utan dem blir den tom.", "Storleken påverkar bara utseendet. Word ser fortfarande vanlig brödtext.", "Förteckningen blir tom eller ofullständig, eftersom inga rader har rubrikformatmall."]}, {"q": "Du tycker att Rubrik 1 ser för stor ut och funderar på att använda Rubrik 2 för kapitlen i stället. Vad är bäst?", "o": ["Använd Rubrik 2 för kapitel och Rubrik 3 för avsnitt", "Behåll Rubrik 1 för kapitel och ändra storleken i formatmallen", "Använd Normal med fet text för kapitlen", "Markera varje kapitelrubrik och minska storleken för hand"], "a": 1, "f": ["Nivåerna ska spegla strukturen. Kapitel är nivå 1 även om du vill att de ska se mindre ut.", "Rätt. Utseendet ändras i formatmallen, och strukturen behålls.", "Då försvinner kapitlen ur navigering och innehållsförteckning.", "Manuell ändring av varje rubrik är exakt det formatmallar ska ersätta, och den slås lätt ut vid nästa ändring av mallen."]}, {"q": "Kapitel 4 ska börja på ny sida. I dag finns tolv tomma rader före rubriken. Vad är den hållbara lösningen?", "o": ["Lägg till några fler tomma rader för säkerhets skull", "Ta bort de tomma raderna och använd sidbrytning eller Sidbrytning före", "Gör texten i slutet av kapitel 3 större så att den fyller sidan", "Exportera till PDF och kontrollera att det ser rätt ut där"], "a": 1, "f": ["Tomma rader flyttar sig när texten ovanför ändras.", "Rätt. En sidbrytning ligger kvar oavsett hur texten ovanför ändras. Sidbrytning före i formatmallen Rubrik 1 gör det för alla kapitel.", "Det ändrar innehållets utseende för att lösa ett strukturproblem och håller bara tills nästa ändring.", "PDF:en blir rätt just nu, men källfilen är fortfarande ömtålig."]}, {"q": "Fyra personer skriver olika kapitel i samma Word-fil i OneDrive. Rubrikerna ser olika ut i varje kapitel. Vilket arbetssätt förebygger problemet bäst?", "o": ["Var och en formaterar sitt kapitel så att man ser vem som skrivit vad", "Den som lämnar in formaterar om allt manuellt sista kvällen", "Gruppen kommer överens om formatmallarna innan skrivandet börjar och ändrar bara i mallarna", "Varje person skriver i en egen fil som klistras ihop i slutet"], "a": 2, "f": ["Upphovet syns bättre med versionshistorik eller kommentarer. Olika utseende gör rapporten inkonsekvent.", "Det är sårbart, tar lång tid och ger ofta missade rader precis före leverans.", "Rätt. Gemensamma formatmallar gör dokumentet konsekvent, och utseendet kan ändras på ett ställe.", "Ihopklistring tar med fyra olika uppsättningar formatering och skapar ofta dubbla formatmallar."]}, {"q": "En kurskamrat använder en skärmläsare och navigerar mellan rubriker med tangentbordet. Hens rapportutkast får du i retur med kommentaren ”jag hittar inte avsnitten”. Vad är den troligaste orsaken?", "o": ["Typsnittet är för litet", "Rubrikerna saknar rubrikformatmallar", "Dokumentet saknar sidnummer", "Rapporten är för lång"], "a": 1, "f": ["Typsnittsstorlek påverkar inte hur en skärmläsare hittar avsnitt.", "Rätt. Skärmläsare hoppar mellan rubriker utifrån formatmallarna. Utseende utan struktur går inte att navigera.", "Sidnummer hjälper vid utskrift men inte vid rubriknavigering.", "Längden är inget hinder om strukturen finns."]}, {"q": "Du har flyttat två kapitel och lagt till en figur. Om en timme ska rapporten sparas som PDF och skickas. Vad kontrollerar du sist?", "o": ["Att filnamnet innehåller ordet FINAL", "Att alla fält är uppdaterade, särskilt innehållsförteckningen", "Att alla rubriker är i versaler", "Att dokumentet är under tio sidor"], "a": 1, "f": ["Filnamn är viktiga (Modul 3), men FINAL säger inget om innehållet. Använd version och status i stället.", "Rätt. Innehållsförteckning och figurnummer är fält som behöver uppdateras innan export, annars kan sidnummer och numrering vara fel.", "Versaler är ett utseendeval och påverkar inte strukturen.", "Längden är inte ett kvalitetskriterium i sig."]}];
+const $=id=>document.getElementById(id);
+const RK=[["Energiutredning Byggnad B", "Rubrik", "Titelsidan har formatmallen Rubrik (titel). Den ska inte vara Rubrik 1, annars blir titeln ett kapitel i innehållsförteckningen."], ["Sammanfattning", "Rubrik 1", "Sammanfattningen är ett eget huvudavsnitt och ska synas i innehållsförteckningen. Den numreras ofta inte."], ["Rum 214 i Byggnad B har mätts under två veckor i januari 2026 …", "Normal", "Löpande text är Normal."], ["1 Inledning", "Rubrik 1", "Kapitelrubrik, nivå 1."], ["1.1 Bakgrund", "Rubrik 2", "Avsnitt i kapitel 1, nivå 2."], ["Fastighetsägaren har fått klagomål på att det är kallt …", "Normal", "Brödtext."], ["2 Metod", "Rubrik 1", "Kapitelrubrik."], ["2.1 Mätutrustning och placering", "Rubrik 2", "Avsnitt i Metod."], ["3 Resultat", "Rubrik 1", "Kapitelrubrik."], ["Figur 1. Temperatur i rum 214, 12–25 januari 2026.", "Beskrivning", "Figurtexter har formatmallen Beskrivning, så att de kan numreras och listas i en figurförteckning."], ["3.1 Temperatur under arbetstid", "Rubrik 2", "Avsnitt i Resultat. Om du valde Rubrik 3 har du hoppat över en nivå."], ["Referenser", "Rubrik 1", "Referenslistan är ett eget huvudavsnitt och ska gå att hitta i innehållsförteckningen."]];
+const STY=['Välj …','Rubrik','Rubrik 1','Rubrik 2','Rubrik 3','Normal','Beskrivning'];
+const rows=document.getElementById('rk-rows');
+RK.forEach((r,k)=>{const tr=document.createElement('tr');tr.innerHTML=`<td>${r[0]}</td><td><label class="sr" for="rk-s${k}">Formatmall för raden ${r[0]}</label><select id="rk-s${k}">${STY.map(s=>`<option>${s}</option>`).join('')}</select> <span id="rk-m${k}" aria-hidden="true"></span></td>`;rows.appendChild(tr);});
+function upd(){let nav='',toc='';RK.forEach((r,k)=>{const v=document.getElementById('rk-s'+k).value;
+ if(v.startsWith('Rubrik ')){const lvl=+v.slice(-1);nav+=`<div style="padding-left:${(lvl-1)*18}px;${lvl==1?'font-weight:bold':''}">▸ ${r[0]}</div>`;if(lvl<=2)toc+=`<div style="padding-left:${(lvl-1)*18}px">${r[0]} <span style="color:var(--dampad)">…… ${k+2}</span></div>`;}});
+ document.getElementById('rk-nav').innerHTML=nav||'<em>Inga rubriker hittades. Rader i Normal med fet text syns inte här.</em>';document.getElementById('rk-toc').innerHTML=toc||'<em>Tom: inga rubrikformatmallar.</em>';}
+document.querySelectorAll('#rk-rows select').forEach(s=>s.onchange=upd);upd();
+document.getElementById('rk-check').onclick=()=>{let ok=0,msg=[];RK.forEach((r,k)=>{const v=document.getElementById('rk-s'+k).value,m=document.getElementById('rk-m'+k);
+ if(v===r[1]){ok++;m.innerHTML='<span class="ok">✓</span>';}else{m.innerHTML='<span class="no">✗</span>';msg.push(`<li><strong>${r[0]}</strong>: ${v==='Välj …'?'inte vald':v+' stämmer inte'}. ${r[2]}</li>`);}});
+ const fb=document.getElementById('rk-fb');fb.className='fb show '+(ok===RK.length?'good':'bad');
+ fb.innerHTML=ok===RK.length?'<strong>Hela strukturen stämmer.</strong> Titta på navigeringsfönstret: det kan nu läsas som en innehållsförteckning. Fortsätt med beslutsträningen nedan.':`<strong>${ok} av ${RK.length} rätt.</strong><ul>${msg.join('')}</ul>`;};
+document.getElementById('rk-reset').onclick=()=>{document.querySelectorAll('#rk-rows select').forEach(s=>s.selectedIndex=0);document.querySelectorAll('[id^=rk-m]').forEach(m=>m.innerHTML='');document.getElementById('rk-fb').className='fb';upd();};
+
+const S=window.SCEN;let i=0,score=0,answered=[];
+
+function render(){const s=S[i];$('sc-prog').innerHTML=S.map((_,k)=>`<span class="dot ${k<i?'ok':(k==i?'cur':'')}"></span>`).join('');
+$('sc-count').textContent=`Scenario ${i+1} av ${S.length}`;$('sc-text').innerHTML=s.q;
+$('sc-opts').innerHTML=s.o.map((o,k)=>`<button class="opt" aria-pressed="false" data-k="${k}">${'ABCD'[k]}. ${o}</button>`).join('');
+$('sc-fb').className='fb';$('sc-fb').innerHTML='';$('sc-next').disabled=true;
+document.querySelectorAll('#sc-opts .opt').forEach(b=>b.onclick=()=>choose(+b.dataset.k));$('sc-text').focus();}
+function choose(k){const s=S[i];if(answered[i]===undefined){answered[i]=k;if(k===s.a)score++;}
+document.querySelectorAll('#sc-opts .opt').forEach(b=>{const kk=+b.dataset.k;b.setAttribute('aria-pressed',kk===k);b.classList.toggle('good',kk===k&&k===s.a);b.classList.toggle('bad',kk===k&&k!==s.a)});
+const fb=$('sc-fb');fb.className='fb show '+(k===s.a?'good':'bad');fb.innerHTML=(k===s.a?'<strong>Bra val.</strong> ':'<strong>Inte riktigt.</strong> ')+s.f[k]+(k!==s.a?'<br><em>Försök igen, eller gå vidare och läs återkopplingen för rätt svar.</em>':'');
+$('sc-next').disabled=false;}
+$('sc-next').onclick=()=>{if(i<S.length-1){i++;render();}else{$('sc-box').hidden=true;$('sc-done').hidden=false;$('sc-score').textContent=`Du valde rätt direkt i ${score} av ${S.length} scenarier.`;$('sc-done').focus();}};
+$('sc-restart').onclick=()=>{i=0;score=0;answered=[];$('sc-box').hidden=false;$('sc-done').hidden=true;render();};
+render();
+
+
+</script>
+</div>
 <div><h3>Kontrollera ditt lärande</h3><div>Kan du förklara varför en fet, stor rad i Normal inte syns i navigeringsfönstret? Kan du säga vilken rubriknivå ett avsnitt ska ha utan att titta på utseendet?</div></div>
 </div>
 

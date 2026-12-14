@@ -19,8 +19,152 @@
 </div>
 <div class="panel">
 <h2>Så gör du</h2>
-<ol><li>Öppna Datadetektiven med knappen nedan.</li><li>Del 1: Klicka på varje cell eller rad som du tror innehåller ett kvalitetsfel. Tryck sedan på Granska.</li><li>Läs förklaringen till varje fel, även de du hittade.</li><li>Del 2: Gör sex beslutsscenarier om datatyper, format och saknade värden.</li></ol>
-<div><a href="../../files/block-c/M11_Datadetektiven.html">Öppna Datadetektiven (interaktiv HTML-fil)</a></div>
+<ol><li>Öppna Datadetektiven direkt nedan på sidan.</li><li>Del 1: Klicka på varje cell eller rad som du tror innehåller ett kvalitetsfel. Tryck sedan på Granska.</li><li>Läs förklaringen till varje fel, även de du hittade.</li><li>Del 2: Gör sex beslutsscenarier om datatyper, format och saknade värden.</li></ol>
+<div class="ovning">
+<style>
+.ovning{--norrsken:#152938;--brons:#836344;--blamussla:#476D88;--mint:#6EAEB9;--rosig:#A86465;--knoppa:#9FB07C;--honung:#DFBB62;--morgonsol:#F7E2AA;--bg:#fefcf6;--kant:#d0d4d7;--dampad:#5b6973}
+.ovning *{box-sizing:border-box}
+.ovning body{margin:0;background:var(--bg);color:var(--norrsken);font-family:Arial,Helvetica,sans-serif;line-height:1.6;font-size:17px}
+.ovning a{color:var(--blamussla)}
+.ovning :focus-visible{outline:3px solid var(--honung);outline-offset:3px}
+.ovning .skip{position:absolute;left:-999px}
+.ovning .skip:focus{left:12px;top:12px;background:#fff;padding:8px;z-index:9}
+.ovning .top{background:var(--norrsken);color:#fff;padding:10px 0;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase}
+.ovning .wrap{width:min(1000px,calc(100% - 28px));margin:auto}
+.ovning .hero{background:var(--norrsken);color:#fff;padding:34px 0 40px;position:relative;overflow:hidden}
+.ovning .hero:before{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:var(--mint);opacity:.85;right:-70px;top:-110px}
+.ovning .hero:after{content:"";position:absolute;width:120px;height:120px;border-radius:50%;background:var(--rosig);opacity:.9;right:150px;bottom:-80px}
+.ovning .eyebrow{color:var(--morgonsol);font-weight:bold;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem}
+.ovning h1{font-family:Georgia,serif;font-size:clamp(1.9rem,5vw,3rem);margin:.3rem 0 .6rem;max-width:760px;line-height:1.15}
+.ovning .lead{max-width:720px;color:rgba(255,255,255,.9);font-size:1.1rem;margin:0}
+.ovning .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.ovning .badge{border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:5px 11px;font-size:.82rem}
+.ovning .ovningmain{padding:26px 0 60px}
+.ovning .card{background:#fff;border:1px solid var(--kant);border-radius:16px;padding:22px;margin:0 0 20px;box-shadow:0 10px 28px rgba(21,41,56,.08)}
+.ovning .card h2{font-family:Georgia,serif;margin:0 0 10px;font-size:1.45rem}
+.ovning .card h3{margin:16px 0 6px;font-size:1.05rem}
+.ovning .progress{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 16px}
+.ovning .dot{width:30px;height:8px;border-radius:6px;background:var(--kant)}
+.ovning .dot.ok{background:var(--knoppa)}
+.ovning .dot.cur{background:var(--blamussla)}
+.ovning .scen{font-size:1.08rem;background:#d1dae1;border-left:6px solid var(--blamussla);border-radius:0 12px 12px 0;padding:14px 16px;margin:0 0 14px}
+.ovning .opts{display:grid;gap:10px}
+.ovning .opt{text-align:left;font:inherit;background:#fff;border:2px solid var(--kant);border-radius:12px;padding:12px 14px;cursor:pointer;color:var(--norrsken)}
+.ovning .opt:hover{border-color:var(--blamussla)}
+.ovning .opt[aria-pressed=true].good{border-color:var(--knoppa);background:#e6ebde}
+.ovning .opt[aria-pressed=true].bad{border-color:var(--rosig);background:#e9d8d8}
+.ovning .fb{margin-top:14px;border-radius:0 12px 12px 0;padding:12px 16px;display:none}
+.ovning .fb.show{display:block}
+.ovning .fb.good{background:#e6ebde;border-left:6px solid var(--knoppa)}
+.ovning .fb.bad{background:#e9d8d8;border-left:6px solid var(--rosig)}
+.ovning .fb.info{background:#f7eed8;border-left:6px solid #dfbb62}
+.ovning .nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.ovning .btn{font:inherit;font-weight:bold;background:var(--norrsken);color:#fff;border:0;border-radius:10px;padding:11px 18px;cursor:pointer}
+.ovning .btn.sec{background:#fff;color:var(--norrsken);border:2px solid var(--norrsken)}
+.ovning .btn:disabled{opacity:.45;cursor:not-allowed}
+.ovning select,.ovning input[type=text],.ovning textarea{font:inherit;border:2px solid var(--kant);border-radius:8px;padding:6px 8px;background:#fff;color:var(--norrsken);max-width:100%}
+.ovning textarea{width:100%;min-height:80px}
+.ovning label{font-weight:bold}
+.ovning .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:760px){.ovning .grid2{grid-template-columns:1fr}}
+.ovning .pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.85rem;font-weight:bold}
+.ovning .ok{color:#576144}
+.ovning .no{color:#754646}
+.ovning .mono{font-family:Consolas,Menlo,monospace;background:var(--norrsken);color:#fff;border-radius:10px;padding:12px 14px;overflow-wrap:anywhere}
+.ovning table{border-collapse:collapse;width:100%}
+.ovning th,.ovning td{border:1px solid var(--kant);padding:7px 9px;text-align:left;vertical-align:top}
+.ovning th{background:var(--norrsken);color:#fff}
+.ovning .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.ovning footer{color:var(--dampad);font-size:.85rem;padding:10px 0 30px}
+@media(prefers-reduced-motion:reduce){.ovning *{transition:none!important}}
+.ovning .dt td,.ovning .dt th{font-size:.92rem;padding:0}
+.ovning .dt td button{all:unset;display:block;width:100%;box-sizing:border-box;padding:6px 8px;cursor:pointer;min-height:1.6em}
+.ovning .dt td button:focus-visible{outline:3px solid var(--honung)}
+.ovning .dt td.mark{background:#f7eed8}
+.ovning .dt td.hit{background:#e6ebde}
+.ovning .dt td.miss{box-shadow:inset 0 0 0 3px var(--honung)}
+.ovning .dt td.fp{background:#e9d8d8}
+.ovning .tw{overflow-x:auto}
+.ovning .row{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin:10px 0}
+.ovning .row>div{min-width:150px}
+.ovning .legend{font-size:.85rem;color:var(--dampad)}
+.ovning .grid td,.ovning .grid th{text-align:right;font-family:Consolas,Menlo,monospace}
+.ovning .grid td.okc{background:#e6ebde}
+.ovning .grid td.badc{background:#e9d8d8}
+.ovning .res{font-size:1.3rem;font-weight:bold}
+.ovning .chk li{margin:3px 0}
+.ovning .sv{font-family:Consolas,Menlo,monospace;background:#d1dae1;border-radius:6px;padding:2px 6px}
+.ovning fieldset{border:1px solid var(--kant);border-radius:10px;padding:8px 12px;margin:0}
+.ovning legend{font-weight:bold;padding:0 4px}
+.ovning .chart{background:#fff;border:1px solid var(--kant);border-radius:12px;padding:8px}
+
+
+.ovning h2{font-family:var(--typsnitt-rubrik);font-size:1.45rem;color:var(--norrsken);border-bottom:0;padding-bottom:0;margin:0 0 10px}
+.ovning h3{font-size:1.05rem;color:var(--norrsken);margin:16px 0 6px}
+.ovning p{margin:0 0 12px}
+.ovning ul,.ovning ol{margin:0 0 12px;padding-left:24px}
+.ovning h1{font-family:var(--typsnitt-rubrik);font-size:1.8rem;line-height:1.18;margin:0 0 10px;color:var(--norrsken);border-bottom:0;padding-bottom:0}
+.ovning footer{display:none}
+
+</style>
+<section class="card" aria-labelledby="d1-h"><h2 id="d1-h">Del 1: Hitta felen</h2>
+<p>Tabellen är ett utdrag ur Byggnad B:s energidata. Den innehåller <strong>sju kvalitetsfel</strong>. Klicka på varje cell du tror är fel (klicka igen för att avmarkera). Är en hel rad fel räcker det att markera en cell i den. Tryck sedan på <strong>Granska</strong>.</p>
+<div class="tw"><table class="dt" id="dt"><caption class="sr">Energidata med markerbara celler</caption></table></div>
+<p class="legend">Gult = markerad av dig. Efter granskning: grönt = rätt hittat, gul ram = missat fel, rött = inget fel.</p>
+<div class="nav"><button class="btn" id="dt-check">Granska</button><button class="btn sec" id="dt-reset">Börja om</button></div>
+<div class="fb" id="dt-fb" role="status" aria-live="polite"></div></section>
+<section class="card" aria-labelledby="sc-h"><h2 id="sc-h">Del 2: Beslutsträning</h2><p>Sex situationer om format, datatyper och saknade värden. Välj det bästa arbetssättet.</p>
+<div id="sc-box"><div class="progress" id="sc-prog" aria-hidden="true"></div><p id="sc-count" style="color:var(--dampad);margin:0 0 6px"></p>
+<div class="scen" id="sc-text" tabindex="-1"></div><div class="opts" id="sc-opts"></div><div class="fb" id="sc-fb" role="status" aria-live="polite"></div>
+<div class="nav"><button class="btn" id="sc-next" disabled>Nästa</button></div></div>
+<div id="sc-done" hidden tabindex="-1"><p id="sc-score" style="font-weight:bold"></p><p>Gå tillbaka till Canvas och använd det du tränat när du granskar övningsfilen på sidan 7.</p><button class="btn sec" id="sc-restart">Börja om</button></div></section>
+<script>
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+
+function scenarios(S, ids){
+  let i=0,score=0,answered=[];
+  const g=id=>document.getElementById(ids+'-'+id);
+  function render(){const s=S[i];g('prog').innerHTML=S.map((_,k)=>`<span class="dot ${k<i?'ok':(k==i?'cur':'')}"></span>`).join('');
+    g('count').textContent=`Scenario ${i+1} av ${S.length}`;g('text').innerHTML=s.q;
+    g('opts').innerHTML=s.o.map((o,k)=>`<button class="opt" aria-pressed="false" data-k="${k}">${'ABCD'[k]}. ${o}</button>`).join('');
+    g('fb').className='fb';g('fb').innerHTML='';g('next').disabled=true;
+    g('opts').querySelectorAll('.opt').forEach(b=>b.onclick=()=>choose(+b.dataset.k));}
+  function choose(k){const s=S[i];if(answered[i]===undefined){answered[i]=k;if(k===s.a)score++;}
+    g('opts').querySelectorAll('.opt').forEach(b=>{const kk=+b.dataset.k;b.setAttribute('aria-pressed',kk===k);b.classList.toggle('good',kk===k&&k===s.a);b.classList.toggle('bad',kk===k&&k!==s.a)});
+    const fb=g('fb');fb.className='fb show '+(k===s.a?'good':'bad');fb.innerHTML=(k===s.a?'<strong>Bra val.</strong> ':'<strong>Inte riktigt.</strong> ')+s.f[k]+(k!==s.a?'<br><em>Försök igen, eller gå vidare och läs återkopplingen för rätt svar.</em>':'');
+    g('next').disabled=false;}
+  g('next').onclick=()=>{if(i<S.length-1){i++;render();g('text').focus();}else{g('box').hidden=true;g('done').hidden=false;g('score').textContent=`Du valde rätt på första försöket i ${score} av ${S.length} scenarier.`;g('done').focus();}};
+  g('restart').onclick=()=>{i=0;score=0;answered=[];g('box').hidden=false;g('done').hidden=true;render();};
+  render();
+}
+
+window.COLS=["Datum", "Rum", "Rumstyp", "Innetemp_medel_C", "Innetemp_min_C", "CO2_max_ppm", "El_kWh"];
+window.ROWS=[["2026-01-13", "B114", "Kontor", "21,6 °C", "19,6", "820", "6,4"], ["2026-01-13", "B205", "Mötesrum", "21,2", "19,2", "1 150", "2,8"], ["2026-01-13", "B214", "Kontor", "20,5", "18,6", "960", "6,6"], ["2026-01-14", "B205", "Mötesrum", "21,3", "19,4", "1 180", "3,1"], ["2026-01-14", "B205", "Mötesrum", "21,3", "19,4", "1 180", "3,1"], ["2026-01-14", "B214", "Kontor", "20,6", "18,8", "940", "5,7"], ["2026-01-16", "B101", "Labb", "20,7", "18,8", "−999", "19,2"], ["2026-01-16", "B 214", "Kontor", "20,5", "18,6", "1 010", "6,3"], ["2026-01-17", "B214", "Kontor", "18,6", "16,6", "440", "4,8"], ["2026-01-20", "B310", "Datorsal", "21,0", "19,1", "1 230", "13 650"], ["2026-01-21", "B220", "Kontor", "216", "19,8", "900", "6,1"], ["2026-01-22", "B214", "Kontor", "20,5", "", "970", "6,2"], ["2026-01-24", "B310", "Datorsal", "19,2", "17,3", "0", "11,4"], ["2026-01-24", "B220", "Kontor", "19,5", "17,6", "440", "4,6"]];
+window.ERR=[[0, 3, "Tal lagrat som text", "Enheten står i cellen. Excel läser ”21,6 °C” som text, och SUMMA och MEDEL hoppar över värdet utan varning. Enheten hör hemma i kolumnrubriken."], [4, -1, "Dubblett", "Raden för B205 den 14 januari förekommer två gånger. Dubbletter blåser upp summor och antal. Sortera på Datum och Rum för att hitta dem."], [6, 5, "Felkod som tal", "−999 betyder ”saknas” i loggersystemet men räknas som ett tal. Ett enda sådant värde drar ned veckans CO₂-medelvärde med flera hundra ppm. Ersätt med tom cell."], [7, 1, "Inkonsekvent kategori", "”B 214” med mellanslag är inte samma sak som ”B214” för ett filter eller en villkorsfunktion. Raden försvinner när du räknar på rummet."], [9, 6, "Enhetsfel", "13 650 är cirka tusen gånger större än datorsalens normala 11–14 kWh per dygn. Värdet är troligen i Wh. Dividera med 1 000 och logga ändringen."], [10, 3, "Orimligt värde", "216 °C är fysiskt omöjligt i ett kontor. Decimalkommat har troligen fallit bort (21,6). Rätta bara om orsaken är uppenbar, och dokumentera."], [12, 5, "Givarfel", "CO₂-halten kan inte vara 0 ppm. Utomhusluft har cirka 420 ppm. Värdet är ett givarfel och ska markeras som saknat."]];
+window.NOTERR={"11,4": "Tom cell är korrekt sätt att markera ett saknat värde. Det är inget fel, men det ska noteras i kvalitetsloggen.", "8,3": "Lördag 17 januari. Lägre temperatur på helgen är normalt eftersom värmen sänks. Kontrollera Dagtyp innan du kallar ett värde orimligt.", "8,5": "Lördag: ingen närvaro, så CO₂-halten är nära utomhusnivån. Rimligt."};
+window.SCEN=[{"q": "En CSV-fil från ventilationssystemet hamnar i en enda kolumn när du dubbelklickar på den. Vad gör du?", "o": ["Delar upp texten för hand med Text till kolumner och skriver om decimalerna", "Importerar via Data och Från text/CSV och väljer avgränsare och teckenkodning", "Ber leverantören skicka en xlsx-fil i stället", "Sparar filen som xlsx och öppnar den igen"], "a": 1, "f": ["Det kan fungera men tar tid och riskerar fel i decimaler och datum.", "Rätt. I importen ser du en förhandsvisning och väljer avgränsare, decimaltecken och kodning innan något hamnar i bladet.", "Ibland möjligt, men CSV är ett normalt utbytesformat som du behöver kunna hantera.", "Då sparas felet. Strukturen måste rättas vid importen."]}, {"q": "En givare har varit ur funktion i tre dygn. Hur ska de tre dygnen se ut i datan?", "o": ["0 i temperaturkolumnen", "Medelvärdet av dygnen före och efter", "Tomma celler och en rad i kvalitetsloggen", "Texten ”givarfel” i temperaturkolumnen"], "a": 2, "f": ["0 °C är ett mätvärde. Det drar ned medelvärdet kraftigt.", "Det skapar data som aldrig mätts och döljer att något saknas.", "Rätt. Funktionerna hoppar över tomma celler, och loggen förklarar varför.", "Text i en talkolumn gör kolumnen blandad. Notera orsaken i loggen i stället."]}, {"q": "Formeln =MEDEL(D2:D85) ger 20,9. ANTAL(D2:D85) ger 82 men det finns 84 rader. Vad är troligast?", "o": ["Två celler är tomma eller innehåller text", "Excel räknar fel på stora områden", "Två värden är negativa", "Medelvärdet avrundas"], "a": 0, "f": ["Rätt. ANTAL räknar bara tal. Kontrollera de två cellerna: saknat värde eller tal lagrat som text?", "Excel räknar inte fel på 84 celler. Skillnaden beror på datan.", "Negativa tal är tal och räknas av ANTAL.", "Avrundning påverkar inte ANTAL."]}, {"q": "Du ska lämna över två veckors mätdata till en kollega som analyserar i Python. Vad skickar du?", "o": ["En xlsx med dina diagram och formler", "En PDF med tabellen", "En CSV med rådata och en datadictionary med kolumner och enheter", "En skärmbild av tabellen"], "a": 2, "f": ["Fungerar, men formler och diagram är inte det kollegan behöver, och rådata blandas med analys.", "En PDF är ett leveransformat för läsning. Datan måste skrivas av eller extraheras.", "Rätt. CSV läses av alla verktyg, och datadictionaryn förklarar vad varje kolumn betyder.", "En bild av data är inte data."]}, {"q": "Rådata har kolumnerna Rum, jan, feb, mar med temperaturer. Du vill kunna filtrera på månad. Vad gör du?", "o": ["Lägger till en kolumn per månad till", "Gör om tabellen till lång form: Rum, Månad, Temperatur", "Färgar varje månad med en egen färg", "Gör tre separata blad, ett per månad"], "a": 1, "f": ["Det gör tabellen ännu bredare och svårare att filtrera.", "Rätt. Månad är en variabel och ska vara en kolumn. En rad per rum och månad.", "Färg är inte data och syns inte för filter eller formler.", "Då måste varje beräkning göras tre gånger."]}, {"q": "Förvaltaren vill att du ”rättar” rådatafilen direkt så att den blir snygg. Vad gör du?", "o": ["Rättar originalet, det är ju bättre data", "Låter allt vara som det är", "Raderar de rader som ser konstiga ut", "Behåller originalet, rättar i en kopia och dokumenterar varje ändring"], "a": 3, "f": ["Då går det inte att visa vad som ändrats eller gå tillbaka.", "Felen finns kvar och ger fel analys.", "Att radera utan dokumentation gör analysen omöjlig att granska.", "Rätt. Rådata är orörd, kopian är rättad och loggen gör det spårbart."]}];
+
+const COLS=window.COLS,ROWS=window.ROWS,ERR=window.ERR,NOTERR=window.NOTERR;
+const T=$('dt');let marked=new Set(),checked=false;
+T.innerHTML='<thead><tr><th scope="col">Rad</th>'+COLS.map(c=>`<th scope="col">${c}</th>`).join('')+'</tr></thead><tbody>'+ROWS.map((r,i)=>`<tr><th scope="row" style="background:#fefcf6;color:#152938;padding:6px 8px">${i+2}</th>`+r.map((v,j)=>`<td data-r="${i}" data-c="${j}"><button aria-pressed="false" aria-label="Rad ${i+2}, ${COLS[j]}: ${v===''?'tom cell':esc(v)}">${v===''?'&nbsp;':esc(v)}</button></td>`).join('')+'</tr>').join('')+'</tbody>';
+T.querySelectorAll('td button').forEach(b=>b.onclick=()=>{if(checked)return;const td=b.parentElement,k=td.dataset.r+','+td.dataset.c;if(marked.has(k)){marked.delete(k);td.classList.remove('mark');b.setAttribute('aria-pressed','false');}else{marked.add(k);td.classList.add('mark');b.setAttribute('aria-pressed','true');}});
+function isErr(r,c){return ERR.findIndex(e=>e[0]==r&&(e[1]==-1||e[1]==c));}
+$('dt-check').onclick=()=>{checked=true;const found=new Set();const fps=[];
+ marked.forEach(k=>{const [r,c]=k.split(',').map(Number);const e=isErr(r,c);const td=T.querySelector(`td[data-r="${r}"][data-c="${c}"]`);td.classList.remove('mark');if(e>=0){found.add(e);td.classList.add('hit');}else{td.classList.add('fp');fps.push([r,c]);}});
+ ERR.forEach((e,k)=>{if(!found.has(k)){const td=T.querySelector(`td[data-r="${e[0]}"][data-c="${e[1]<0?0:e[1]}"]`);td.classList.add('miss');}});
+ let h=`<p><strong>Du hittade ${found.size} av ${ERR.length} fel.</strong> ${found.size>=5?'Bra, det räcker långt i aktiviteten på sidan 7.':'Läs förklaringarna och leta efter samma typ av fel i övningsfilen.'}</p><ul class="chk">`;
+ ERR.forEach((e,k)=>{h+=`<li>${found.has(k)?'✔':'○'} <strong>Rad ${e[0]+2}: ${e[2]}.</strong> ${e[3]}</li>`;});h+='</ul>';
+ if(fps.length){h+='<p><strong>Markerat men inte fel:</strong></p><ul class="chk">'+fps.map(([r,c])=>`<li>Rad ${r+2}, ${COLS[c]}: ${NOTERR[r+','+c]||'Värdet är rimligt i sitt sammanhang.'}</li>`).join('')+'</ul>';}
+ const fb=$('dt-fb');fb.className='fb show '+(found.size>=5?'good':'info');fb.innerHTML=h;fb.focus&&fb.setAttribute('tabindex','-1');};
+$('dt-reset').onclick=()=>{checked=false;marked.clear();T.querySelectorAll('td').forEach(td=>{td.className='';td.firstChild.setAttribute('aria-pressed','false');});$('dt-fb').className='fb';$('dt-fb').innerHTML='';};
+scenarios(window.SCEN,'sc');
+
+
+
+</script>
+</div>
 <div><h3>Kontrollera ditt lärande</h3><div>Kan du förklara varför −999 är farligare än en tom cell? Kan du säga vilka fel som går att se med blotta ögat och vilka som kräver sortering eller filter?</div></div>
 </div>
 
