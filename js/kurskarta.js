@@ -5,6 +5,7 @@
   var NINETY = 90 * 24 * 3600 * 1000;
   var scriptSrc = ((document.currentScript && document.currentScript.src) || "").split("?")[0].split("#")[0];
   var BASE = /js\/kurskarta\.js$/.test(scriptSrc) ? scriptSrc.replace(/js\/kurskarta\.js$/, "") : scriptSrc.replace(/[^/]*$/, "");
+  var VER = "20261217";
   var BLOCKCOLOR = { "block-a": "#6EAEB9", "block-b": "#476D88", "block-c": "#DFBB62", "block-d": "#A86465", "repetition": "#9FB07C" };
 
   function loadStore() {
@@ -15,12 +16,12 @@
     } catch (e) { return { quiz: {} }; }
   }
   function loadModules() {
-    return fetch(BASE + "data/modules.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+    return fetch(BASE + "data/modules.json?v=" + VER, { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
       .then(function (j) {
         if (j) return j;
         return new Promise(function (resolve) {
           var s = document.createElement("script");
-          s.src = BASE + "data/modules.js";
+          s.src = BASE + "data/modules.js?v=" + VER;
           s.onload = function () { resolve(window.A323TG_MODULES || null); };
           s.onerror = function () { resolve(null); };
           document.head.appendChild(s);

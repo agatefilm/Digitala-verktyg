@@ -3,6 +3,7 @@
   "use strict";
   var scriptSrc = ((document.currentScript && document.currentScript.src) || "").split("?")[0].split("#")[0];
   var BASE = /js\/main\.js$/.test(scriptSrc) ? scriptSrc.replace(/js\/main\.js$/, "") : scriptSrc.replace(/[^/]*$/, "");
+  var VER = "20261217";
   var KEY = "a323tg:v2";
   var OLDKEY = "a323tg:v1";
   var NINETY_DAYS = 90 * 24 * 3600 * 1000;
@@ -11,7 +12,7 @@
   var store = null;
 
   function loadJSON(url) {
-    return fetch(url).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    return fetch(url, { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
   }
   function loadScriptOnce(src) {
     return new Promise(function (resolve) {
@@ -265,7 +266,7 @@
     }
     var sb = document.querySelector("[data-kronox]");
     if (sb) {
-      var su = config.kronox || "";
+      var su = (config.kurs && config.kurs.kronox) || config.kronox || "";
       if (/^https:\/\//i.test(su)) { sb.setAttribute("href", su); sb.setAttribute("target", "_blank"); sb.setAttribute("rel", "noopener"); }
       else if (config.canvas && /^https:\/\//i.test(config.canvas.start || "")) sb.setAttribute("href", config.canvas.start);
       else sb.setAttribute("href", "#");
@@ -493,10 +494,10 @@
     document.addEventListener("a323tg:quizdone", function () { store = loadStore(); refreshProgressUI(); });
     window.addEventListener("pageshow", function () { store = loadStore(); refreshProgressUI(); });
     window.addEventListener("focus", function () { store = loadStore(); refreshProgressUI(); });
-    Promise.all([loadJSON(BASE + "config.json"), loadJSON(BASE + "data/modules.json")]).then(function (res) {
+    Promise.all([loadJSON(BASE + "config.json?v=" + VER), loadJSON(BASE + "data/modules.json?v=" + VER)]).then(function (res) {
       var tasks = [];
-      if (!res[0]) tasks.push(loadScriptOnce(BASE + "data/config.js").then(function () { res[0] = window.A323TG_CONFIG || null; }));
-      if (!res[1]) tasks.push(loadScriptOnce(BASE + "data/modules.js").then(function () { res[1] = window.A323TG_MODULES || null; }));
+      if (!res[0]) tasks.push(loadScriptOnce(BASE + "data/config.js?v=" + VER).then(function () { res[0] = window.A323TG_CONFIG || null; }));
+      if (!res[1]) tasks.push(loadScriptOnce(BASE + "data/modules.js?v=" + VER).then(function () { res[1] = window.A323TG_MODULES || null; }));
       return Promise.all(tasks).then(function () { return res; });
     }).then(function (res) {
       config = res[0] || {};
