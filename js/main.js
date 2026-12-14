@@ -342,8 +342,10 @@
     if (oldChip) oldChip.remove();
     var chip = document.createElement("span");
     chip.className = "profilechip";
+    var mainPart = document.createElement("span");
+    mainPart.className = "chipmain";
     var done = quizDoneCount();
-    chip.appendChild(document.createTextNode("Moduler klara: " + done + "/21 "));
+    mainPart.appendChild(document.createTextNode("Moduler klara: " + done + "/21 "));
     var bar = document.createElement("span");
     bar.className = "chipbar";
     bar.setAttribute("role", "progressbar");
@@ -354,8 +356,8 @@
     var fill = document.createElement("span");
     fill.style.width = Math.round(done / 21 * 100) + "%";
     bar.appendChild(fill);
-    chip.appendChild(bar);
-    chip.appendChild(document.createTextNode(" · "));
+    mainPart.appendChild(bar);
+    mainPart.appendChild(document.createTextNode(" · "));
     var nextMod = null;
     if (modulesData) {
       modulesData.moduler.forEach(function (mod) {
@@ -367,15 +369,14 @@
       a.href = moduleStart(nextMod);
       a.textContent = "Fortsätt · Modul " + nextMod.num;
       a.className = "btn small";
-      chip.appendChild(a);
+      mainPart.appendChild(a);
     } else if (modulesData) {
-      chip.appendChild(document.createTextNode("Alla 21 quiz klara ✓"));
+      mainPart.appendChild(document.createTextNode("Alla 21 quiz klara ✓"));
     }
+    mainPart.appendChild(document.createTextNode(" · "));
+    chip.appendChild(mainPart);
     var cb = codeBox();
-    if (cb) {
-      chip.appendChild(document.createTextNode(" · "));
-      chip.appendChild(cb);
-    }
+    if (cb) chip.appendChild(cb);
     header.appendChild(chip);
   }
   function indexExtras() {

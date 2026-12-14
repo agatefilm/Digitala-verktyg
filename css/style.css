@@ -239,15 +239,14 @@ ul.checks li.no:before{content:"✗";color:var(--rosig)}
   /* Header döljs i mobiläge, utom på startsidan (body.start) där progressionkoden ska synas */
   .site-top{display:none}
   body.start .site-top{display:block}
-  body.start .site-top .wrap{min-height:0;padding:5px 12px;gap:8px}
-  body.start .site-top .brand{font-size:.72rem}
-  body.start .profilechip{white-space:normal;font-size:11px;padding:3px 9px;gap:6px;border-radius:12px}
-  body.start .chipbar{width:56px;height:6px}
-  body.start .profilechip .btn.small{font-size:11px;padding:3px 8px}
-  body.start .codebox{gap:4px}
+  body.start .site-top .wrap{min-height:0;padding:5px 12px;justify-content:flex-end}
+  body.start .site-top .brand{display:none}
+  body.start .profilechip{border:none;background:none;padding:0;gap:0;white-space:nowrap}
+  body.start .profilechip .chipmain{display:none}
+  body.start .codebox{gap:0}
   body.start .codelabel{display:none}
+  body.start .codecopy{display:none}
   body.start .codeinput{width:96px;font-size:16px;padding:3px 5px}
-  body.start .codecopy{font-size:11px;padding:3px 7px}
   .pagewrap{padding:6px 16px 22px;margin:16px auto 10px}
   .homehero{flex-direction:column;text-align:center;gap:18px;padding:30px 20px}
   .homehero .logo{flex:none}
@@ -420,6 +419,7 @@ td.badc{background:var(--fel-bakgrund)}
 .site-top .pagenav{position:static;top:auto;background:transparent;padding:0;box-shadow:none}
 .profilechip{border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 12px;background:rgba(255,255,255,.14);white-space:nowrap;font-size:12px}
 .profilechip a{color:var(--morgonsol);font-weight:bold;text-decoration:none}
+.chipmain{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
 img{max-width:100%;height:auto}
 .site-top .wrap{width:100%;max-width:none;padding:6px 18px;box-sizing:border-box}
 .quizcta{margin:26px 0 10px}
