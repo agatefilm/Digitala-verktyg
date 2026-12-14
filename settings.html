@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Inställningar · A323TG Digitala verktyg</title>
-<link rel="stylesheet" href="css/style.css?v=20261217">
+<link rel="stylesheet" href="css/style.css?v=20261218">
 </head>
 <body>
 <a class="skip" href="#main">Hoppa till innehållet</a>
@@ -29,6 +29,8 @@
 
 <h2>Länkar till Canvas</h2>
 <p><label>Canvas startsida <input type="url" id="f_canvas_start" placeholder="https://hb.instructure.com/..."></label></p>
+<p><label>Checkpoints översikt (startsidan) <input type="url" id="f_checkpoints" placeholder="https://hb.instructure.com/courses/.../quizzes"></label></p>
+<p><label>Inlämningar översikt (startsidan) <input type="url" id="f_inlamningar" placeholder="https://hb.instructure.com/courses/.../assignments"></label></p>
 <p><label>Inlämning 1 i Canvas <input type="url" id="f_inlamning_1"></label></p>
 <p><label>Inlämning 2 i Canvas <input type="url" id="f_inlamning_2"></label></p>
 <p><label>Inlämning 3 i Canvas <input type="url" id="f_inlamning_3"></label></p>
@@ -58,7 +60,7 @@
   var modulesData = null;
   var KEYMAP = {
     f_kurs: ["kurs", "kod"], f_kursnamn: ["kurs", "namn"], f_kursar: ["kurs", "ar"], f_hp: ["kurs", "hp"], f_bas_url: ["kurs", "bas_url"], f_schema: ["kurs", "kronox"],
-    f_canvas_start: ["canvas", "start"], f_inlamning_1: ["canvas", "inlamning_1"], f_inlamning_2: ["canvas", "inlamning_2"],
+    f_canvas_start: ["canvas", "start"], f_checkpoints: ["canvas", "checkpoints"], f_inlamningar: ["canvas", "inlamningar"], f_inlamning_1: ["canvas", "inlamning_1"], f_inlamning_2: ["canvas", "inlamning_2"],
     f_inlamning_3: ["canvas", "inlamning_3"], f_ovningstenta: ["canvas", "ovningstenta"],
     f_checkpoint_a: ["canvas", "checkpoint_a"], f_checkpoint_b: ["canvas", "checkpoint_b"], f_checkpoint_c: ["canvas", "checkpoint_c"],
     f_checkpoint_d: ["canvas", "checkpoint_d"]
@@ -125,8 +127,8 @@
   }
   function status(msg) { document.getElementById("status").textContent = msg; }
   Promise.all([
-    fetch("config.json?v=20261217", { cache: "no-cache" }).then(function (r) { return r.json(); }),
-    fetch("data/modules.json?v=20261217", { cache: "no-cache" }).then(function (r) { return r.json(); })
+    fetch("config.json?v=20261218", { cache: "no-cache" }).then(function (r) { return r.json(); }),
+    fetch("data/modules.json?v=20261218", { cache: "no-cache" }).then(function (r) { return r.json(); })
   ]).then(function (res) {
     config = res[0]; modulesData = res[1];
     fillForm();

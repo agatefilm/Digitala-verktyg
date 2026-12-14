@@ -8,6 +8,8 @@
     "kronox": "https://schema.hb.se/setup/jsp/Schema.jsp?sprak=SV&sokMedAND=false&intervallAntal=6&startDatum=idag&intervallTyp=m&resurser=s.MHJO"
   },
   "canvas": {
+    "checkpoints": "https://hb.instructure.com/courses/10705/quizzes",
+    "inlamningar": "https://hb.instructure.com/courses/10705/assignments",
     "start": "https://hb.instructure.com/courses/10705",
     "inlamning_1": "https://hb.instructure.com/courses/10705/assignments/55744/edit?quiz_lti=true",
     "inlamning_2": "https://hb.instructure.com/courses/10705/assignments/55745/edit?quiz_lti=true",

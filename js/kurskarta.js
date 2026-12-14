@@ -5,7 +5,7 @@
   var NINETY = 90 * 24 * 3600 * 1000;
   var scriptSrc = ((document.currentScript && document.currentScript.src) || "").split("?")[0].split("#")[0];
   var BASE = /js\/kurskarta\.js$/.test(scriptSrc) ? scriptSrc.replace(/js\/kurskarta\.js$/, "") : scriptSrc.replace(/[^/]*$/, "");
-  var VER = "20261217";
+  var VER = "20261218";
   var BLOCKCOLOR = { "block-a": "#6EAEB9", "block-b": "#476D88", "block-c": "#DFBB62", "block-d": "#A86465", "repetition": "#9FB07C" };
 
   function loadStore() {
