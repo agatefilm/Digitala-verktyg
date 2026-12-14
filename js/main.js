@@ -3,7 +3,7 @@
   "use strict";
   var scriptSrc = ((document.currentScript && document.currentScript.src) || "").split("?")[0].split("#")[0];
   var BASE = /js\/main\.js$/.test(scriptSrc) ? scriptSrc.replace(/js\/main\.js$/, "") : scriptSrc.replace(/[^/]*$/, "");
-  var VER = "20261221";
+  var VER = "20261222";
   var KEY = "a323tg:v2";
   var OLDKEY = "a323tg:v1";
   var NINETY_DAYS = 90 * 24 * 3600 * 1000;
@@ -323,6 +323,67 @@
     }
   }
 
+  /* ---------- Interaktiva övningar (files/.../M*.html) bäddas in direkt på sidan ---------- */
+  function ovningCss(css, prefix) {
+    var out = [], i = 0, n = css.length;
+    while (i < n) {
+      var open = css.indexOf("{", i);
+      if (open === -1) { out.push(css.slice(i)); break; }
+      var sel = css.slice(i, open).replace(/\/\*[\s\S]*?\*\//g, "").trim();
+      if (sel.charAt(0) === "@") {
+        var depth = 1, j = open + 1;
+        while (j < n && depth > 0) { var c = css.charAt(j); if (c === "{") depth++; else if (c === "}") depth--; j++; }
+        out.push(sel + "{" + ovningCss(css.slice(open + 1, j - 1), prefix) + "}");
+        i = j;
+      } else {
+        var close = css.indexOf("}", open);
+        if (close === -1) { out.push(css.slice(i)); break; }
+        if (sel) out.push(sel.split(",").map(function (s) { return prefix + s.trim(); }).join(",") + "{" + css.slice(open + 1, close) + "}");
+        i = close + 1;
+      }
+    }
+    return out.join("\n");
+  }
+
+  function initEmbeddedOvingar() {
+    var links = document.querySelectorAll('a[href*="files/"]');
+    for (var i = 0; i < links.length; i++) {
+      (function (a) {
+        var h = a.getAttribute("href") || "";
+        if (!/\/files\/[^/]+\/M\d+_[^/]*\.html$/i.test(h)) return;
+        var host = a.parentNode;
+        var panel = host && host.closest ? host.closest(".panel") : null;
+        var box = document.createElement("div");
+        box.className = "ovning";
+        box.innerHTML = '<p class="hint">Laddar övningen …</p>';
+        if (panel && panel.parentNode) panel.parentNode.insertBefore(box, panel.nextSibling);
+        else if (host && host.parentNode) host.parentNode.insertBefore(box, host);
+        if (host && host !== panel && host.parentNode) host.remove();
+        var url = h + (h.indexOf("?") === -1 ? "?" : "&") + "v=" + VER;
+        fetch(url, { cache: "no-cache" })
+          .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.text(); })
+          .then(function (html) {
+            var doc = new DOMParser().parseFromString(html, "text/html");
+            var css = "";
+            doc.querySelectorAll("style").forEach(function (st) { css += ovningCss(st.textContent, ".ovning "); });
+            if (css) { var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st); }
+            box.innerHTML = '<p class="hint"><a href="' + h + '" target="_blank" rel="noopener">Öppna övningen i eget fönster</a></p>';
+            var m = doc.querySelector("main");
+            if (m) { while (m.firstChild) box.appendChild(m.firstChild); }
+            doc.querySelectorAll("script").forEach(function (sc) {
+              if (sc.src && /main\.js/.test(sc.src)) return;
+              var ns = document.createElement("script");
+              if (sc.src) ns.src = sc.src; else ns.textContent = sc.textContent;
+              box.appendChild(ns);
+            });
+          })
+          .catch(function () {
+            box.innerHTML = '<p class="hint">Kunde inte ladda övningen här. <a href="' + h + '">Öppna den som separat sida</a>.</p>';
+          });
+      })(links[i]);
+    }
+  }
+
   /* ---------- Startsidans progression ---------- */
   function topChip() {
     var header = document.querySelector(".site-top .wrap");
@@ -479,6 +540,7 @@
     initQuizCTA();
     initAgentDownloads();
     initHeroBadges();
+    initEmbeddedOvingar();
     footerLinks();
     document.addEventListener("a323tg:quizdone", function () { store = loadStore(); refreshProgressUI(); });
     window.addEventListener("pageshow", function () { store = loadStore(); refreshProgressUI(); });

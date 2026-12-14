@@ -324,6 +324,7 @@ ul.checks li.no:before{content:"✗";color:var(--risk)}
 
 /* Startsida: innehåll i egna flytande kort på gräddfärgad bakgrund (mall 01) */
 .panel{background:#fff;border:1px solid var(--kant);border-radius:var(--radie);box-shadow:var(--skugga);padding:22px 26px;margin:22px 0}
+.ovning{margin:26px 0}
 .panel h2{margin-top:0}
 
 /* Startsida: blocksec inuti panel får tunn kant men ingen egen skugga */

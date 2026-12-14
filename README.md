@@ -120,3 +120,5 @@ Designen (css/style.css) är nu hämtad från designmallarna i `../Mallar/` (HB:
 2026-12-14: Agentknappar enligt mall: "Visa <namn> i webbläsaren" (öppnas i ny flik) + "Ladda ner <namn> (HTML-fil)" för A323TG_*.html; övriga filer från files/ får download-attribut. VER=20261220, ?v=20261220 i alla html.
 
 2026-12-14: Modulstartsidor: metaraden (tid, DigComp, kursmål, inlämning) flyttas upp i hero:n som badges (pills) under lead-texten, enligt mall. initHeroBadges() i main.js. VER=20261221, ?v=20261221 i alla html.
+
+2026-12-14: Interaktiva ovningar (files/.../M*.html) baddas in direkt pa modulsidorna via initEmbeddedOvingar() i main.js (fetch + DOMParser, CSS scope:ad till .ovning, inline-script kor i sidkontext). Lanken "Oppna ... (interaktiv HTML-fil)" ersätts av ovningen; fallback-lank finns kvar. VER=20261222, ?v=20261222 i alla html, .ovning-regel i style.css.
