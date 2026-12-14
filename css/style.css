@@ -174,7 +174,8 @@ ul.modlist{margin:12px 0 0;padding:0;list-style:none}
 
 /* ---------- Föreläsningsvideo ---------- */
 .video-slot{margin:0 0 22px}
-.video-slot iframe,.video-slot .placeholder{width:100%;aspect-ratio:16/9;border:1px solid var(--kant);border-radius:var(--radie);background:var(--norrsken);display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;padding:28px}
+.video-slot iframe{width:100%;aspect-ratio:16/9;display:block;border:1px solid var(--kant);border-radius:var(--radie);background:#000}
+.video-slot .placeholder{width:100%;aspect-ratio:16/9;border:1px solid var(--kant);border-radius:var(--radie);background:var(--norrsken);display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;padding:28px}
 .video-cap{font-size:.85rem;color:var(--dampad);margin:8px 0 0}
 
 /* ---------- Quiz ---------- */
