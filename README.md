@@ -147,3 +147,4 @@ Designen (css/style.css) är nu hämtad från designmallarna i `../Mallar/` (HB:
 - VER=20261229.
 
 2026-12-14: Tillägg efter förslag. Ny sida M20 03b_upphovsratt_och_licenser.html (sida 4 av 10; övriga M20-sidor omnumrerade i pagenav/eyebrow, filnamnen oförändrade). Ny begrepp.html (100 begrepp, sök + filter per modul, #mN), länkad från startsidan (Om kursen), M21 sida 2 och alla sammanfattningssidor (M10: sida 5). Ny js/interaktiv.js med självskattning (M1 sida 4 sparar "start", M21 sida 2 jämför) och studieplanerare (M18 sida 5, .ics-export). CSS tillagd i style.css. VER=20261230.
+2026-12-14: Quiz: hero-h1 far inte langre .pagewrap h1 bruna kantlinje (rad 184 i css/style.css nu .pagewrap .quizhero h1 med ho gre specificitet + border-bottom:0); textlankarna Tillbaka till Modul/Till startsidan borttagna fran alla 21 quiz-sidor. Samma CSS-fix i Mallar/css/style.css (VER 20261230 dar). VER=20261231 i Webbsida.

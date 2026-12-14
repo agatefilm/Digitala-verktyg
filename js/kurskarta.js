@@ -7,7 +7,7 @@
   var BASE = /js\/kurskarta\.js$/.test(scriptSrc) ? scriptSrc.replace(/js\/kurskarta\.js$/, "") : scriptSrc.replace(/[^/]*$/, "");
   var ROOTPATH = (function () { try { return new URL(BASE, location.href).pathname; } catch (e) { return "/"; } })();
   var KEY = "kurs:" + ROOTPATH + ":v2";
-  var VER = "20261230";
+  var VER = "20261231";
   var PALETTE = ["#6EAEB9", "#476D88", "#DFBB62", "#A86465", "#9FB07C", "#CF8255", "#836344", "#D9A899"];
   function passed(q) { return !!q && (q.ok === true || (q.ok !== false && q.score === q.total)); }
 

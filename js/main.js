@@ -5,7 +5,7 @@
   "use strict";
   var scriptSrc = ((document.currentScript && document.currentScript.src) || "").split("?")[0].split("#")[0];
   var BASE = /js\/main\.js$/.test(scriptSrc) ? scriptSrc.replace(/js\/main\.js$/, "") : scriptSrc.replace(/[^/]*$/, "");
-  var VER = "20261230";
+  var VER = "20261231";
   /* Lagringsnyckeln bygger på sajtens rotmapp, så två kurser på samma domän (t.ex. två GitHub Pages-repon) aldrig delar progression. */
   var ROOTPATH = (function () { try { return new URL(BASE, location.href).pathname; } catch (e) { return "/"; } })();
   var KEY = "kurs:" + ROOTPATH + ":v2";
