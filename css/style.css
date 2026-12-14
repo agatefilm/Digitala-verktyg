@@ -181,7 +181,7 @@ ul.modlist{margin:12px 0 0;padding:0;list-style:none}
 /* ---------- Quiz ---------- */
 .quizhero{background:var(--norrsken);color:#fff;border-radius:var(--radie);padding:26px 30px;margin:18px 0}
 .quizhero .eyebrow{color:var(--honung)}
-.quizhero h1{color:#fff;margin:6px 0;font-size:1.7rem}
+.quizhero h1,.pagewrap .quizhero h1{color:#fff;margin:6px 0;font-size:1.7rem;border-bottom:0;padding-bottom:0}
 .quizhero p{color:rgba(255,255,255,.85);margin:8px 0 0}
 .qcard{background:#fff;border:1px solid var(--kant);border-radius:14px;padding:22px 24px;margin:16px 0;box-shadow:var(--skugga)}
 .qprog{height:10px;background:var(--bg);border:1px solid var(--kant);border-radius:999px;overflow:hidden;margin:0 0 14px}
