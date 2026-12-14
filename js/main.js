@@ -3,7 +3,7 @@
   "use strict";
   var scriptSrc = ((document.currentScript && document.currentScript.src) || "").split("?")[0].split("#")[0];
   var BASE = /js\/main\.js$/.test(scriptSrc) ? scriptSrc.replace(/js\/main\.js$/, "") : scriptSrc.replace(/[^/]*$/, "");
-  var VER = "20261223";
+  var VER = "20261224";
   var KEY = "a323tg:v2";
   var OLDKEY = "a323tg:v1";
   var NINETY_DAYS = 90 * 24 * 3600 * 1000;
@@ -294,8 +294,16 @@
         dl.setAttribute("download", file);
         dl.textContent = "Ladda ner " + name + " (HTML-fil)";
         var p = a.parentNode;
-        if (p && p.tagName === "DIV") p.style.margin = "24px 0 6px";
-        a.insertAdjacentElement("afterend", dl);
+        if (p && p.tagName === "DIV" && p.parentNode) {
+          var wrap = document.createElement("div");
+          wrap.className = "btnstack";
+          p.parentNode.insertBefore(wrap, p);
+          wrap.appendChild(a);
+          wrap.appendChild(dl);
+          p.remove();
+        } else {
+          a.insertAdjacentElement("afterend", dl);
+        }
       } else if (/\.(docx|pdf|xlsx|zip|csv)$/i.test(file)) {
         a.setAttribute("download", file);
       }
