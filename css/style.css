@@ -259,6 +259,17 @@ ul.checks li.no:before{content:"✗";color:var(--rosig)}
   .kmod{padding:7px 11px;font-size:.85rem}
   table.data{min-width:480px}
   .btnrow .btn{display:block;width:100%;text-align:center;margin:0 0 8px}
+  /* Ingen horisontell scroll: långa ord/länkar bryts, innehåll klipper inte ut */
+  html,body{overflow-x:hidden}
+  .pagewrap,.panel{overflow-wrap:break-word}
+  /* Kompaktare sidpagenav */
+  .pagenav a{min-width:30px;padding:4px 8px;font-size:12px}
+  .crumbs{font-size:13px;padding:10px 0 2px}
+  /* Tvinga ned tvådelad agentknapp (min-width sätts inline via JS) */
+  .agentdl{min-width:0 !important;padding:10px 14px !important;font-size:15px !important}
+  /* 16px på fält i mobil så iOS inte auto-zoomar vid fokus */
+  input,select,textarea{font-size:16px}
+  .site-foot{font-size:.8rem;padding:14px 0 26px}
 }
 @media (prefers-reduced-motion:reduce){
   *{scroll-behavior:auto !important;transition:none !important;animation:none !important}
