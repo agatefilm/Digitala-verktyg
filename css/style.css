@@ -451,3 +451,53 @@ img{max-width:100%;height:auto}
 .video-slot .placeholder p{margin:8px 0 0;color:rgba(255,255,255,.85)}
 .btnrow{margin:22px 0 0}
 .btnrow.bot{margin:0 0 14px}
+
+/* 2026-12-14 kursmall: inställningar, skärmläsartext, agentfilernas tillbakarad */
+.visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+#canvastable{border-collapse:collapse;width:100%;font-size:.9rem}
+#canvastable th,#canvastable td{border:1px solid var(--kant);padding:7px 9px;text-align:left;vertical-align:top}
+#canvastable input,#hbtable textarea,#cfgform textarea,#cfgform input[type=text],#cfgform input[type=url]{width:100%;box-sizing:border-box}
+/* h2 som ser ut som h3 (rätt rubrikordning för skärmläsare utan att ändra utseendet) */
+.pagewrap h2.h3,.panel h2.h3{font-size:1.1rem;border-bottom:0;padding-bottom:0;margin:26px 0 8px}
+.panel > h2.h3:first-child,.pagewrap div > h2.h3:first-child{margin-top:0}
+.notebox h2.h3{font-size:1.05rem;margin:0 0 7px}
+
+/* 2026-12-14 interaktiva komponenter (js/interaktiv.js): självskattning, studieplanerare, begreppslista */
+.ss-omrade,.sp-omraden{border:1px solid var(--kant);border-radius:12px;padding:14px 18px 6px;margin:0 0 16px;background:#fff}
+.ss-omrade legend,.sp-omraden legend{font-family:var(--typsnitt-rubrik);font-weight:bold;font-size:1.05rem;padding:0 6px}
+.ss-rad{padding:8px 0 12px;border-bottom:1px solid var(--kant)}
+.ss-rad:last-child{border-bottom:0}
+.ss-pastaende{margin:0 0 8px}
+.ss-skala{display:flex;flex-wrap:wrap;gap:8px}
+.ss-val input,.sp-val input{position:absolute;opacity:0;width:1px;height:1px}
+.ss-val label{display:inline-block;padding:7px 12px;border:2px solid var(--kant);border-radius:999px;cursor:pointer;font-size:.9rem;background:#fff}
+.ss-val label:hover{border-color:var(--blamussla)}
+.ss-val input:checked+label{border-color:var(--blamussla);background:var(--info-bakgrund);font-weight:bold}
+.ss-val input:focus-visible+label,.sp-val input:focus-visible+label{outline:3px solid var(--honung);outline-offset:2px}
+.ss-resultat:focus,.sp-resultat:focus{outline:none}
+.ss-staplar{display:grid;gap:14px;margin:10px 0 6px}
+.ss-grupp strong{display:block;margin-bottom:4px}
+.ss-bar{display:grid;grid-template-columns:7.5em 1fr 6.5em;align-items:center;gap:10px;font-size:.9rem;margin:3px 0}
+.ss-bartrack{height:14px;background:var(--bg);border:1px solid var(--kant);border-radius:8px;overflow:hidden}
+.ss-barfill{display:block;height:100%;background:var(--blamussla)}
+.ss-bar.tidigare .ss-barfill{background:var(--puder)}
+.ss-barvarde{color:var(--dampad);text-align:right}
+.ss-grupp .hint{margin:2px 0 0}
+@media(max-width:560px){.ss-bar{grid-template-columns:1fr;gap:2px}.ss-barvarde{text-align:left}}
+.sp-falt,.bg-filter{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 16px}
+.sp-falt span,.bg-filter span{display:flex;flex-direction:column;gap:4px;flex:1 1 180px}
+.sp-falt label,.bg-filter label{font-weight:bold;font-size:.92rem}
+.sp-falt input,.sp-falt select,.bg-filter input,.bg-filter select{font:inherit;padding:9px 11px;border:2px solid var(--kant);border-radius:10px;background:#fff;color:var(--norrsken);width:100%}
+.sp-falt input:focus-visible,.sp-falt select:focus-visible,.bg-filter input:focus-visible,.bg-filter select:focus-visible{outline:3px solid var(--honung);outline-offset:2px}
+.sp-val{display:block;margin:0 0 8px}
+.sp-val label{display:inline-block;position:relative;padding:4px 0 4px 32px;cursor:pointer}
+.sp-val label:before{content:"";position:absolute;left:0;top:6px;width:20px;height:20px;border:2px solid var(--blamussla);border-radius:5px;background:#fff}
+.sp-val input:checked+label:before{background:var(--blamussla);box-shadow:inset 0 0 0 3px #fff}
+.bg-filter span:first-child{flex:2 1 260px}
+.bg-lista{margin:8px 0 0}
+.bg-lista dt{font-family:var(--typsnitt-rubrik);font-weight:bold;font-size:1.05rem;margin:18px 0 4px;padding-top:14px;border-top:1px solid var(--kant)}
+.bg-lista dt:first-child{border-top:0;padding-top:0;margin-top:6px}
+.bg-lista dd{margin:0}
+.bg-lista dd p{margin:0 0 4px}
+.bg-lista .bg-moduler{font-size:.88rem;color:var(--dampad)}
+.ss-form .ovnnav,.sp-form .ovnnav{margin-top:6px}
