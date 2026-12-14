@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Inställningar · A323TG Digitala verktyg</title>
-<link rel="stylesheet" href="css/style.css?v=20261225">
+<link rel="stylesheet" href="css/style.css?v=20261226">
 </head>
 <body>
 <a class="skip" href="#main">Hoppa till innehållet</a>
@@ -42,7 +42,7 @@
 <p><label>Checkpoint D <input type="url" id="f_checkpoint_d"></label></p>
 
 <h2>HB Play / Kaltura-inbäddning per föreläsning</h2>
-<p class="hint">Klistra in hela embed-länken från HB Play (Kaltura), till exempel <code>https://api.kaltura.nordu.net/p/330/embedPlaykitJs/...?iframeembed=true&amp;entry_id=...</code>, och filmens titel. Sidan med föreläsningen bäddar då in videon automatiskt (med rundade hörn). Lämna tomt om länken saknas, då visas ingen videoruta.</p>
+<p class="hint">Klistra in hela inbäddningskoden från HB Play (Kaltura), alltså hela <code>&lt;iframe …&gt;</code>-taggen, eller bara embed-länken (<code>https://api.kaltura.nordu.net/p/330/embedPlaykitJs/...?iframeembed=true&amp;entry_id=...</code>). Src-attributet plockas ut automatiskt. Fyll i även filmens titel. Sidan med föreläsningen bäddar då in videon automatiskt (med rundade hörn). Lämna tomt om länken saknas, då visas ingen videoruta.</p>
 <table id="hbtable"><thead><tr><th>Modul</th><th>Modulens titel</th><th>Embed-länk (https)</th><th>Filmens titel</th><th>Status</th></tr></thead><tbody></tbody></table>
 
 <p><button type="button" class="btn" id="download">Ladda ner config.json</button>
@@ -68,8 +68,14 @@
   function get(obj, path) { return path.reduce(function (o, k) { return o && o[k] !== undefined ? o[k] : ""; }, obj); }
   function set(obj, path, val) { var o = obj; for (var i = 0; i < path.length - 1; i++) { o[path[i]] = o[path[i]] || {}; o = o[path[i]]; } o[path[path.length - 1]] = val; }
   function isHttps(v) { return v === "" || /^https:\/\//i.test(v); }
+  function extractEmbed(v) {
+    v = (v || "").trim();
+    var m = /<iframe[^>]*\ssrc\s*=\s*(?:"([^"]*)"|'([^']*)')/i.exec(v);
+    if (m) v = m[1] || m[2] || "";
+    return v.replace(/&amp;/g, "&");
+  }
   function validateField(input) {
-    var ok = isHttps(input.value.trim());
+    var ok = isHttps(extractEmbed(input.value));
     input.classList.toggle("invalid", !ok);
     return ok;
   }
@@ -87,7 +93,7 @@
       var td2 = document.createElement("td"); td2.textContent = m.titel;
       var td3 = document.createElement("td");
       var inp = document.createElement("input");
-      inp.type = "url"; inp.id = "f_hb_url_" + m.num; inp.placeholder = "https://api.kaltura.nordu.net/p/.../embedPlaykitJs/...";
+      inp.type = "text"; inp.id = "f_hb_url_" + m.num; inp.placeholder = "https://… eller hela <iframe src=\"…\">-koden";
       var entry = (config.hb_play && config.hb_play["modul-" + m.num]) || {};
       inp.value = typeof entry === "object" ? (entry.url || "") : (entry || "");
       td3.appendChild(inp);
@@ -101,8 +107,9 @@
       td5.classList.add(inp.value ? "ok" : "missing");
       inp.addEventListener("input", function () {
         validateField(inp);
-        td5.textContent = inp.value ? (isHttps(inp.value.trim()) ? "länk finns" : "ogiltig (https krävs)") : "saknas";
-        td5.className = "status " + (inp.value ? (isHttps(inp.value.trim()) ? "ok" : "missing") : "missing");
+        var u = extractEmbed(inp.value);
+        td5.textContent = inp.value ? (isHttps(u) ? "länk finns" : "ogiltig (https krävs)") : "saknas";
+        td5.className = "status " + (inp.value ? (isHttps(u) ? "ok" : "missing") : "missing");
       });
       tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3); tr.appendChild(td4); tr.appendChild(td5);
       tbody.appendChild(tr);
@@ -115,7 +122,7 @@
     config.hb_play = config.hb_play || {};
     modulesData.moduler.forEach(function (m) {
       config.hb_play["modul-" + m.num] = {
-        url: document.getElementById("f_hb_url_" + m.num).value.trim(),
+        url: extractEmbed(document.getElementById("f_hb_url_" + m.num).value),
         titel: document.getElementById("f_hb_titel_" + m.num).value.trim()
       };
     });
@@ -127,8 +134,8 @@
   }
   function status(msg) { document.getElementById("status").textContent = msg; }
   Promise.all([
-    fetch("config.json?v=20261225", { cache: "no-cache" }).then(function (r) { return r.json(); }),
-    fetch("data/modules.json?v=20261225", { cache: "no-cache" }).then(function (r) { return r.json(); })
+    fetch("config.json?v=20261226", { cache: "no-cache" }).then(function (r) { return r.json(); }),
+    fetch("data/modules.json?v=20261226", { cache: "no-cache" }).then(function (r) { return r.json(); })
   ]).then(function (res) {
     config = res[0]; modulesData = res[1];
     fillForm();

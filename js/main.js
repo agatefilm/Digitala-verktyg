@@ -3,7 +3,7 @@
   "use strict";
   var scriptSrc = ((document.currentScript && document.currentScript.src) || "").split("?")[0].split("#")[0];
   var BASE = /js\/main\.js$/.test(scriptSrc) ? scriptSrc.replace(/js\/main\.js$/, "") : scriptSrc.replace(/[^/]*$/, "");
-  var VER = "20261225";
+  var VER = "20261226";
   var KEY = "a323tg:v2";
   var OLDKEY = "a323tg:v1";
   var NINETY_DAYS = 90 * 24 * 3600 * 1000;
@@ -221,6 +221,15 @@
   }
 
   /* ---------- Videoplatshållare (HB Play / Kaltura embed) ---------- */
+  /* Plocka ut src ur ev. hel <iframe>-inbäddningskod, dekoda &amp; */
+  function hbEmbedSrc(v) {
+    if (!v) return "";
+    v = String(v).trim();
+    var m = /<iframe[^>]*\ssrc\s*=\s*(?:"([^"]*)"|'([^']*)')/i.exec(v);
+    if (m) v = m[1] || m[2] || "";
+    return v.replace(/&amp;/g, "&");
+  }
+
   function initVideo() {
     var slot = document.querySelector(".video-slot[data-hbplay]");
     if (!slot) return;
@@ -228,7 +237,7 @@
     if (!num) { var pm = /modul-([0-9]+)-/.exec(location.pathname); if (pm) num = parseInt(pm[1], 10); }
     if (!num) return;
     var entry = config.hb_play && config.hb_play["modul-" + num];
-    var url = entry && typeof entry === "object" ? entry.url : entry;
+    var url = hbEmbedSrc(entry && typeof entry === "object" ? entry.url : entry);
     var titel = entry && typeof entry === "object" ? entry.titel : "";
     var ph = slot.querySelector(".placeholder");
     if (url && /^https:\/\//i.test(url)) {

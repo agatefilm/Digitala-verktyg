@@ -22,11 +22,11 @@
   },
   "hb_play": {
     "modul-1": {
-      "url": "https://api.kaltura.nordu.net/p/330/embedPlaykitJs/uiconf_id/23454528?iframeembed=true&amp;entry_id=0_d4swox5f&amp;config%5Bprovider%5D=%7B%22widgetId%22%3A%220_2kbte3s4%22%7D&amp;config%5Bplayback%5D=%7B%22startTime%22%3A0%7D",
-      "titel": "Föreläsnig 1: Digital kompetens i praktiken"
+      "url": "https://api.kaltura.nordu.net/p/330/embedPlaykitJs/uiconf_id/23454528?iframeembed=true&entry_id=0_d4swox5f&config%5Bprovider%5D=%7B%22widgetId%22%3A%220_u4mwq952%22%7D&config%5Bplayback%5D=%7B%22startTime%22%3A0%7D",
+      "titel": "Föreläsning 1: Digital kompetens i praktiken"
     },
     "modul-2": {
-      "url": "https://api.kaltura.nordu.net/p/330/embedPlaykitJs/uiconf_id/23454528?iframeembed=true&amp;entry_id=0_e2zeihpz&amp;config%5Bprovider%5D=%7B%22widgetId%22%3A%220_kkdgffzn%22%7D&amp;config%5Bplayback%5D=%7B%22startTime%22%3A0%7D",
+      "url": "https://api.kaltura.nordu.net/p/330/embedPlaykitJs/uiconf_id/23454528?iframeembed=true&entry_id=0_e2zeihpz&config%5Bprovider%5D=%7B%22widgetId%22%3A%220_kkdgffzn%22%7D&config%5Bplayback%5D=%7B%22startTime%22%3A0%7D",
       "titel": "Modul 3 - Strukturera information"
     },
     "modul-3": {
