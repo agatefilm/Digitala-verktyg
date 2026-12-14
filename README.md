@@ -126,3 +126,5 @@ Designen (css/style.css) är nu hämtad från designmallarna i `../Mallar/` (HB:
 2026-12-14: Agentknappar: text-indent kompenserar letter-spacing (centrerad text i .btn.full) och .agentdl far margin-top:10px (luft mellan Visa/Ladda ner). VER=20261223, ?v=20261223 i alla html.
 
 2026-12-14: Agentknappar i .btnstack (flex-kolumn, gap 10px, lika bredd, samma border) sa Visa/Ladda ner ligger kant i kant. VER=20261224, ?v=20261224 i alla html.
+
+2026-12-14: Tog bort gamla .agentdl-regler (margin-left:8px och mobil-padding) som gjorde Ladda ner-knappen skev. VER=20261225, ?v=20261225 i alla html.

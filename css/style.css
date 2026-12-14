@@ -285,8 +285,6 @@ ul.checks li.no:before{content:"✗";color:var(--rosig)}
   /* Kompaktare sidpagenav */
   .pagenav a{min-width:30px;padding:4px 8px;font-size:12px}
   .crumbs{font-size:13px;padding:10px 0 2px}
-  /* Tvinga ned tvådelad agentknapp (min-width sätts inline via JS) */
-  .agentdl{min-width:0 !important;padding:10px 14px !important;font-size:15px !important}
   /* 16px på fält i mobil så iOS inte auto-zoomar vid fokus */
   input,select,textarea{font-size:16px}
   .site-foot{font-size:.8rem;padding:14px 0 26px}
@@ -426,7 +424,6 @@ pre{background:#0f1c26;color:#e8eef2;padding:14px;border-radius:10px;overflow:au
 .secprog-txt{font-size:.75rem;color:var(--dampad)}
 .chipbar{display:inline-block;width:140px;height:8px;background:rgba(255,255,255,.25);border-radius:999px;overflow:hidden;vertical-align:middle;margin:0 2px}
 .chipbar span{display:block;height:100%;background:var(--knoppa);border-radius:999px}
-.agentdl{margin-left:8px}
 .grid2{display:grid;gap:10px}
 td.okc{background:var(--ok-bakgrund)}
 td.badc{background:var(--fel-bakgrund)}
