@@ -3,7 +3,7 @@
   "use strict";
   var scriptSrc = ((document.currentScript && document.currentScript.src) || "").split("?")[0].split("#")[0];
   var BASE = /js\/main\.js$/.test(scriptSrc) ? scriptSrc.replace(/js\/main\.js$/, "") : scriptSrc.replace(/[^/]*$/, "");
-  var VER = "20261219";
+  var VER = "20261220";
   var KEY = "a323tg:v2";
   var OLDKEY = "a323tg:v1";
   var NINETY_DAYS = 90 * 24 * 3600 * 1000;
@@ -274,64 +274,30 @@
     }
   }
 
-  /* ---------- Nedladdningsknapp för AI-agenter ---------- */
-  function forceDownload(href, filename) {
-    fetch(href).then(function (r) { if (!r.ok) throw new Error("http"); return r.blob(); }).then(function (blob) {
-      var u = URL.createObjectURL(blob);
-      var t = document.createElement("a");
-      t.href = u;
-      t.download = filename;
-      document.body.appendChild(t);
-      t.click();
-      t.remove();
-      setTimeout(function () { URL.revokeObjectURL(u); }, 5000);
-    }).catch(function () {
-      var t = document.createElement("a");
-      t.href = href;
-      t.download = filename;
-      document.body.appendChild(t);
-      t.click();
-      t.remove();
-    });
-  }
-  function agentDlHandler(href, filename) {
-    return function (e) {
-      e.preventDefault();
-      forceDownload(href, filename);
-    };
-  }
+  /* ---------- Agentfiler: "Visa i webbläsaren" (sekundär, öppnas) + "Ladda ner" (primär, download) enligt mall ---------- */
   function initAgentDownloads() {
-    var links = document.querySelectorAll('a[href*="files/"][href$=".html"]');
+    var links = document.querySelectorAll('a[href*="files/"]');
     for (var i = 0; i < links.length; i++) {
       var a = links[i], h = a.getAttribute("href");
-      if (!/A323TG_/.test(h)) continue;
       if (a.parentNode && a.parentNode.querySelector("a.agentdl")) continue;
       var file = h.split("/").pop();
-      if (a.style && a.style.minHeight === "64px") {
-        /* Stor CTA blir tvådelad: vänster "Visa <namn>" öppnar agentfilen, höger "Ladda ner" tvingar nedladdning */
-        var parent = a.parentNode;
-        parent.style.display = "flex";
-        a.style.flex = "1 1 auto";
-        a.style.borderRadius = "10px 0 0 10px";
+      if (/A323TG_.*\.html$/i.test(h)) {
+        var name = a.textContent.replace(/^Ladda ner\s*/i, "").replace(/\s*\(HTML-fil\)\s*$/i, "").replace(/^agentfilen\s*/i, "").trim();
         a.removeAttribute("download");
-        var name = a.textContent.replace(/^Ladda ner\s*/i, "").replace(/\s*\(HTML-fil\)\s*$/i, "").trim();
-        a.textContent = "Visa " + name;
+        a.className = "btn secondary full agentview";
+        a.setAttribute("target", "_blank");
+        a.setAttribute("rel", "noopener");
+        a.textContent = "Visa " + name + " i webbläsaren";
         var dl = document.createElement("a");
         dl.href = h;
-        dl.className = "agentdl";
+        dl.className = "btn full agentdl";
         dl.setAttribute("download", file);
-        dl.textContent = "Ladda ner";
-        dl.style.cssText = "display:flex;align-items:center;justify-content:center;min-height:64px;background:#152938;color:#fff;border-left:2px solid rgba(255,255,255,.4);border-radius:0 10px 10px 0;padding:10px 32px;min-width:160px;font-weight:bold;font-size:20px;text-align:center;text-decoration:none;white-space:nowrap;";
-        dl.addEventListener("click", agentDlHandler(h, file));
+        dl.textContent = "Ladda ner " + name + " (HTML-fil)";
+        var p = a.parentNode;
+        if (p && p.tagName === "DIV") p.style.margin = "24px 0 6px";
         a.insertAdjacentElement("afterend", dl);
-      } else {
-        var dl2 = document.createElement("a");
-        dl2.href = h;
-        dl2.setAttribute("download", file);
-        dl2.className = "btn small secondary agentdl";
-        dl2.textContent = "Ladda ner";
-        dl2.addEventListener("click", agentDlHandler(h, file));
-        a.insertAdjacentElement("afterend", dl2);
+      } else if (/\.(docx|pdf|xlsx|zip|csv)$/i.test(file)) {
+        a.setAttribute("download", file);
       }
     }
   }

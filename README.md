@@ -116,3 +116,5 @@ Designen (css/style.css) är nu hämtad från designmallarna i `../Mallar/` (HB:
 2026-12-14  Nya canvas-nycklar checkpoints/inlamningar (oversiktssidor i Canvas) i config.json; startsidans knappar data-canvas=checkpoints/inlamningar; fält i settings och rader i canvas_lankar. VER bumpad till 20261218 (alla fetches + alla html ?v=).
 2026-12-14  Quiz-CTA visas inte langre pa checkpoint/inlamningssidor (09_checkpoint_*/06_checkpoint_b); bara pa sammanfattningssidan. VER bumpad till 20261219.
 2026-12-14  Tom panel pa checkpoint-sidorna (modul 5/10/14) ifylld med rubrik "Inlamning 1/2/3" + intro pekande pa Canvas-knappen langst ner.
+
+2026-12-14: Agentknappar enligt mall: "Visa <namn> i webbläsaren" (öppnas i ny flik) + "Ladda ner <namn> (HTML-fil)" för A323TG_*.html; övriga filer från files/ får download-attribut. VER=20261220, ?v=20261220 i alla html.
