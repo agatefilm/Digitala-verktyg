@@ -3,7 +3,7 @@
   "use strict";
   var KEY = "a323tg:v2";
   var NINETY = 90 * 24 * 3600 * 1000;
-  var scriptSrc = (document.currentScript && document.currentScript.src) || "";
+  var scriptSrc = ((document.currentScript && document.currentScript.src) || "").split("?")[0].split("#")[0];
   var BASE = /js\/kurskarta\.js$/.test(scriptSrc) ? scriptSrc.replace(/js\/kurskarta\.js$/, "") : scriptSrc.replace(/[^/]*$/, "");
   var BLOCKCOLOR = { "block-a": "#6EAEB9", "block-b": "#476D88", "block-c": "#DFBB62", "block-d": "#A86465", "repetition": "#9FB07C" };
 

@@ -1,7 +1,7 @@
 /* A323TG Digitala verktyg - interaktivt lager: config, lokal progression, quiz, videor, Canvas-länkar, agentnedladdning. */
 (function () {
   "use strict";
-  var scriptSrc = (document.currentScript && document.currentScript.src) || "";
+  var scriptSrc = ((document.currentScript && document.currentScript.src) || "").split("?")[0].split("#")[0];
   var BASE = /js\/main\.js$/.test(scriptSrc) ? scriptSrc.replace(/js\/main\.js$/, "") : scriptSrc.replace(/[^/]*$/, "");
   var KEY = "a323tg:v2";
   var OLDKEY = "a323tg:v1";
